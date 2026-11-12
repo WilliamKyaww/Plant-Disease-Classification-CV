@@ -92,3 +92,8 @@ Thumbs.db
 Markdown Files/
 FYP/
 Curriculum Vitae/
+
+# ============================================================
+# Publisher PDFs of papers (copyrighted: keep local, never commit)
+# ============================================================
+Documentation/research/papers/pdf/

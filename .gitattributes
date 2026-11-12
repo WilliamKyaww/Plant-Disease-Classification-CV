@@ -1,0 +1,5 @@
+# Manifests carry recorded SHA-256 hashes, so their bytes must be identical on
+# Windows, Colab and Kaggle. Keep them LF everywhere and never convert the
+# vendored upstream leaf map.
+manifests/** text eol=lf
+manifests/plantvillage/upstream/leaf-map.json -text

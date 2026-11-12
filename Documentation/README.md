@@ -1,29 +1,40 @@
 # Documentation Index
 
-## Purpose
-Organized project documentation and planning notes, grouped by function and project phase.
+Durable project knowledge. The root files (`AGENTS.md`, `STATE.md`, `BACKLOG.md`,
+`DECISIONS.md`, `EVIDENCE.md`) stay short and link here for detail.
 
-## Folder Structure
-1. `Documentation/plans/`
-   - Implementation plans and planning revisions.
-2. `Documentation/docs/`
-   - Living documentation and lab log.
-3. `Documentation/reviews/`
-   - External or third-party review outputs.
-4. `Documentation/phase1/`
-   - Phase 1 checklists and sign-off files.
-5. `Documentation/phase2/`
-   - Phase 2 execution checklists and gate tracking.
-6. `Documentation/phase3/`
-   - Research Phase 3 planning plus the boundary with the separate Verdanta
-     product repository.
-7. `Documentation/archive/`
-   - Resolved/legacy notes kept for reference.
+## Current documents
+
+| Area | Purpose |
+| --- | --- |
+| `research/requirements.md` | Problem, aim, objectives, research questions, hypotheses, scope |
+| `research/protocol.md` | Experimental protocol v2, with the status of each part |
+| `research/datasets.md` | Dataset register, licences, class mapping, open checks |
+| `research/papers/` | One note per influential paper; index, template and reading queue |
+| `research/references.bib` | Checked BibTeX entries for Overleaf |
+| `planning/roadmap.md` | Milestones against the module deadlines; chapter map |
+| `journal/` | Project diary by date, including the record of AI assistance |
+| `reviews/` | Independent review findings |
+
+Facts, proposals and executed work are kept apart: results appear only in
+`EVIDENCE.md`; proposals are labelled as such in `protocol.md` and `DECISIONS.md`.
+
+## Historical material
+
+These folders describe protocol v1 and the project as it stood before November
+2026. They are kept as history and no longer describe current plans. A move
+under `Documentation/history/` has been proposed (see `STATE.md`).
+
+| Folder | Contents |
+| --- | --- |
+| `plans/` | The original 15-month implementation plans (February 2026) |
+| `phase1/`, `phase2/`, `phase3/` | Phase checklists, sign-offs, the Phase 2 result analysis, the product-handoff note |
+| `docs/` | Change history, lab log up to July 2026, folder inventory, the October 2026 model-selection review |
+| `archive/` | Earlier resolved notes |
+| `../context/project-context.md` | The October 2026 handover written for external assistants |
 
 ## Notes
-1. Keep active execution checklists under phase folders.
-2. Keep narrative history in `Documentation/docs/documentation.md`.
-3. Record dated execution notes in `Documentation/docs/lab_log.md`.
-4. Keep product deployment code and private model weights outside this research
-   repository. Only governed export tooling and reproducible research notebooks
-   belong here.
+
+- Create a document only when it has a clear purpose that no existing document
+  serves.
+- Product deployment code and model weights stay outside this repository.

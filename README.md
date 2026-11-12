@@ -2,6 +2,28 @@
 
 Computer vision project for plant disease classification with reproducible training/evaluation workflows.
 
+## Current status (November 2026)
+
+The project is now the dissertation *Evaluating Cross-Dataset Generalisation of
+CNNs and Vision Transformers for Crop Leaf Disease Classification*. New work
+follows protocol v2; the sections below describe the historical v1 workflow.
+
+| Start here | For |
+| --- | --- |
+| [STATE.md](STATE.md) | What is happening now and what is next |
+| [EVIDENCE.md](EVIDENCE.md) | What has actually been built and run |
+| [DECISIONS.md](DECISIONS.md) | What was decided and why |
+| [Documentation/research/protocol.md](Documentation/research/protocol.md) | The experimental protocol |
+| [AGENTS.md](AGENTS.md) | Rules for anyone, human or AI, changing this repository |
+
+**Do not re-run `run_phase1.bat` or `python -m src.prepare_splits`.** They
+rewrite the frozen v1 split files. The leaf-grouped split used from now on is in
+[manifests/plantvillage/splits/v2](manifests/plantvillage/splits/v2).
+
+The October 2026 handover written for external assistants is kept at
+[context/project-context.md](context/project-context.md); it describes the
+project before this change of direction.
+
 dataset - kaggle.com/datasets/emmarex/plantdisease, downloaded ~24 Feb 2026, upstream spMohanty/PlantVillage-Dataset, licensed CC BY-SA 3.0 at source.
 ## Project Naming Note
 As of 2026-03-14, the project title is standardized as `Computer Vision Plant Disease Classification`.

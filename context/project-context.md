@@ -1,6 +1,20 @@
 # Computer Vision Plant Disease Classification - External AI Project Context
 
-Last updated: 2026-06-23
+Last updated and checked against this repository: 2026-10-08
+
+## Short Overview
+
+**Computer Vision Plant Disease Classification** is an undergraduate final-year Computer Science and Artificial Intelligence dissertation studying how CNNs and Vision Transformers compare when classifying plant leaf images. The core experiment fine-tunes ResNet18, ResNet50, EfficientNet-B0, and ViT-Small on the same frozen PlantVillage splits, with three training seeds per architecture. Its contribution is the empirical comparison and reproducible evaluation pipeline, rather than a new model architecture.
+
+The dataset contains **20,638 images and 15 crop+disease classes** covering bell pepper, potato, and tomato. The frozen split is approximately 70/15/15: **14,446 training, 3,096 validation, and 3,096 test images**. Python, PyTorch, torchvision, and timm provide the core implementation. Local Windows execution and Google Colab use shared `src/` modules; CSV manifests, hashes, JSON experiment logs, confusion matrices, and plots provide the evidence trail.
+
+The saved benchmark contains **all 12 model/seed runs**. ResNet18 has the highest mean test accuracy (**99.817%**) and macro F1 (**0.99845**). EfficientNet-B0 is close (**99.795%**, macro F1 **0.99824**) with about **4.03 million parameters** and a **15.62 MiB checkpoint**, compared with ResNet18's **11.18 million parameters** and **42.73 MiB checkpoint**. These small differences have not yet been statistically tested. All scores come from controlled PlantVillage imagery and do not establish field performance.
+
+The data foundation and core benchmark are complete. Statistical comparison, the formal Phase 2 dissertation write-up, explainability with annotated disease regions, and out-of-distribution/calibration evaluation remain pending in the reviewed repository. Severity grading is an optional, parked extension. Image-level mistake analysis exists in code, but the local historical checkpoints do not match the benchmark logs.
+
+A separate **EfficientNet-B0 seed-44 product release candidate** was trained on **2026-07-17** and handed off through governed export tooling to the separate **Verdanta Mobile App** project. It is excluded from the historical 12-run benchmark. This repository owns research, training, evaluation, and model export; the separate product repository owns serving and mobile integration.
+
+This handover is self-contained: it can be uploaded directly to ChatGPT or Claude without the repository. The review excluded `Curriculum Vitae/` and `FYP/`. It inspected code, notebook contents, documentation, and saved artifacts; it did not retrain models or independently repeat the private candidate evaluation. Older plans and reviews describe earlier states, so completed work below is distinguished from planned work.
 
 ## Purpose of This Document
 
@@ -25,7 +39,7 @@ This is a computer vision and deep learning project for classifying plant leaf i
 5. Multi-seed evaluation.
 6. Artifact logging and result analysis.
 
-The project is currently focused on image classification, not object detection, segmentation, multimodal learning, or field deployment.
+The primary research task is image classification. Object detection, segmentation, and multimodal learning are outside its current scope. A later model export supports a separate product project, but field validity has not been demonstrated here.
 
 ### Problem Being Solved
 
@@ -48,7 +62,7 @@ The project deliberately prioritizes rigorous evaluation and documentation over 
 
 The initial project idea was too broad and included disease severity classification. After review, the scope was tightened because severity labeling requires manual annotation, a clear rubric, and much more validation effort. The current primary task is 15-class disease classification, with severity kept as a gated optional extension.
 
-The project exists to become a strong final-year dissertation and a credible portfolio project for later postgraduate applications. It is intentionally above the minimum expected standard for an undergraduate project.
+The intended outputs are a final-year dissertation and a reproducible research codebase that can also serve as a portfolio project.
 
 ### Intended Users
 
@@ -106,6 +120,12 @@ Phase 2 core benchmarking is also substantially complete:
 4. Per-run metrics, confusion matrices, aggregate leaderboard, and analysis plots exist.
 5. The benchmark is based on frozen 15-class splits.
 
+A separate research-to-product handoff was documented on 2026-07-17:
+
+1. A new EfficientNet-B0 seed-44 candidate was trained because the exact historical seed-41 benchmark checkpoint was unavailable.
+2. A canonical Colab notebook and `src/export_model_release.py` now support candidate training and governed export.
+3. The candidate is separate from the original benchmark and does not resolve the missing historical checkpoints.
+
 The completed Phase 2 architectures are:
 
 1. `resnet18`
@@ -137,6 +157,8 @@ Important remaining items:
 7. Optional severity classification track.
 8. Optional demo interface.
 
+These are research deliverables. Product serving and mobile integration belong to the separate Verdanta Mobile App repository. A preliminary `mc_dropout_predict` helper already exists in `src/training.py`, but it is not a completed uncertainty or calibration study. Likewise, `captum` being installed and a Grad-CAM reference in a module description do not establish that the XAI phase is implemented.
+
 ### Current Project Maturity
 
 The project is mature enough to be considered a strong Phase 1/Phase 2 research prototype. It has:
@@ -155,8 +177,9 @@ It is not yet dissertation-complete. It still needs the higher-level research an
 2. The current task is image-only, not multimodal.
 3. The current benchmark is in-distribution only.
 4. Local image-level mistake analysis is blocked until matching model checkpoints are recovered or analysis is run where the checkpoints exist.
-5. Statistical significance testing has not yet been completed.
+5. Statistical significance testing has not yet been completed; the model ranking is descriptive.
 6. XAI and OOD robustness phases are planned but not implemented.
+7. Split overlap checks compare image paths, while duplicate screening compares images across classes. The current checks do not establish that all same-class duplicate content or repeated leaves are separated between splits.
 
 ## 3. Research Context
 
@@ -275,6 +298,8 @@ The Phase 2 training pipeline:
 9. Supports AMP on CUDA when requested.
 10. Logs metrics and artifacts per run.
 
+The shared training loop updates all trainable parameters and restores the checkpoint with the highest validation accuracy before test evaluation. Early stopping also monitors validation accuracy. The recorded learning rates are `3e-4` for CNNs and `1e-4` for ViT; weight decay is `1e-4`. The logged elapsed time includes training and test evaluation, so it should not be presented as measured per-image inference latency.
+
 ### Evaluation Pipeline
 
 Evaluation includes:
@@ -290,7 +315,7 @@ Evaluation includes:
 
 ### Deployment Approach
 
-There is no production deployment yet. A lightweight Streamlit demo is listed as optional future work, but robustness/uncertainty analysis is prioritized over demo polish.
+This repository contains no serving API, mobile application, or deployed research demo. A lightweight Streamlit research demo remains optional. Model release tooling now supports a separate Verdanta Mobile App repository, whose deployment status cannot be established from this repository alone.
 
 ## 5. Technology Stack
 
@@ -358,6 +383,8 @@ The project uses:
 ### Dataset Used
 
 The project uses PlantVillage-style folder images stored locally under `Datasets/`.
+
+The root README records the source as the Kaggle `emmarex/plantdisease` dataset, downloaded around 2026-02-24, with upstream provenance attributed to `spMohanty/PlantVillage-Dataset` and a source license of CC BY-SA 3.0. These are repository-recorded provenance details; this review did not independently verify upstream licensing. The experiment uses this 15-class subset, rather than the full set of classes available in other PlantVillage distributions.
 
 There are 15 classes:
 
@@ -475,6 +502,8 @@ The Phase 2 benchmark implements:
 
 ### Why These Models Were Selected
 
+The broad model roles below are supported by the plans. An explicit historical rationale for choosing ViT-Small over ViT-Base, or three CNNs instead of a 2-CNN/2-transformer design, was not found. The [model selection review](../Documentation/docs/model_selection_review.md) distinguishes that evidence from a retrospective justification. Only one transformer architecture was evaluated, so conclusions should concern the selected models and protocol rather than the CNN and transformer families generally.
+
 ResNet18:
 
 1. Strong lightweight CNN baseline.
@@ -537,12 +566,14 @@ Training settings:
 
 Current leaderboard:
 
-| Model | Accuracy Mean | Accuracy Std | Macro F1 Mean | Macro F1 Std | Params | Approx Checkpoint Size |
+| Model | Accuracy Mean | Accuracy Std | Macro F1 Mean | Macro F1 Std | Params | Approx Checkpoint Size (MiB) |
 |---|---:|---:|---:|---:|---:|---:|
-| resnet18 | 0.99817 | 0.00067 | 0.99845 | 0.00061 | 11.18M | 42.73 MB |
-| efficientnet_b0 | 0.99795 | 0.00075 | 0.99824 | 0.00055 | 4.03M | 15.62 MB |
-| vit_small_patch16_224 | 0.99731 | 0.00075 | 0.99757 | 0.00081 | 21.67M | 82.72 MB |
-| resnet50 | 0.99623 | 0.00104 | 0.99614 | 0.00156 | 23.54M | 90.08 MB |
+| resnet18 | 0.99817 | 0.00067 | 0.99845 | 0.00061 | 11.18M | 42.73 |
+| efficientnet_b0 | 0.99795 | 0.00075 | 0.99824 | 0.00055 | 4.03M | 15.62 |
+| vit_small_patch16_224 | 0.99731 | 0.00075 | 0.99757 | 0.00081 | 21.67M | 82.72 |
+| resnet50 | 0.99623 | 0.00104 | 0.99614 | 0.00156 | 23.54M | 90.08 |
+
+Values are means and sample standard deviations across training seeds 41, 42, and 43, using a single fixed split generated with seed 42. They measure training-seed variation, not variation across independently sampled test sets. Checkpoint sizes are bytes divided by `1024 * 1024`.
 
 ### Per-Seed Results
 
@@ -596,6 +627,25 @@ Most repeated confusion pairs include:
 5. Tomato Spider Mites predicted as Tomato Target Spot.
 
 These are plausible and useful for later qualitative discussion and explainability analysis.
+
+### Separate Seed-44 Product Candidate
+
+On 2026-07-17, a distinct EfficientNet-B0 seed-44 replacement candidate was trained from source commit `3dd00f7a92fed4537d53a24f0764ade26e3d5946` on the frozen splits. The historical EfficientNet-B0 seed-41 checkpoint was unavailable; this was a new candidate, not a recovered seed-41 model.
+
+The repository documentation records:
+
+1. Training stopped after 22 epochs under a 30-epoch maximum.
+2. Best validation accuracy: `0.998062`.
+3. Controlled test accuracy: `0.997093`.
+4. Controlled test macro F1: `0.997616`.
+5. Nine errors among 3,096 test images.
+6. Checkpoint SHA-256: `667f0d6c9c4031d9290c671913f45dc822efb6050637a9802a064965a495785a`.
+
+`Google Colab/mvp_efficientnet_release_candidate.ipynb` is the clean candidate workflow. `src/export_model_release.py` checks an independently anchored archive hash, candidate identity, architecture, seed, source commit, checkpoint size/hash, and strict state-dict loading. It exports a checkpoint, class order and preprocessing manifest, model card, provenance, and deterministic synthetic fixtures with reference logits for numerical parity checking.
+
+The candidate archive, executed evidence, and assembled release are stored privately outside Git. The metrics above are documented evidence, not a new evaluation performed for this handover. Synthetic fixtures verify numerical consistency only. The candidate must not be added to Phase 2 aggregate results or treated as field-performance evidence.
+
+Research Phase 3 means XAI and region alignment. The separate product project also uses a Phase 3 label for model release/inference; these are different milestones. The export model card describes an interim product policy that abstains with `uncertain`, but product behavior itself lives in the separate repository.
 
 ## 9. Design Decisions
 
@@ -779,7 +829,7 @@ Planned:
 
 ### Time Risks
 
-The student has significant time remaining, but scope creep is still the main danger. The project should avoid adding many features before writing up the strong results already obtained.
+The repository does not establish the current submission deadline. Remaining work should be prioritized against the actual deadline, with analysis and dissertation writing ahead of optional features.
 
 ### Known Weaknesses
 
@@ -787,7 +837,7 @@ The student has significant time remaining, but scope creep is still the main da
 2. OOD evaluation is pending.
 3. XAI is pending.
 4. Matching checkpoints for all 12 Phase 2 runs are not fully available locally.
-5. The current analysis is strong but still needs dissertation narrative.
+5. The analysis still needs a dissertation narrative and statistical interpretation.
 
 ## 12. Advice for Another AI Assistant
 
@@ -826,7 +876,7 @@ The best next work is not more model training. The best next work is:
 
 Checkpoint handling:
 
-Only `seed_41` checkpoint files are visible locally at the time of this document. The result artifacts cover all 12 runs, but image-level inference needs matching checkpoint files. The error-analysis script validates hashes for this reason.
+The local `models/phase2/` folder contains four `seed_41/best.pth` files. Their hashes do not match the corresponding historical benchmark logs. The result artifacts cover all 12 runs, but image-level inference needs matching checkpoint files. The separate seed-44 candidate does not replace those historical checkpoints for benchmark analysis.
 
 Integrity report:
 
@@ -836,9 +886,9 @@ Colab continuation:
 
 Some Phase 2 work was run across multiple Colab sessions/accounts due GPU quota limits. This should be described honestly as continuation/recovery using persisted Google Drive artifacts, not as fully fresh independent runs.
 
-Markdown folders:
+Documentation folders:
 
-Some local documentation folders are ignored by git, but they contain important project memory. If reviewing only tracked GitHub files, some context may be missing.
+Current project notes live under `Documentation/`. Some older documents still refer to the previous `Markdown Files/` location; interpret those as historical paths. Archived notes describe earlier scope and should not override current source code and saved evidence.
 
 ### Suggested Framing for Feedback
 
@@ -851,7 +901,7 @@ When reviewing this project, assess it on:
 5. Quality of Phase 2 analysis.
 6. Readiness for Phase 3 XAI and Phase 5 robustness work.
 
-The project is already stronger than a basic undergraduate classifier project. The main remaining challenge is turning the strong implementation and benchmark evidence into a polished research narrative with statistical testing, qualitative analysis, and honest limitations.
+The main remaining challenge is turning the implementation and benchmark evidence into a research narrative with statistical testing, qualitative analysis, and explicit limitations.
 
 ## Appendix A: Key Repository Areas
 
@@ -883,14 +933,19 @@ Contains thin notebooks for Colab execution:
 1. Phase 1 live smoke artifact notebook.
 2. Phase 2 benchmark runner notebook.
 3. Legacy Plant Disease notebook retained for context.
+4. Separate EfficientNet-B0 seed-44 release-candidate notebook.
 
 `notebooks/`
 
 Legacy/local notebooks. `01` to `03` are aligned with current `src` pipeline; severity notebooks are parked/deprecated.
 
-`Markdown Files/`
+`Documentation/`
 
-Local planning, documentation, reviews, and phase checklists. This folder may be gitignored but is important for project history.
+Planning, change history, lab logs, reviews, phase checklists, and research-to-product boundary notes. Some historical documents still use the old `Markdown Files/` path.
+
+`context/project-context.md`
+
+This standalone external-AI handover, with a short overview followed by detailed project context.
 
 ## Appendix B: Commands Worth Knowing
 
@@ -939,3 +994,22 @@ Avoid:
 1. "Multimodal" unless a non-image modality is actually added.
 2. "Stress detection" unless the severity/stress track becomes active again.
 3. "Novel architecture" unless a genuinely new model contribution is developed.
+
+## Appendix D: Evidence Behind This Handover
+
+The 2026-10-08 refresh checked the existing overview against these repository sources:
+
+| Topic | Main evidence |
+|---|---|
+| Current scope and execution | `README.md`; `Documentation/plans/implementation_plan2_chatgpt_edited.md` |
+| Class mapping and preprocessing | `src/utils.py`; `src/datasets.py`; `src/transforms.py` |
+| Dataset totals and frozen split | `CSV/plantvillage_multiclass_labels.csv`; `CSV/plantvillage_{train,val,test}.csv`; `results/split_manifests/latest_split_manifest.json` |
+| Integrity findings and their interpretation | `src/integrity.py`; `results/integrity_reports/latest_integrity_report.txt`; Phase 1 sign-off documentation |
+| Model and training protocol | `src/model_registry.py`; `src/training.py`; `src/run_phase2_benchmark.py`; per-run `metrics.json` |
+| Twelve-run results | `results/phase2/runs/<model>/seed_<seed>/metrics.json`; `results/phase2/model_summary_mean_std.csv`; `results/phase2/analysis/analysis_summary.json` |
+| Mistake-gallery constraints | `src/phase2_error_analysis.py`; local checkpoint hashes compared with per-run experiment logs |
+| Remaining research work | `Documentation/phase2/phase2_execution_checklist.md`; `Documentation/phase3/phase3_notes.md`; implementation plan |
+| Product candidate and repository boundary | `src/export_model_release.py`; `Google Colab/mvp_efficientnet_release_candidate.ipynb`; July entries in `Documentation/docs/lab_log.md` and `Documentation/docs/documentation.md` |
+| Existing checks | `tests/test_dataset_schema.py`; `tests/test_split_leakage.py`; `tests/test_integrity.py` |
+
+Code and saved results establish what is present here. Planning documents establish intended work. Private candidate evaluation and the external product's runtime behavior are described only to the extent documented in this repository.

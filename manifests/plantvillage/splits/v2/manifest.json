@@ -1,0 +1,138 @@
+{
+  "protocol_version": "v2",
+  "description": "Leaf-grouped PlantVillage split. Supersedes split v1 for new experiments; v1 is retained unchanged.",
+  "created_utc": "2026-11-11T21:35:11+00:00",
+  "seed": 42,
+  "label_column": "class_label",
+  "fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "git_commit_at_build": "50dd6672a2107c20c0dd2c5a8943544d6035f5dd",
+  "builder": "src/build_split_v2.py",
+  "rules": {
+    "sequence_guard_gap": 20,
+    "min_sequence_series_size": 50,
+    "near_duplicate_max_distance": 2,
+    "explicit_leaf_series": [
+      "gh_hl leaf",
+      "ghlb leaf",
+      "ghlb2 leaf",
+      "ghlb2es leaf",
+      "ghlb_ps leaf"
+    ],
+    "series_aliases": {
+      "Tomato___Target_Spot|com.g_tgs_fl": "com.g_fl"
+    }
+  },
+  "inputs": {
+    "labels_csv": {
+      "path": "CSV/plantvillage_multiclass_labels.csv",
+      "sha256_lf": "3a11bdba9e8f3a5b5c0efc3d13675ed805b47bc4b1f3ee753ba9d21c1d133821",
+      "matches_v1_manifest": true,
+      "rows": 20638
+    },
+    "leaf_map": {
+      "path": "manifests/plantvillage/upstream/leaf-map.json",
+      "sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+      "repository": "https://github.com/spMohanty/PlantVillage-Dataset",
+      "file": "leaf-map.json",
+      "repository_head_when_copied": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+      "last_commit_touching_file": "40789680ba2e6382608dba47b397688fcbd0d04a",
+      "copied_on": "2026-11-11"
+    }
+  },
+  "splits": {
+    "train": {
+      "path": "manifests/plantvillage/splits/v2/train.csv",
+      "sha256": "46db2cd094290ec4bce7cb86e25d9162aa10e47bce54a89166a7bed79c6b535d",
+      "rows": 14250,
+      "class_counts": {
+        "0": 1028,
+        "1": 685,
+        "2": 104,
+        "3": 696,
+        "4": 696,
+        "5": 1106,
+        "6": 1488,
+        "7": 696,
+        "8": 1308,
+        "9": 664,
+        "10": 1179,
+        "11": 1172,
+        "12": 980,
+        "13": 2215,
+        "14": 233
+      }
+    },
+    "val": {
+      "path": "manifests/plantvillage/splits/v2/val.csv",
+      "sha256": "086fbc2b131c1587b07f457f625a85d38aa018d086ab729f4bbbf63432ea89f1",
+      "rows": 3101,
+      "class_counts": {
+        "0": 224,
+        "1": 154,
+        "2": 24,
+        "3": 152,
+        "4": 152,
+        "5": 240,
+        "6": 320,
+        "7": 152,
+        "8": 293,
+        "9": 144,
+        "10": 256,
+        "11": 252,
+        "12": 212,
+        "13": 476,
+        "14": 50
+      }
+    },
+    "test": {
+      "path": "manifests/plantvillage/splits/v2/test.csv",
+      "sha256": "ffd8937356b1bef796ef495559fef2b2bf1c63d544657270abfa3bcfa080072e",
+      "rows": 3111,
+      "class_counts": {
+        "0": 226,
+        "1": 158,
+        "2": 24,
+        "3": 152,
+        "4": 152,
+        "5": 239,
+        "6": 319,
+        "7": 152,
+        "8": 298,
+        "9": 144,
+        "10": 256,
+        "11": 252,
+        "12": 212,
+        "13": 477,
+        "14": 50
+      }
+    }
+  },
+  "excluded": {
+    "path": "manifests/plantvillage/splits/v2/excluded.csv",
+    "sha256": "e3331b94755337d20b863927dfe4e522d9eed52ed81e3979fbbc124cad21cacd",
+    "rows": 176,
+    "by_reason": {
+      "exact_duplicate_of": 14,
+      "label_conflict_same_leaf_in": 2,
+      "sequence_guard_gap": 160
+    }
+  },
+  "image_index": {
+    "path": "manifests/plantvillage/image_index.csv",
+    "sha256": "87f76c6d64875d522cc2a51f90155f4739e8aba6a8eea86803e812acc65f9dec",
+    "rows": 20638
+  },
+  "invariants": {
+    "groups_spanning_partitions": 0,
+    "upstream_leaves_spanning_partitions": 0,
+    "identical_images_spanning_partitions": 0,
+    "identical_images_kept_more_than_once": 0,
+    "near_duplicates_spanning_partitions": 0,
+    "sequence_pairs_closer_than_gap": 0,
+    "sequence_min_cross_partition_distance": 21
+  }
+}

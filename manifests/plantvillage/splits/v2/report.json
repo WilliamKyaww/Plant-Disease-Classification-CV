@@ -1,0 +1,398 @@
+{
+  "images_v1": 20638,
+  "images_v2": 20462,
+  "split_sizes": {
+    "train": 14250,
+    "val": 3101,
+    "test": 3111
+  },
+  "excluded": {
+    "total": 176,
+    "by_reason": {
+      "exact_duplicate_of": 14,
+      "label_conflict_same_leaf_in": 2,
+      "sequence_guard_gap": 160
+    }
+  },
+  "image_source_counts": {
+    "capture_sequence": 2715,
+    "filename_leaf_id": 1579,
+    "neighbour_of_mapped": 1,
+    "singleton": 4,
+    "upstream_leaf_map": 14935,
+    "upstream_leaf_map_alias": 1404
+  },
+  "leaf_groups_total": 5140,
+  "near_duplicate_pairs": 20,
+  "per_class": {
+    "Pepper - Healthy": {
+      "images_v1": 1478,
+      "images_v2": 1478,
+      "excluded": 0,
+      "train": {
+        "images": 1028,
+        "share": 0.6955,
+        "leaf_groups": 114,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 224,
+        "share": 0.1516,
+        "leaf_groups": 26,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 226,
+        "share": 0.1529,
+        "leaf_groups": 27,
+        "capture_sequence_images": 0
+      }
+    },
+    "Pepper - Bacterial Spot": {
+      "images_v1": 997,
+      "images_v2": 997,
+      "excluded": 0,
+      "train": {
+        "images": 685,
+        "share": 0.6871,
+        "leaf_groups": 118,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 154,
+        "share": 0.1545,
+        "leaf_groups": 29,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 158,
+        "share": 0.1585,
+        "leaf_groups": 28,
+        "capture_sequence_images": 0
+      }
+    },
+    "Potato - Healthy": {
+      "images_v1": 152,
+      "images_v2": 152,
+      "excluded": 0,
+      "train": {
+        "images": 104,
+        "share": 0.6842,
+        "leaf_groups": 26,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 24,
+        "share": 0.1579,
+        "leaf_groups": 6,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 24,
+        "share": 0.1579,
+        "leaf_groups": 6,
+        "capture_sequence_images": 0
+      }
+    },
+    "Potato - Early Blight": {
+      "images_v1": 1000,
+      "images_v2": 1000,
+      "excluded": 0,
+      "train": {
+        "images": 696,
+        "share": 0.696,
+        "leaf_groups": 174,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      }
+    },
+    "Potato - Late Blight": {
+      "images_v1": 1000,
+      "images_v2": 1000,
+      "excluded": 0,
+      "train": {
+        "images": 696,
+        "share": 0.696,
+        "leaf_groups": 174,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Healthy": {
+      "images_v1": 1591,
+      "images_v2": 1585,
+      "excluded": 6,
+      "train": {
+        "images": 1106,
+        "share": 0.6978,
+        "leaf_groups": 427,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 240,
+        "share": 0.1514,
+        "leaf_groups": 92,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 239,
+        "share": 0.1508,
+        "leaf_groups": 93,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Bacterial Spot": {
+      "images_v1": 2127,
+      "images_v2": 2127,
+      "excluded": 0,
+      "train": {
+        "images": 1488,
+        "share": 0.6996,
+        "leaf_groups": 372,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 320,
+        "share": 0.1504,
+        "leaf_groups": 80,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 319,
+        "share": 0.15,
+        "leaf_groups": 80,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Early Blight": {
+      "images_v1": 1000,
+      "images_v2": 1000,
+      "excluded": 0,
+      "train": {
+        "images": 696,
+        "share": 0.696,
+        "leaf_groups": 173,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 152,
+        "share": 0.152,
+        "leaf_groups": 38,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Late Blight": {
+      "images_v1": 1909,
+      "images_v2": 1899,
+      "excluded": 10,
+      "train": {
+        "images": 1308,
+        "share": 0.6888,
+        "leaf_groups": 670,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 293,
+        "share": 0.1543,
+        "leaf_groups": 129,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 298,
+        "share": 0.1569,
+        "leaf_groups": 141,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Leaf Mold": {
+      "images_v1": 952,
+      "images_v2": 952,
+      "excluded": 0,
+      "train": {
+        "images": 664,
+        "share": 0.6975,
+        "leaf_groups": 166,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 144,
+        "share": 0.1513,
+        "leaf_groups": 36,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 144,
+        "share": 0.1513,
+        "leaf_groups": 36,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Septoria Leaf Spot": {
+      "images_v1": 1771,
+      "images_v2": 1691,
+      "excluded": 80,
+      "train": {
+        "images": 1179,
+        "share": 0.6972,
+        "leaf_groups": 174,
+        "capture_sequence_images": 483
+      },
+      "val": {
+        "images": 256,
+        "share": 0.1514,
+        "leaf_groups": 37,
+        "capture_sequence_images": 104
+      },
+      "test": {
+        "images": 256,
+        "share": 0.1514,
+        "leaf_groups": 38,
+        "capture_sequence_images": 104
+      }
+    },
+    "Tomato - Spider Mites": {
+      "images_v1": 1676,
+      "images_v2": 1676,
+      "excluded": 0,
+      "train": {
+        "images": 1172,
+        "share": 0.6993,
+        "leaf_groups": 293,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 252,
+        "share": 0.1504,
+        "leaf_groups": 63,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 252,
+        "share": 0.1504,
+        "leaf_groups": 63,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Target Spot": {
+      "images_v1": 1404,
+      "images_v2": 1404,
+      "excluded": 0,
+      "train": {
+        "images": 980,
+        "share": 0.698,
+        "leaf_groups": 245,
+        "capture_sequence_images": 0
+      },
+      "val": {
+        "images": 212,
+        "share": 0.151,
+        "leaf_groups": 53,
+        "capture_sequence_images": 0
+      },
+      "test": {
+        "images": 212,
+        "share": 0.151,
+        "leaf_groups": 53,
+        "capture_sequence_images": 0
+      }
+    },
+    "Tomato - Yellow Leaf Curl Virus": {
+      "images_v1": 3208,
+      "images_v2": 3168,
+      "excluded": 40,
+      "train": {
+        "images": 2215,
+        "share": 0.6992,
+        "leaf_groups": 467,
+        "capture_sequence_images": 1071
+      },
+      "val": {
+        "images": 476,
+        "share": 0.1503,
+        "leaf_groups": 103,
+        "capture_sequence_images": 230
+      },
+      "test": {
+        "images": 477,
+        "share": 0.1506,
+        "leaf_groups": 100,
+        "capture_sequence_images": 230
+      }
+    },
+    "Tomato - Mosaic Virus": {
+      "images_v1": 373,
+      "images_v2": 333,
+      "excluded": 40,
+      "train": {
+        "images": 233,
+        "share": 0.6997,
+        "leaf_groups": 0,
+        "capture_sequence_images": 233
+      },
+      "val": {
+        "images": 50,
+        "share": 0.1502,
+        "leaf_groups": 0,
+        "capture_sequence_images": 50
+      },
+      "test": {
+        "images": 50,
+        "share": 0.1502,
+        "leaf_groups": 0,
+        "capture_sequence_images": 50
+      }
+    }
+  },
+  "v1_to_v2_movement": {
+    "test->test": 475,
+    "test->train": 2125,
+    "test->val": 465,
+    "train->test": 2153,
+    "train->train": 9998,
+    "train->val": 2176,
+    "val->test": 483,
+    "val->train": 2127,
+    "val->val": 460
+  },
+  "invariants": {
+    "groups_spanning_partitions": 0,
+    "upstream_leaves_spanning_partitions": 0,
+    "identical_images_spanning_partitions": 0,
+    "identical_images_kept_more_than_once": 0,
+    "near_duplicates_spanning_partitions": 0,
+    "sequence_pairs_closer_than_gap": 0,
+    "sequence_min_cross_partition_distance": 21
+  },
+  "flags": [
+    "label_conflict: leaf 'gh_hl leaf 170' appears in {'Tomato_Late_blight': 1, 'Tomato_healthy': 1}; copies outside 'Tomato_healthy' excluded",
+    "label_conflict: leaf 'gh_hl leaf 173' appears in {'Tomato_Late_blight': 1, 'Tomato_healthy': 1}; copies outside 'Tomato_healthy' excluded"
+  ]
+}
