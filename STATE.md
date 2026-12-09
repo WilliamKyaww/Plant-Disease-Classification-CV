@@ -13,8 +13,8 @@
 
 The v2 pipeline is on GitHub (`2dc8baf`, repository now
 `WilliamKyaww/Plant-Disease-Classification-CV`) and ran end to end on a Kaggle
-T4 (smoke run S-K1, `EVIDENCE.md`). The smoke evidence and the entry-script
-commit update are uncommitted.
+T4 (smoke run S-K1, `EVIDENCE.md`). The smoke evidence is committed under
+`results/v2/smoke/2026-12-09-kaggle-v1/` (`049016a`). Nothing is mid-change.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
 images); private kernel `williamkyaww/pdd-train-v2`. PlantDoc and Field-PV are
