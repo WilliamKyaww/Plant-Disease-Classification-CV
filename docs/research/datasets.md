@@ -17,8 +17,8 @@ tool and still needs confirming.
 | Dataset | Role | Our classes | Images for our classes | Licence | Collection |
 | --- | --- | --- | --- | --- | --- |
 | PlantVillage | Source (train, validation, in-distribution test) | 15 of 15 | 20,638 (20,462 in split v2) | CC BY-SA 3.0 (upstream dataset card) | Single leaves on plain backgrounds, controlled conditions |
-| PlantDoc (classification release) | External test A | 12 of 15 | 1,098 | CC BY 4.0 | Web images (Google Images, Ecosia), whole images |
-| Field-PV | External test B | 15 of 15 | 227 | None stated | Web images (Google, Bing), cropped to one leaf |
+| PlantDoc (classification release) | External test A | 12 of 15 | 1,098 listed; 1,021 scored after exclusions | CC BY 4.0 | Web images (Google Images, Ecosia), whole images |
+| Field-PV | External test B | 15 of 15 | 227 (no exclusions) | None stated | Web images (Google, Bing), cropped to one leaf |
 | PLD | Potato field test | 3 | 4,062 reported; per-class counts unverified | *Unverified* | Reported: captured in Central Punjab, Pakistan |
 | Shabrina et al. potato | Potato field test | 2 | 548 | CC BY 4.0 | Smartphones on farms, Central Java, Indonesia, August 2023 |
 | PlantWild v1 | Optional field-training pool | 13 of 15 | *Unverified* | CC BY-NC-ND 4.0 | Web images (Google, Ecosia, Baidu) |
@@ -44,37 +44,56 @@ tool and still needs confirming.
 
 ## PlantDoc
 
-- **Release:** <https://github.com/pratikkayal/PlantDoc-Dataset>, branch
-  `master`, last pushed 2021-05-02 (checked).
+- **Release:** <https://github.com/pratikkayal/PlantDoc-Dataset>, pinned at
+  commit `5467f6012d78d1c446145d5f582da6096f852ae8` (2021-05-02, the latest).
 - **Contents (file listing counted):** 2,578 images in 28 class folders, 2,342
   under `train/` and 236 under `test/`; about 1 GB.
-- **What it is:** the README calls it "Cropped-PlantDoc", but the count matches
-  the paper's uncropped set (2,598 images), not its 9,216 leaf crops, and the
-  files average about 390 KB. Treat it as whole images with one label each;
-  confirm by viewing after download.
+- **What it is:** the README calls it "Cropped-PlantDoc", but it holds the
+  paper's uncropped images, not its 9,216 leaf crops. Confirmed by viewing a
+  seeded sample of 24 (2026-11-12): whole plants, several leaves per image,
+  collages and stock-photo watermarks. Image widths range from 115 to 6,000
+  pixels.
 - **Paper (read in full):** images were downloaded from Google Images and Ecosia
   using the 38 PlantVillage class names, filtered by four people against APSNet
   guidance, each image checked by two; classes with fewer than 50 images were
   dropped. The authors state that some images may be wrongly labelled.
-- **Issues found in the listing:** 12 groups of byte-identical files; 11 span
-  `train/` and `test/`; 9 carry two different labels, including potato early
-  blight against late blight.
+- **Duplicates (manifest v1, 2026-11-12):** within our 13 classes, 48 groups of
+  identical or near-identical images; 41 of them were found only by dHash
+  (resized copies). All 41 were checked by eye and each is one photograph. The
+  same photograph often carries two labels, for example potato early blight and
+  tomato early blight. 56 copies with conflicting labels and 21 further
+  same-label copies are excluded, leaving **1,023 of 1,100 images**.
+- **Included images per class:** pepper healthy 61, pepper bacterial spot 67,
+  potato early blight 102, potato late blight 93, tomato healthy 63, tomato
+  bacterial spot 105, tomato early blight 77, tomato late blight 100, leaf mold
+  90, Septoria leaf spot 138, spider mites 2, yellow leaf curl virus 72, mosaic
+  virus 53. With a minimum support of 5, 12 classes and 1,021 images are scored.
+- **No image matches PlantVillage** (SHA-256 or dHash within 2 bits).
 - **Use here:** `train/` and `test/` are pooled into one evaluation set, because
   nothing is trained on PlantDoc in the core study.
+- **Manifest:** `manifests/external/plantdoc/v1/`.
 - **Detection release:** a separate repository holds bounding boxes for the same
   images; cropping leaves from them is a possible second evaluation view.
 
 ## Field-PV
 
 - **Release:** inside <https://github.com/PatrickGui/FPDR> under
-  `data/Field-PlantVillage/` (checked): 665 images in 38 class folders. The same
-  repository holds the synthetic `Syn-PlantVillage` set, which is not field data.
+  `data/Field-PlantVillage/`, pinned at commit
+  `58e393c685ad065e7109c7685b0c05d488abfc6d` (2021-10-25, the latest): 665
+  images in 38 class folders. The same repository holds the synthetic
+  `Syn-PlantVillage` set, which is not field data.
 - **Paper (read in full):** images come from Google Image Search and Bing Image
   Search for the 38 PlantVillage categories, cropped so that each contains one
   leaf; at least 8 per category; used only as a test set.
 - **Licence:** the repository has no licence file. Use is limited to evaluation;
   images are not redistributed.
-- **Use here:** the 15 folders for our classes, 227 images.
+- **Use here:** the 15 folders for our classes, 227 images (8 to 37 per class).
+- **Manifest v1 (2026-11-12):** all 227 decode; none is duplicated within the set
+  and none matches PlantVillage. `manifests/external/field_pv/v1/`.
+- **Overlap with PlantDoc:** 23 of the 227 are the same photograph as a PlantDoc
+  image (checked by eye). In 6 the two datasets give different labels. In one,
+  Field-PV's Target Spot image carries the printed caption "Septoria Leaf
+  Spot", so Field-PV's labels are not error-free either. Handling: DEC-014.
 
 ## PLD (Potato Leaf Dataset)
 
@@ -147,9 +166,11 @@ PlantDoc's own figure labels its plain `<crop> leaf` classes as healthy.
 
 ## Open verification items
 
-- [ ] PlantDoc: view images to confirm they are whole images; fix the duplicate
-      exclusions; screen against PlantVillage and Field-PV.
-- [ ] Field-PV: screen against PlantDoc (both draw on Google Images).
+- [x] PlantDoc: whole images confirmed; duplicate exclusions applied; screened
+      against PlantVillage and Field-PV (2026-11-12).
+- [x] Field-PV: screened against PlantVillage and PlantDoc (2026-11-12).
+- [ ] Decide how to treat the 6 photographs labelled differently in PlantDoc and
+      Field-PV (DEC-014).
 - [ ] PLD: locate the authors' release, licence and counts.
 - [ ] Shabrina: confirm that "phytophthora" is late blight with the article text.
 - [ ] PlantWild: per-class counts; de-duplication against all test sets.

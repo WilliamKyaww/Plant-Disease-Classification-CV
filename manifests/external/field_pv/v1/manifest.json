@@ -1,0 +1,223 @@
+{
+  "dataset": "field_pv",
+  "manifest_version": "v1",
+  "created_utc": "2026-11-12T22:04:28+00:00",
+  "builder": "src/external_manifest.py",
+  "git_commit_at_build": "b3d760f8810e683440edc51db75fedfcfa9eb537",
+  "pillow_version": "11.1.0",
+  "source": {
+    "kind": "github",
+    "repository": "https://github.com/PatrickGui/FPDR",
+    "commit": "58e393c685ad065e7109c7685b0c05d488abfc6d",
+    "prefix": "data/Field-PlantVillage"
+  },
+  "inputs": {
+    "class_map": {
+      "path": "manifests/external/class_map.csv",
+      "sha256": "9d09ea7a3472fef266c372911829d915c1956a732275adeb61180d81c7929223"
+    },
+    "plantvillage_index": {
+      "path": "manifests/plantvillage/image_index.csv",
+      "sha256": "87f76c6d64875d522cc2a51f90155f4739e8aba6a8eea86803e812acc65f9dec"
+    },
+    "flag_against": {}
+  },
+  "rules": {
+    "image_extensions": [
+      ".jpg",
+      ".jpeg",
+      ".png"
+    ],
+    "near_duplicate_max_distance": 2,
+    "exclusion_priority": [
+      "unreadable",
+      "matches_plantvillage",
+      "duplicate_conflicting_labels",
+      "duplicate_of"
+    ],
+    "byte_identity_checked_against": "all classes of the release",
+    "near_identity_checked_against": "evaluated classes only",
+    "minimum_class_support": "applied at evaluation time (docs/research/protocol.md, section 4)"
+  },
+  "images_csv": {
+    "path": "manifests/external/field_pv/v1/images.csv",
+    "sha256": "048bf4fe13fe150fe992a94ef758c32c74a2ab0c68b1f98a44af40d4816a29e6",
+    "rows": 227
+  },
+  "counts": {
+    "files_listed": 665,
+    "images_in_evaluated_classes": 227,
+    "included": 227,
+    "excluded": {
+      "total": 0,
+      "by_reason": {}
+    },
+    "duplicate_groups": 0,
+    "ignored_non_image_files": {},
+    "images_in_other_classes": {
+      "01Orange___Haunglongbing_(Citrus_greening)": 33,
+      "02Apple___Apple_scab": 32,
+      "03Apple___Black_rot": 19,
+      "04Apple___Cedar_apple_rust": 12,
+      "05Apple___healthy": 9,
+      "06Blueberry___healthy": 12,
+      "07Cherry_(including_sour)___healthy": 10,
+      "08Cherry_(including_sour)___Powdery_mildew": 10,
+      "09Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 22,
+      "10Corn_(maize)___Common_rust_": 15,
+      "11Corn_(maize)___healthy": 28,
+      "12Corn_(maize)___Northern_Leaf_Blight": 17,
+      "13Grape___Black_rot": 9,
+      "14Grape___Esca_(Black_Measles)": 11,
+      "15Grape___healthy": 20,
+      "16Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 12,
+      "17Peach___Bacterial_spot": 20,
+      "18Peach___healthy": 11,
+      "24Raspberry___healthy": 8,
+      "25Soybean___healthy": 23,
+      "26Squash___Powdery_mildew": 25,
+      "27Strawberry___healthy": 32,
+      "28Strawberry___Leaf_scorch": 48
+    }
+  },
+  "classes": [
+    {
+      "class_label": 0,
+      "clean_name": "Pepper - Healthy",
+      "external_class": "20Pepper,_bell___healthy",
+      "match": "exact",
+      "listed": 9,
+      "found": 9,
+      "included": 9
+    },
+    {
+      "class_label": 1,
+      "clean_name": "Pepper - Bacterial Spot",
+      "external_class": "19Pepper,_bell___Bacterial_spot",
+      "match": "exact",
+      "listed": 13,
+      "found": 13,
+      "included": 13
+    },
+    {
+      "class_label": 2,
+      "clean_name": "Potato - Healthy",
+      "external_class": "22Potato___healthy",
+      "match": "exact",
+      "listed": 10,
+      "found": 10,
+      "included": 10
+    },
+    {
+      "class_label": 3,
+      "clean_name": "Potato - Early Blight",
+      "external_class": "21Potato___Early_blight",
+      "match": "exact",
+      "listed": 11,
+      "found": 11,
+      "included": 11
+    },
+    {
+      "class_label": 4,
+      "clean_name": "Potato - Late Blight",
+      "external_class": "23Potato___Late_blight",
+      "match": "exact",
+      "listed": 15,
+      "found": 15,
+      "included": 15
+    },
+    {
+      "class_label": 5,
+      "clean_name": "Tomato - Healthy",
+      "external_class": "31Tomato___healthy",
+      "match": "exact",
+      "listed": 11,
+      "found": 11,
+      "included": 11
+    },
+    {
+      "class_label": 6,
+      "clean_name": "Tomato - Bacterial Spot",
+      "external_class": "29Tomato___Bacterial_spot",
+      "match": "exact",
+      "listed": 10,
+      "found": 10,
+      "included": 10
+    },
+    {
+      "class_label": 7,
+      "clean_name": "Tomato - Early Blight",
+      "external_class": "30Tomato__Early_blight",
+      "match": "exact",
+      "listed": 19,
+      "found": 19,
+      "included": 19
+    },
+    {
+      "class_label": 8,
+      "clean_name": "Tomato - Late Blight",
+      "external_class": "32Tomato__Late__Blight",
+      "match": "exact",
+      "listed": 28,
+      "found": 28,
+      "included": 28
+    },
+    {
+      "class_label": 9,
+      "clean_name": "Tomato - Leaf Mold",
+      "external_class": "33Tomato___Leaf_Mold",
+      "match": "exact",
+      "listed": 17,
+      "found": 17,
+      "included": 17
+    },
+    {
+      "class_label": 10,
+      "clean_name": "Tomato - Septoria Leaf Spot",
+      "external_class": "34Tomato___Septoria_leaf_spot",
+      "match": "exact",
+      "listed": 17,
+      "found": 17,
+      "included": 17
+    },
+    {
+      "class_label": 11,
+      "clean_name": "Tomato - Spider Mites",
+      "external_class": "35Tomato_Spider_mites Two-spotted_spider_mite",
+      "match": "exact",
+      "listed": 11,
+      "found": 11,
+      "included": 11
+    },
+    {
+      "class_label": 12,
+      "clean_name": "Tomato - Target Spot",
+      "external_class": "36Tomato___Target_Spot",
+      "match": "exact",
+      "listed": 11,
+      "found": 11,
+      "included": 11
+    },
+    {
+      "class_label": 13,
+      "clean_name": "Tomato - Yellow Leaf Curl Virus",
+      "external_class": "38Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "match": "exact",
+      "listed": 37,
+      "found": 37,
+      "included": 37
+    },
+    {
+      "class_label": 14,
+      "clean_name": "Tomato - Mosaic Virus",
+      "external_class": "37Tomato___Tomato_mosaic_virus",
+      "match": "exact",
+      "listed": 8,
+      "found": 8,
+      "included": 8
+    }
+  ],
+  "count_mismatches": [],
+  "overlap_with_other_test_sets": {},
+  "unreadable_files": {}
+}

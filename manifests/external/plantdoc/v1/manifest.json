@@ -1,0 +1,228 @@
+{
+  "dataset": "plantdoc",
+  "manifest_version": "v1",
+  "created_utc": "2026-11-12T22:05:34+00:00",
+  "builder": "src/external_manifest.py",
+  "git_commit_at_build": "b3d760f8810e683440edc51db75fedfcfa9eb537",
+  "pillow_version": "11.1.0",
+  "source": {
+    "kind": "github",
+    "repository": "https://github.com/pratikkayal/PlantDoc-Dataset",
+    "commit": "5467f6012d78d1c446145d5f582da6096f852ae8",
+    "prefix": ""
+  },
+  "inputs": {
+    "class_map": {
+      "path": "manifests/external/class_map.csv",
+      "sha256": "9d09ea7a3472fef266c372911829d915c1956a732275adeb61180d81c7929223"
+    },
+    "plantvillage_index": {
+      "path": "manifests/plantvillage/image_index.csv",
+      "sha256": "87f76c6d64875d522cc2a51f90155f4739e8aba6a8eea86803e812acc65f9dec"
+    },
+    "flag_against": {
+      "field_pv": {
+        "path": "manifests/external/field_pv/v1/images.csv",
+        "sha256": "048bf4fe13fe150fe992a94ef758c32c74a2ab0c68b1f98a44af40d4816a29e6"
+      }
+    }
+  },
+  "rules": {
+    "image_extensions": [
+      ".jpg",
+      ".jpeg",
+      ".png"
+    ],
+    "near_duplicate_max_distance": 2,
+    "exclusion_priority": [
+      "unreadable",
+      "matches_plantvillage",
+      "duplicate_conflicting_labels",
+      "duplicate_of"
+    ],
+    "byte_identity_checked_against": "all classes of the release",
+    "near_identity_checked_against": "evaluated classes only",
+    "minimum_class_support": "applied at evaluation time (docs/research/protocol.md, section 4)"
+  },
+  "images_csv": {
+    "path": "manifests/external/plantdoc/v1/images.csv",
+    "sha256": "aae5e30e3b4174d2ab5c304fbabefec4c12406f1a0828be937c9cd3dbf0a6813",
+    "rows": 1100
+  },
+  "counts": {
+    "files_listed": 2581,
+    "images_in_evaluated_classes": 1100,
+    "included": 1023,
+    "excluded": {
+      "total": 77,
+      "by_reason": {
+        "duplicate_conflicting_labels": 56,
+        "duplicate_of": 21
+      }
+    },
+    "duplicate_groups": 48,
+    "ignored_non_image_files": {
+      "<root>": 2
+    },
+    "images_in_other_classes": {
+      "<root>": 1,
+      "Apple Scab Leaf": 93,
+      "Apple leaf": 91,
+      "Apple rust leaf": 89,
+      "Blueberry leaf": 117,
+      "Cherry leaf": 57,
+      "Corn Gray leaf spot": 68,
+      "Corn leaf blight": 192,
+      "Corn rust leaf": 116,
+      "Peach leaf": 112,
+      "Raspberry leaf": 119,
+      "Soyabean leaf": 65,
+      "Squash Powdery mildew leaf": 130,
+      "Strawberry leaf": 96,
+      "grape leaf": 69,
+      "grape leaf black rot": 64
+    }
+  },
+  "classes": [
+    {
+      "class_label": 0,
+      "clean_name": "Pepper - Healthy",
+      "external_class": "Bell_pepper leaf",
+      "match": "exact",
+      "listed": 61,
+      "found": 61,
+      "included": 61
+    },
+    {
+      "class_label": 1,
+      "clean_name": "Pepper - Bacterial Spot",
+      "external_class": "Bell_pepper leaf spot",
+      "match": "exact",
+      "listed": 71,
+      "found": 71,
+      "included": 67
+    },
+    {
+      "class_label": 2,
+      "clean_name": "Potato - Healthy",
+      "external_class": "",
+      "match": "none",
+      "listed": 0,
+      "found": 0,
+      "included": 0
+    },
+    {
+      "class_label": 3,
+      "clean_name": "Potato - Early Blight",
+      "external_class": "Potato leaf early blight",
+      "match": "exact",
+      "listed": 117,
+      "found": 117,
+      "included": 102
+    },
+    {
+      "class_label": 4,
+      "clean_name": "Potato - Late Blight",
+      "external_class": "Potato leaf late blight",
+      "match": "exact",
+      "listed": 105,
+      "found": 105,
+      "included": 93
+    },
+    {
+      "class_label": 5,
+      "clean_name": "Tomato - Healthy",
+      "external_class": "Tomato leaf",
+      "match": "exact",
+      "listed": 63,
+      "found": 63,
+      "included": 63
+    },
+    {
+      "class_label": 6,
+      "clean_name": "Tomato - Bacterial Spot",
+      "external_class": "Tomato leaf bacterial spot",
+      "match": "exact",
+      "listed": 110,
+      "found": 110,
+      "included": 105
+    },
+    {
+      "class_label": 7,
+      "clean_name": "Tomato - Early Blight",
+      "external_class": "Tomato Early blight leaf",
+      "match": "exact",
+      "listed": 88,
+      "found": 88,
+      "included": 77
+    },
+    {
+      "class_label": 8,
+      "clean_name": "Tomato - Late Blight",
+      "external_class": "Tomato leaf late blight",
+      "match": "exact",
+      "listed": 111,
+      "found": 111,
+      "included": 100
+    },
+    {
+      "class_label": 9,
+      "clean_name": "Tomato - Leaf Mold",
+      "external_class": "Tomato mold leaf",
+      "match": "exact",
+      "listed": 91,
+      "found": 91,
+      "included": 90
+    },
+    {
+      "class_label": 10,
+      "clean_name": "Tomato - Septoria Leaf Spot",
+      "external_class": "Tomato Septoria leaf spot",
+      "match": "exact",
+      "listed": 151,
+      "found": 151,
+      "included": 138
+    },
+    {
+      "class_label": 11,
+      "clean_name": "Tomato - Spider Mites",
+      "external_class": "Tomato two spotted spider mites leaf",
+      "match": "exact",
+      "listed": 2,
+      "found": 2,
+      "included": 2
+    },
+    {
+      "class_label": 12,
+      "clean_name": "Tomato - Target Spot",
+      "external_class": "",
+      "match": "none",
+      "listed": 0,
+      "found": 0,
+      "included": 0
+    },
+    {
+      "class_label": 13,
+      "clean_name": "Tomato - Yellow Leaf Curl Virus",
+      "external_class": "Tomato leaf yellow virus",
+      "match": "exact",
+      "listed": 76,
+      "found": 76,
+      "included": 72
+    },
+    {
+      "class_label": 14,
+      "clean_name": "Tomato - Mosaic Virus",
+      "external_class": "Tomato leaf mosaic virus",
+      "match": "exact",
+      "listed": 54,
+      "found": 54,
+      "included": 53
+    }
+  ],
+  "count_mismatches": [],
+  "overlap_with_other_test_sets": {
+    "field_pv": 23
+  },
+  "unreadable_files": {}
+}

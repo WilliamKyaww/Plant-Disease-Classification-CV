@@ -1,0 +1,31 @@
+dataset,external_class,class_label,clean_name,match,listed_images,note
+field_pv,"20Pepper,_bell___healthy",0,Pepper - Healthy,exact,9,Folder named after the PlantVillage class
+field_pv,"19Pepper,_bell___Bacterial_spot",1,Pepper - Bacterial Spot,exact,13,Folder named after the PlantVillage class
+field_pv,22Potato___healthy,2,Potato - Healthy,exact,10,Folder named after the PlantVillage class
+field_pv,21Potato___Early_blight,3,Potato - Early Blight,exact,11,Folder named after the PlantVillage class
+field_pv,23Potato___Late_blight,4,Potato - Late Blight,exact,15,Folder named after the PlantVillage class
+field_pv,31Tomato___healthy,5,Tomato - Healthy,exact,11,Folder named after the PlantVillage class
+field_pv,29Tomato___Bacterial_spot,6,Tomato - Bacterial Spot,exact,10,Folder named after the PlantVillage class
+field_pv,30Tomato__Early_blight,7,Tomato - Early Blight,exact,19,Folder named after the PlantVillage class
+field_pv,32Tomato__Late__Blight,8,Tomato - Late Blight,exact,28,Folder named after the PlantVillage class
+field_pv,33Tomato___Leaf_Mold,9,Tomato - Leaf Mold,exact,17,Folder named after the PlantVillage class
+field_pv,34Tomato___Septoria_leaf_spot,10,Tomato - Septoria Leaf Spot,exact,17,Folder named after the PlantVillage class
+field_pv,35Tomato_Spider_mites Two-spotted_spider_mite,11,Tomato - Spider Mites,exact,11,Folder named after the PlantVillage class
+field_pv,36Tomato___Target_Spot,12,Tomato - Target Spot,exact,11,Folder named after the PlantVillage class
+field_pv,38Tomato___Tomato_Yellow_Leaf_Curl_Virus,13,Tomato - Yellow Leaf Curl Virus,exact,37,Folder named after the PlantVillage class
+field_pv,37Tomato___Tomato_mosaic_virus,14,Tomato - Mosaic Virus,exact,8,Folder named after the PlantVillage class
+plantdoc,Bell_pepper leaf,0,Pepper - Healthy,exact,61,"Plain '<crop> leaf' classes are the healthy classes (paper, Figure 2)"
+plantdoc,Bell_pepper leaf spot,1,Pepper - Bacterial Spot,exact,71,Collected for PlantVillage 'Pepper bell Bacterial spot'; the label 'leaf spot' is broader
+plantdoc,,2,Potato - Healthy,none,0,No potato healthy class in PlantDoc
+plantdoc,Potato leaf early blight,3,Potato - Early Blight,exact,117,
+plantdoc,Potato leaf late blight,4,Potato - Late Blight,exact,105,
+plantdoc,Tomato leaf,5,Tomato - Healthy,exact,63,"Plain '<crop> leaf' classes are the healthy classes (paper, Figure 2)"
+plantdoc,Tomato leaf bacterial spot,6,Tomato - Bacterial Spot,exact,110,
+plantdoc,Tomato Early blight leaf,7,Tomato - Early Blight,exact,88,
+plantdoc,Tomato leaf late blight,8,Tomato - Late Blight,exact,111,
+plantdoc,Tomato mold leaf,9,Tomato - Leaf Mold,exact,91,
+plantdoc,Tomato Septoria leaf spot,10,Tomato - Septoria Leaf Spot,exact,151,
+plantdoc,Tomato two spotted spider mites leaf,11,Tomato - Spider Mites,exact,2,Too few images to be scored (minimum support)
+plantdoc,,12,Tomato - Target Spot,none,0,No tomato target spot class in PlantDoc
+plantdoc,Tomato leaf yellow virus,13,Tomato - Yellow Leaf Curl Virus,exact,76,Collected for PlantVillage 'Tomato Yellow Leaf Curl Virus'; name abbreviated
+plantdoc,Tomato leaf mosaic virus,14,Tomato - Mosaic Virus,exact,54,

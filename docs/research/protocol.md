@@ -100,25 +100,40 @@ balanced across partitions. Per-class counts are in `report.json`.
   to three capture campaigns, so background and lighting correlate with the
   label (Noyan, 2022). That bias is part of what the study measures.
 
-## 3. External data (Accepted roles; manifests not yet built)
+## 3. External data (Implemented)
 
 Roles and class coverage are in `datasets.md`. In brief: PlantDoc (test A) and
 Field-PV (test B) are the two external tests for all models; two potato field
 sets are added if they pass verification; PlantWild is used only if the optional
 added-field-data experiment runs.
 
-Before any external set is used:
+Before any external set is used, a frozen manifest
+(`manifests/external/<dataset>/<version>/`, built by `src/external_manifest.py`)
+lists every image of the evaluated classes with SHA-256, dHash, size, source
+folder and mapped class, and records each exclusion with its rule. The class
+map is `manifests/external/class_map.csv`. Releases held in a Git repository are
+read from a pinned commit, and every file is checked against that commit's
+content hash.
 
-1. a frozen manifest lists every file with SHA-256, dHash, source folder and
-   mapped class;
-2. duplicates are screened within the set, across external sets, and against
-   PlantVillage;
-3. the exclusion rules below are applied and recorded.
+Exclusion rules, applied mechanically in this order of priority, and fixed
+before any model is evaluated:
 
-External exclusion rules (**Proposed**): byte-identical images with conflicting
-labels are removed entirely; one copy of same-label duplicates is kept; images
-that duplicate a PlantVillage image are removed; classes below the minimum
-support are reported as unsupported. No image is removed for being difficult.
+1. **Unreadable:** the file does not decode as an image.
+2. **Matches PlantVillage:** byte-identical to, or within 2 bits of 64-bit dHash
+   of, any PlantVillage image (the training source).
+3. **Duplicate with conflicting labels:** byte-identical or near-identical
+   (dHash within 2 bits) copies carry different labels; every copy is removed.
+   Byte identity is checked against every class of the release, including
+   classes not evaluated; near identity only among the evaluated classes.
+4. **Further copy:** of a group of same-label duplicates, the first by path is
+   kept and the others removed.
+
+Overlap between two external test sets is recorded (`also_in`) and does not
+remove an image, because neither set is used for training. Whether photographs
+labelled differently in two test sets are scored is open (DEC-014, proposed:
+leave them out of scoring in both). Classes below
+the minimum support are not removed from the manifest; the support rule is
+applied at evaluation (section 4). No image is removed for being difficult.
 
 ## 4. Classes and matched-label evaluation (Accepted)
 
@@ -175,12 +190,9 @@ C0 to C2 so that they cannot masquerade as an effect of the augmentations.
 
 ## 7. Conditions
 
-**Accepted (DEC-005):** baseline; leaf-aware augmentation; a generic
-augmentation control; component ablation on ResNet50 and ViT-Small; feature-level
-methods as an ablation.
-
-**Proposed (DEC-011):** the same content arranged as a ladder on all four core
-models.
+**Accepted (DEC-011, 2026-11-12, amending DEC-005):** four conditions arranged
+as a ladder on all four core models, run in order so that each completed rung
+can be reported on its own.
 
 | Condition | Adds | Runs |
 | --- | --- | --- |
@@ -249,12 +261,14 @@ crop-first pipeline, and no model receives the crop identity at test time.
   similarity scores are not calibrated probabilities; a ViT image encoder means
   this is not a third architecture family.
 
-## 11. Uncertainty, calibration and attribution (Proposed, DEC-012)
+## 11. Uncertainty, calibration and attribution (Accepted, DEC-012)
 
 - Calibration from saved logits: expected calibration error, negative
   log-likelihood, Brier score; temperature fitted on PlantVillage validation.
 - Uncertainty: single-model confidence and the three-seed ensemble; error
-  against coverage on each evaluation set.
+  against coverage on each evaluation set. Monte Carlo dropout is not part of
+  the core; it is an optional comparison (task 7.06) that needs a dropout layer
+  trained into every model.
 - Attribution: Grad-CAM for CNNs and a transformer-compatible method, on a
   sample chosen by rule (not by inspecting errors). On PlantVillage, the share of
   attribution falling inside the leaf mask gives a number for "looking at the
@@ -287,8 +301,13 @@ folder.
 
 ## 14. To settle before the first baseline run
 
-- [ ] Owner decision on DEC-011 and DEC-012.
-- [ ] Confirm the five weight identifiers load and record their checksums.
-- [ ] Fix learning-rate procedure, epochs and minimum support (sections 4, 6).
-- [ ] PlantDoc and Field-PV manifests frozen, with duplicate screening.
-- [ ] Evaluation harness and run records tested on a smoke run.
+The parts of this protocol still marked Proposed are settled by these checklist
+tasks, in `docs/checklists/`:
+
+| Open item | Task |
+| --- | --- |
+| Minimum class support (section 4) | 1.14 |
+| The five weight identifiers load; checksums recorded (section 5) | 2.01, 2.02 |
+| Epochs, learning-rate values, weight decay, bootstrap settings (sections 6, 9) | 3.01, 3.02 |
+| Method definitions for each architecture (section 8) | 5.01 |
+| Vision-language library, checkpoint and prompts (section 10) | 6.01, 6.02 |
