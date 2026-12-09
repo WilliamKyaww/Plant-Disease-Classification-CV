@@ -6,29 +6,25 @@
 - **Project stage:** Protocol v2
 - **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
   (Phase 01 left open: 1.10 waits on DEC-014; potato sets deferred past January)
-- **Status:** In progress (local code done: 2.01, 2.03, 2.05 to 2.12, 2.16; Kaggle tasks next)
+- **Status:** In progress (all tasks done except 2.14, the Colab notebook; GPU smoke run S-K1 passed)
 - **Date updated:** 2026-12-09
 
 ## In progress
 
-Committed 2026-12-09 (`90df06b`): the v2 model registry, manifest datasets,
-transforms, metrics, paired bootstrap and their tests.
-
-Committed 2026-12-09 (`5a52826`): the training runner `src/train_v2.py`.
-
-Uncommitted, for review: `src/platform_data.py` (stage and verify datasets by
-hash) with tests, the Kaggle entry script `kaggle_kernels/train_v2/`, and a
-`PDD_CODE_CLEAN` flag in the runner's code record; 126 tests pass.
+The v2 pipeline is on GitHub (`2dc8baf`, repository now
+`WilliamKyaww/Plant-Disease-Classification-CV`) and ran end to end on a Kaggle
+T4 (smoke run S-K1, `EVIDENCE.md`). The smoke evidence and the entry-script
+commit update are uncommitted.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
-images, staged and hash-checked before upload; status ready). PlantDoc and
-Field-PV are not uploaded: the entry script downloads them from their pinned
-commits and verifies them, because 32 PlantDoc file names contain `?` (not
-storable on Windows) and neither source repository has a licence file.
+images); private kernel `williamkyaww/pdd-train-v2`. PlantDoc and Field-PV are
+downloaded from their pinned commits and verified inside each session, not
+re-hosted (32 PlantDoc file names contain `?`; neither source has a licence
+file).
 
-Blocked on the owner: the entry script downloads the code from GitHub at a
-stated commit, so the local commits must be pushed before the GPU smoke run
-(2.02, 2.04, 2.15).
+Before phase 03: the learning-rate check needs a decision on protocol section 6
+(three values per model); decide whether to pin the Kaggle environment;
+2.14 (Colab notebook) is the remaining Phase 02 task.
 
 ## Authorised scope
 

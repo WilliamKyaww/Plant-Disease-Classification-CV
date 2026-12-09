@@ -26,8 +26,8 @@ import sys
 import urllib.request
 import zipfile
 
-COMMIT = "REPLACE_WITH_FULL_COMMIT_SHA"
-REPO = "WilliamKyaww/Plant-Disease-Detection-CV"
+COMMIT = "2dc8bafd909c02d0fc8924cc67a2bb59170d7651"
+REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = True
 # One entry per train_v2 command; each is a list of command-line arguments.
 QUEUE = [

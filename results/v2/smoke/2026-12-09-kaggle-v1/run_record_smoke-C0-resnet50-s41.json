@@ -1,0 +1,287 @@
+{
+  "schema": "pdd-run-record/v2.0",
+  "run_id": "smoke-C0-resnet50-s41",
+  "kind": "smoke",
+  "status": "complete",
+  "created": "2026-12-09T20:01:56+00:00",
+  "config": {
+    "model": "resnet50",
+    "seed": 41,
+    "lr": 0.0001,
+    "condition": "C0",
+    "epochs": 1,
+    "warmup_epochs": 1,
+    "batch_size": 32,
+    "weight_decay": 0.0001,
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 2,
+    "smoke": true,
+    "max_per_class": 8,
+    "eval_sets": [
+      "pv_val",
+      "pv_test",
+      "plantdoc",
+      "field_pv"
+    ],
+    "pretrained": true,
+    "notes": "",
+    "extra": {}
+  },
+  "model": {
+    "model": "resnet50",
+    "weight_id": "resnet50.tv2_in1k",
+    "family": "cnn",
+    "role": "core",
+    "timm_version": "1.0.30",
+    "parameters": 23538767,
+    "trainable_parameters": 23538767,
+    "pretrained_cfg": {
+      "hf_hub_id": "timm/resnet50.tv2_in1k",
+      "input_size": [
+        3,
+        176,
+        176
+      ],
+      "test_input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bilinear",
+      "crop_pct": 0.875,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "license": "bsd-3-clause"
+    }
+  },
+  "transforms": {
+    "train": [
+      "Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)",
+      "CenterCrop(size=(224, 224))",
+      "RandomHorizontalFlip(p=0.5)",
+      "RandomVerticalFlip(p=0.5)",
+      "ToTensor()",
+      "Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+    ],
+    "eval": [
+      "Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)",
+      "CenterCrop(size=(224, 224))",
+      "ToTensor()",
+      "Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+    ]
+  },
+  "loss": {
+    "type": "cross_entropy",
+    "class_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "train_class_counts": {
+      "0": 8,
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8,
+      "6": 8,
+      "7": 8,
+      "8": 8,
+      "9": 8,
+      "10": 8,
+      "11": 8,
+      "12": 8,
+      "13": 8,
+      "14": 8
+    }
+  },
+  "optimiser": {
+    "type": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "schedule": "linear warm-up then cosine to zero, stepped per batch",
+    "steps_per_epoch": 4
+  },
+  "amp_active": true,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "timm": "1.0.30",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "cuda_available": true,
+    "host": "kaggle",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu": "Tesla T4",
+    "gpu_count": 2,
+    "gpu_memory_gb": 14.56
+  },
+  "code": {
+    "commit": "2dc8bafd909c02d0fc8924cc67a2bb59170d7651",
+    "clean_tree": true,
+    "source": "PDD_CODE_COMMIT"
+  },
+  "manifests": {
+    "train": {
+      "dataset": "plantvillage",
+      "part": "train",
+      "path": "manifests/plantvillage/splits/v2/train.csv",
+      "sha256": "46db2cd094290ec4bce7cb86e25d9162aa10e47bce54a89166a7bed79c6b535d",
+      "rows": 14250
+    },
+    "pv_val": {
+      "dataset": "plantvillage",
+      "part": "val",
+      "path": "manifests/plantvillage/splits/v2/val.csv",
+      "sha256": "086fbc2b131c1587b07f457f625a85d38aa018d086ab729f4bbbf63432ea89f1",
+      "rows": 3101
+    },
+    "pv_test": {
+      "dataset": "plantvillage",
+      "part": "test",
+      "path": "manifests/plantvillage/splits/v2/test.csv",
+      "sha256": "ffd8937356b1bef796ef495559fef2b2bf1c63d544657270abfa3bcfa080072e",
+      "rows": 3111
+    },
+    "plantdoc": {
+      "dataset": "plantdoc",
+      "part": "v1",
+      "path": "manifests/external/plantdoc/v1/images.csv",
+      "sha256": "aae5e30e3b4174d2ab5c304fbabefec4c12406f1a0828be937c9cd3dbf0a6813",
+      "rows": 1023
+    },
+    "field_pv": {
+      "dataset": "field_pv",
+      "part": "v1",
+      "path": "manifests/external/field_pv/v1/images.csv",
+      "sha256": "048bf4fe13fe150fe992a94ef758c32c74a2ab0c68b1f98a44af40d4816a29e6",
+      "rows": 227
+    }
+  },
+  "data": {
+    "train_images": 120,
+    "eval_images": {
+      "pv_val": 120,
+      "pv_test": 120,
+      "plantdoc": 98,
+      "field_pv": 120
+    }
+  },
+  "history": [
+    {
+      "train_loss": 2.6898160934448243,
+      "train_acc": 0.1,
+      "val_loss": 2.693242311477661,
+      "val_acc": 0.08333333333333333,
+      "epoch": 1,
+      "lr_end": 0.0001,
+      "seconds": 5.11
+    }
+  ],
+  "resumes": [],
+  "train_seconds": 5.11,
+  "updated": "2026-12-09T20:02:02+00:00",
+  "checkpoint": {
+    "path": "checkpoint_final.pt",
+    "bytes": 94479623,
+    "sha256": "f02e98c257a2966f910fec13ce3f10e7063d33b8187619ca02c6d908eda4f07b"
+  },
+  "evaluation": {
+    "pv_val": {
+      "outputs": "outputs/pv_val.npz",
+      "outputs_sha256": "ccf7203fee47729e6f22ccb11c6b86b92e50e781b3b555044b375a1d782ae451",
+      "images": 120,
+      "manifest_sha256": "086fbc2b131c1587b07f457f625a85d38aa018d086ab729f4bbbf63432ea89f1",
+      "accuracy": 0.08333333333333333,
+      "macro_f1": 0.06060665127602247,
+      "supported_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "flags": [
+        "class 2: never predicted; precision set to 0",
+        "class 8: never predicted; precision set to 0",
+        "class 9: never predicted; precision set to 0"
+      ]
+    },
+    "pv_test": {
+      "outputs": "outputs/pv_test.npz",
+      "outputs_sha256": "77fed3a00316953e22c55c3167d0948a67b1baa4c9012aa4fe9261fe0647a40c",
+      "images": 120,
+      "manifest_sha256": "ffd8937356b1bef796ef495559fef2b2bf1c63d544657270abfa3bcfa080072e",
+      "accuracy": 0.10833333333333334,
+      "macro_f1": 0.06918580640741831,
+      "supported_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "flags": [
+        "class 8: never predicted; precision set to 0"
+      ]
+    },
+    "plantdoc": {
+      "outputs": "outputs/plantdoc.npz",
+      "outputs_sha256": "4897de1841cf9894bdff4feb8447eeff9dc339676d6e645dcd5ba8d698d99fa9",
+      "images": 98,
+      "manifest_sha256": "aae5e30e3b4174d2ab5c304fbabefec4c12406f1a0828be937c9cd3dbf0a6813"
+    },
+    "field_pv": {
+      "outputs": "outputs/field_pv.npz",
+      "outputs_sha256": "4998b91d4ed7e509af45498fee967457e66d5129722d89a1bcbf504a18f495a6",
+      "images": 120,
+      "manifest_sha256": "048bf4fe13fe150fe992a94ef758c32c74a2ab0c68b1f98a44af40d4816a29e6"
+    }
+  },
+  "eval_seconds": 3.56,
+  "completed": "2026-12-09T20:02:06+00:00"
+}

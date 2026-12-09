@@ -1,6 +1,6 @@
 # Phase 02: Pipeline
 
-**Status:** In progress (code tasks done locally; platform tasks 2.02, 2.04, 2.13 to 2.15 open). **Target:** early December 2026.
+**Status:** In progress (all tasks done except 2.14, the Colab notebook; Kaggle smoke run S-K1 passed 2026-12-09). **Target:** early December 2026.
 
 ## Objective
 
@@ -25,7 +25,7 @@ evaluation part of the smoke run.
 - [x] **2.01** Model registry v2 with the five pinned weight identifiers
       (DEC-004); the identifier is recorded in every run. Tests: output shape,
       parameter count, unknown name rejected.
-- [ ] **2.02** Confirm on the GPU platform that all five weight sets load;
+- [x] **2.02** Confirm on the GPU platform that all five weight sets load;
       record the checksum of each downloaded file.
 
 ### Data
@@ -33,7 +33,7 @@ evaluation part of the smoke run.
 - [x] **2.03** Dataset class reading the manifest CSVs for PlantVillage v2 and
       external sets, with data roots taken from the environment so the same code
       runs on Kaggle, Colab and locally.
-- [ ] **2.04** Check the images on the platform against
+- [x] **2.04** Check the images on the platform against
       `manifests/plantvillage/image_index.csv` by hash before training.
 - [x] **2.05** Training transform for C0 and one deterministic evaluation
       transform (resize the shorter side, centre crop). Test: evaluation output
@@ -65,12 +65,12 @@ evaluation part of the smoke run.
 
 ### Platform
 
-- [~] **2.13** Kaggle entry notebook (thin): fetch the code at a stated commit,
+- [x] **2.13** Kaggle entry notebook (thin): fetch the code at a stated commit,
       attach the datasets, verify hashes, run a queue of runs unattended, export
       the run records.
 - [ ] **2.14** Colab entry notebook (thin) with Drive persistence, as the
       secondary route.
-- [ ] **2.15** Smoke run on a GPU: one model, one epoch, a small subset, outputs
+- [x] **2.15** Smoke run on a GPU: one model, one epoch, a small subset, outputs
       only under `smoke-`.
 
 ### Clean-up

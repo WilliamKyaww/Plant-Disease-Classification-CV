@@ -1,0 +1,42 @@
+{
+  "resnet50": {
+    "weight_id": "resnet50.tv2_in1k",
+    "hf_hub_id": "timm/resnet50.tv2_in1k",
+    "file": "model.safetensors",
+    "bytes": 102469840,
+    "sha256": "30f57ada2f100011a4bd38000df906d6354688a8ca599be580337151c3c5f6a3",
+    "timm": "1.0.30"
+  },
+  "convnext_tiny": {
+    "weight_id": "convnext_tiny.fb_in1k",
+    "hf_hub_id": "timm/convnext_tiny.fb_in1k",
+    "file": "model.safetensors",
+    "bytes": 114374272,
+    "sha256": "08b9dc9c3a3a29421de7996761e176501896d1ae7fc3085cf56a643772329276",
+    "timm": "1.0.30"
+  },
+  "vit_small": {
+    "weight_id": "deit_small_patch16_224.fb_in1k",
+    "hf_hub_id": "timm/deit_small_patch16_224.fb_in1k",
+    "file": "model.safetensors",
+    "bytes": 88216496,
+    "sha256": "1e747b4a8d0df2cfbd3c450e8c97685d867448ab0c2ddbfb34b6885f5cb23e5b",
+    "timm": "1.0.30"
+  },
+  "swin_tiny": {
+    "weight_id": "swin_tiny_patch4_window7_224.ms_in1k",
+    "hf_hub_id": "timm/swin_tiny_patch4_window7_224.ms_in1k",
+    "file": "model.safetensors",
+    "bytes": 114286722,
+    "sha256": "fb01861f793143135fa0d6cd97b1631e4b33eaa3ee162bbea9e62de1c76ebac1",
+    "timm": "1.0.30"
+  },
+  "efficientnet_b0": {
+    "weight_id": "efficientnet_b0.ra_in1k",
+    "hf_hub_id": "timm/efficientnet_b0.ra_in1k",
+    "file": "model.safetensors",
+    "bytes": 21355344,
+    "sha256": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd",
+    "timm": "1.0.30"
+  }
+}

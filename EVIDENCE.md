@@ -4,7 +4,7 @@ What verifiably exists in this repository: tested capabilities, data facts and
 executed experiments. Plans, proposals and written-but-unrun configurations do
 not belong here (see `docs/checklists/` and `docs/research/protocol.md`).
 
-Last verified: 2026-11-12.
+Last verified: 2026-12-09.
 
 ## Executed experiments
 
@@ -13,7 +13,16 @@ Last verified: 2026-11-12.
 | H-P2 | Historical benchmark, protocol v1: ResNet18, ResNet50, EfficientNet-B0, ViT-Small/16 × seeds 41, 42, 43 on split v1 | 2026-03-11 to 2026-03-14, Colab Tesla T4 | Executed; frozen as historical in-distribution evidence | `results/phase2/runs/<model>/seed_<n>/`, `results/phase2/leaderboard.csv`, `results/phase2/analysis/` |
 | H-S44 | EfficientNet-B0 seed-44 product candidate | 2026-07-17 | Executed for the separate product; **not dissertation evidence**; archive and weights are outside this repository and were not verified here | `src/export_model_release.py`, `Google Colab/mvp_efficientnet_release_candidate.ipynb` |
 
-No protocol-v2 experiment has been executed.
+No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a code check, not a result) is recorded below.
+
+### S-K1: Kaggle smoke run, 2026-12-09
+
+- Kernel `williamkyaww/pdd-train-v2` version 1, code `2dc8baf` fetched as a GitHub archive (clean tree recorded); 2 x Tesla T4 (one used), CUDA 13.0, PyTorch 2.11.0, torchvision 0.26.0, timm 1.0.30, Python 3.13.16; about 3.5 minutes in total.
+- On the platform: PlantVillage 20,638 of 20,638 images, PlantDoc 1,023 of 1,023 and Field-PV 227 of 227 matched their manifest SHA-256.
+- All five pretrained weight sets loaded; file sizes and SHA-256 recorded.
+- `smoke-C0-resnet50-s41`: 1 epoch on 8 images per class with AMP; complete record, checkpoint (hash re-checked after download) and per-image logits for all four evaluation sets. Its scores carry no meaning.
+- Artefacts: `results/v2/smoke/2026-12-09-kaggle-v1/` (records only; the checkpoint stays outside the repository).
+- Not shown on the GPU: resumption after an interruption (shown on CPU by `tests/test_train_v2.py`).
 
 ### H-P2: what the records show
 
@@ -91,21 +100,29 @@ repository. Verified facts and open questions are in `docs/research/datasets.md`
 | Class map between external datasets and the 15 classes | `manifests/external/class_map.csv`, `src/class_map.py` | 7 tests, including agreement with `docs/research/datasets.md` |
 | External manifest builder: folder or pinned-commit source, per-file git-hash check, fixed exclusion rules, overlap flags, refuses to overwrite | `src/external_manifest.py` | 10 unit tests; 8 checks on the frozen manifests in `tests/test_external_frozen.py` |
 
-Test suite: 69 tests pass (`.venv\Scripts\python.exe -B -m unittest discover -s tests`, 2026-11-12).
+| v2 model registry: five pinned ImageNet-1k weights, run-record description | `src/models_v2.py` | 6 tests; weights loaded on Kaggle (S-K1) |
+| Manifest datasets with hash check; image folders from the environment | `src/data_v2.py` | 13 tests; every split v2 image found locally |
+| v2 transforms: aspect-preserving evaluation, C0 training | `src/transforms_v2.py` | 6 tests |
+| Matched-label metrics (full and restricted prediction spaces, gap) | `src/metrics_v2.py` | 8 tests, including a hand-computed example |
+| Class-stratified, group-preserving paired bootstrap | `src/bootstrap.py` | 9 tests, including a binomial known answer |
+| Resumable v2 training runner with run records and per-image logits | `src/train_v2.py` | 11 tests (bit-identical resume on CPU); Kaggle smoke run S-K1 |
+| Stage and verify datasets by hash; Kaggle entry script | `src/platform_data.py`, `kaggle_kernels/train_v2/` | 4 tests; S-K1 |
+
+Test suite: 126 tests pass (2026-12-09).
 
 ## Known defects in existing code (not yet fixed)
 
 - `src/run_phase2_benchmark.py` writes every checkpoint to
   `models/phase2/<model>/seed_<n>/best.pth` regardless of `--out-dir`, so
   different experiments overwrite one another.
-- `src/training.py::mc_dropout_predict` is invalid for all benchmark models.
+- `src/training.py::mc_dropout_predict` is invalid for all benchmark models (now warns as deprecated).
 - `src/transforms.py::get_val_transform` stretches images to a square, which
-  distorts non-square external images.
-- A run is only saved when it completes; an interrupted run is lost.
+  distorts non-square external images (v2 uses `src/transforms_v2.py`).
+- v1 runs are only saved when they complete (v2 runs resume).
 
 ## Not implemented
 
-Per-image prediction export, an evaluation loader for the external manifests,
-matched-label evaluation, statistical comparison, calibration and uncertainty
-analysis, attribution maps, augmentation conditions, the vision-language
-comparison.
+A scoring script for the external sets from saved logits (waits on task 1.14
+and DEC-014), calibration and uncertainty analysis, attribution maps, the C1 to
+C3 augmentation conditions, the vision-language comparison, the Colab entry
+notebook.

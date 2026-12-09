@@ -1,0 +1,21 @@
+{
+  "commit": "2dc8bafd909c02d0fc8924cc67a2bb59170d7651",
+  "queue": [
+    [
+      "--smoke",
+      "--models",
+      "resnet50",
+      "--seeds",
+      "41",
+      "--lr",
+      "1e-4",
+      "--epochs",
+      "1",
+      "--max-per-class",
+      "8",
+      "--num-workers",
+      "2"
+    ]
+  ],
+  "plantvillage_root": "/kaggle/input/datasets/williamkyaww/pdd-plantvillage-15class"
+}
