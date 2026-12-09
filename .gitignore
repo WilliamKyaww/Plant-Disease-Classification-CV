@@ -102,3 +102,8 @@ docs/research/papers/pdf/
 # Local-only reference material (module documents, past reports, CV)
 # ============================================================
 docs/reference/
+
+# ============================================================
+# Protocol v2 run folders (checkpoints, logits); records are copied to results/ when reported
+# ============================================================
+runs/

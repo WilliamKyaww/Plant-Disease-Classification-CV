@@ -1,6 +1,6 @@
 # Phase 02: Pipeline
 
-**Status:** In progress (2.01, 2.03, 2.05, 2.11, 2.12, 2.16 done locally). **Target:** early December 2026.
+**Status:** In progress (code tasks done locally; platform tasks 2.02, 2.04, 2.13 to 2.15 open). **Target:** early December 2026.
 
 ## Objective
 
@@ -41,19 +41,19 @@ evaluation part of the smoke run.
 
 ### Training
 
-- [ ] **2.06** Runner with a fixed-epoch schedule, warm-up, mixed precision,
+- [x] **2.06** Runner with a fixed-epoch schedule, warm-up, mixed precision,
       class-weighted cross-entropy and full seed control.
-- [ ] **2.07** Checkpoint every epoch and resume after interruption. Test: an
+- [x] **2.07** Checkpoint every epoch and resume after interruption. Test: an
       interrupted smoke run resumes to the same final state.
-- [ ] **2.08** Experiment identifier in every output path; smoke runs under a
+- [x] **2.08** Experiment identifier in every output path; smoke runs under a
       `smoke-` identifier; a completed run is never overwritten.
-- [ ] **2.09** Run record: weight identifier, hyperparameters, library versions,
+- [x] **2.09** Run record: weight identifier, hyperparameters, library versions,
       GPU, code commit and clean-tree flag, manifest hashes, history, checkpoint
       hash, wall-clock time.
 
 ### Evaluation
 
-- [ ] **2.10** Per-image logits saved for every evaluation set, keyed by image
+- [x] **2.10** Per-image logits saved for every evaluation set, keyed by image
       path and manifest hash.
 - [x] **2.11** Metrics: accuracy, macro-F1 over supported classes, per-class
       precision, recall, F1 and support, confusion matrix; 15-way and restricted

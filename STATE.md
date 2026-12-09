@@ -6,16 +6,18 @@
 - **Project stage:** Protocol v2
 - **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
   (Phase 01 left open: 1.10 waits on DEC-014; potato sets deferred past January)
-- **Status:** In progress (2.01, 2.03, 2.05, 2.11, 2.12, 2.16 done locally; runner next)
+- **Status:** In progress (local code done: 2.01, 2.03, 2.05 to 2.12, 2.16; Kaggle tasks next)
 - **Date updated:** 2026-12-09
 
 ## In progress
 
-Committed 2026-12-09: the v2 model registry (`src/models_v2.py`), manifest
-datasets (`src/data_v2.py`), transforms (`src/transforms_v2.py`), metrics
-(`src/metrics_v2.py`), paired bootstrap (`src/bootstrap.py`), the deprecation
-of `mc_dropout_predict`, and their tests; 111 tests pass. Being built: the
-training runner (2.06 to 2.10).
+Committed 2026-12-09 (`90df06b`): the v2 model registry, manifest datasets,
+transforms, metrics, paired bootstrap and their tests.
+
+Uncommitted, for review: the training runner `src/train_v2.py` (2.06 to 2.10)
+with `tests/test_train_v2.py`, and `runs/` added to `.gitignore`; 122 tests
+pass. Next: upload the datasets to Kaggle with the CLI (1.13, 2.04), the thin
+Kaggle notebook (2.13), then the GPU smoke run (2.02, 2.15).
 
 ## Authorised scope
 
