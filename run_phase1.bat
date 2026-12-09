@@ -3,12 +3,23 @@ setlocal
 
 cd /d "%~dp0"
 
+rem Historical protocol-v1 runner. It rewrites the frozen split v1 and the
+rem historical artefacts under results\, so it is disabled by default.
+if "%PHASE1_ALLOW_OVERWRITE%"=="1" goto :run
+echo run_phase1.bat is the historical protocol-v1 runner and is disabled.
+echo It would rewrite the frozen split v1 and historical artefacts under results\.
+echo New work uses protocol v2: see AGENTS.md and STATE.md.
+echo To run it anyway, set PHASE1_ALLOW_OVERWRITE=1 first.
+exit /b 2
+
+:run
+
 echo [1/6] Running integrity checks and writing JSON/TXT artifacts with Python 3.13...
-py -3.13 -m src.integrity_report
+py -3.13 -m src.integrity_report --allow-overwrite-historical
 if errorlevel 1 goto :fail
 
 echo [2/6] Generating frozen splits with Python 3.13...
-py -3.13 -m src.prepare_splits
+py -3.13 -m src.prepare_splits --allow-overwrite-v1
 if errorlevel 1 goto :fail
 
 echo [3/6] Running minimal tests with Python 3.13...

@@ -14,6 +14,7 @@ Run from repo root:
 import os
 import csv
 import json
+import sys
 from datetime import datetime
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -27,6 +28,15 @@ except ImportError:
 
 
 SEED = 42
+
+# Files written by main(). They are the frozen split v1 (historical evidence) and
+# must not be regenerated; see AGENTS.md and DECISIONS.md (DEC-002).
+V1_OUTPUT_FILES = (
+    "plantvillage_multiclass_labels.csv",
+    "plantvillage_train.csv",
+    "plantvillage_val.csv",
+    "plantvillage_test.csv",
+)
 
 
 def build_label_csv() -> pd.DataFrame:
@@ -96,7 +106,17 @@ def verify_no_leakage(train_df, val_df, test_df):
         return True
 
 
-def main():
+def main(allow_overwrite_v1: bool = False):
+    existing = [name for name in V1_OUTPUT_FILES if os.path.exists(os.path.join(CSV_DIR, name))]
+    if existing and not allow_overwrite_v1:
+        print(
+            "Refusing to run: split v1 already exists and is frozen historical evidence "
+            f"({', '.join(existing)}). New experiments use the leaf-grouped split in "
+            "manifests/plantvillage/splits/v2 (see AGENTS.md). Pass --allow-overwrite-v1 "
+            "only to rebuild v1 deliberately."
+        )
+        raise SystemExit(2)
+
     ensure_dirs()
 
     print("=" * 50)
@@ -187,5 +207,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(allow_overwrite_v1="--allow-overwrite-v1" in sys.argv[1:])
 

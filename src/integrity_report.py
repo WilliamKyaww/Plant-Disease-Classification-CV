@@ -116,12 +116,31 @@ def run_and_save_report(
     near_duplicate_distance: int = 5,
     out_dir: str = None,
     verbose: bool = False,
+    allow_overwrite_historical: bool = False,
 ) -> dict:
     """
     Run integrity checks and write timestamped + latest report artifacts.
 
+    Without ``out_dir`` the reports go to ``results/integrity_reports/``, whose
+    ``latest_*`` files are historical evidence for split v1. Writing there is
+    refused unless ``allow_overwrite_historical`` is set.
+
     Returns metadata with written file paths.
     """
+    if out_dir is None and not allow_overwrite_historical:
+        historical_dir = os.path.join(RESULTS_DIR, "integrity_reports")
+        latest = [
+            name for name in ("latest_integrity_report.json", "latest_integrity_report.txt")
+            if os.path.exists(os.path.join(historical_dir, name))
+        ]
+        if latest:
+            raise FileExistsError(
+                "Refusing to overwrite the historical integrity reports in "
+                f"{historical_dir} ({', '.join(latest)}). Pass out_dir (--out-dir) for a "
+                "new report, or allow_overwrite_historical (--allow-overwrite-historical) "
+                "to replace them deliberately."
+            )
+
     report = run_all_checks(
         verbose=verbose,
         run_near_duplicates=run_near_duplicates,
@@ -198,6 +217,11 @@ def parse_args():
         action="store_true",
         help="Enable verbose corrupt-image logging.",
     )
+    parser.add_argument(
+        "--allow-overwrite-historical",
+        action="store_true",
+        help="Replace the historical latest_* reports in results/integrity_reports/.",
+    )
     return parser.parse_args()
 
 
@@ -208,4 +232,5 @@ if __name__ == "__main__":
         near_duplicate_distance=args.near_distance,
         out_dir=args.out_dir,
         verbose=args.verbose,
+        allow_overwrite_historical=args.allow_overwrite_historical,
     )
