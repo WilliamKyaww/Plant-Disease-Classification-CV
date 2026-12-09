@@ -93,7 +93,8 @@ tool and still needs confirming.
 - **Overlap with PlantDoc:** 23 of the 227 are the same photograph as a PlantDoc
   image (checked by eye). In 6 the two datasets give different labels. In one,
   Field-PV's Target Spot image carries the printed caption "Septoria Leaf
-  Spot", so Field-PV's labels are not error-free either. Handling: DEC-014.
+  Spot", so Field-PV's labels are not error-free either. Handling: DEC-014
+  (accepted); full list in `docs/research/external-test-sets.md`.
 
 ## PLD (Potato Leaf Dataset)
 
@@ -169,8 +170,8 @@ PlantDoc's own figure labels its plain `<crop> leaf` classes as healthy.
 - [x] PlantDoc: whole images confirmed; duplicate exclusions applied; screened
       against PlantVillage and Field-PV (2026-11-12).
 - [x] Field-PV: screened against PlantVillage and PlantDoc (2026-11-12).
-- [ ] Decide how to treat the 6 photographs labelled differently in PlantDoc and
-      Field-PV (DEC-014).
+- [x] Decide how to treat the 6 photographs labelled differently in PlantDoc and
+      Field-PV (DEC-014, accepted 2026-12-09: not scored in either set).
 - [ ] PLD: locate the authors' release, licence and counts.
 - [ ] Shabrina: confirm that "phytophthora" is late blight with the article text.
 - [ ] PlantWild: per-class counts; de-duplication against all test sets.

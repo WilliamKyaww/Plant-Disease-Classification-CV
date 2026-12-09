@@ -63,14 +63,14 @@ Phase 00.
       images in our classes, 1,023 included (56 copies with conflicting labels
       and 21 further copies excluded). A seeded sample of 24 viewed: whole
       images (plants, several leaves, collages, watermarks), not leaf crops.
-- [~] **1.10** Duplicate screening across PlantVillage, PlantDoc and Field-PV
+- [x] **1.10** Duplicate screening across PlantVillage, PlantDoc and Field-PV
       (SHA-256 and dHash); record the counts; apply the exclusion rule.
       Evidence: no PlantDoc or Field-PV image matches PlantVillage; 23 PlantDoc
       images also appear in Field-PV (`also_in` column), 6 of them with a
       different label. All 41 dHash-only duplicate groups in PlantDoc and all
       23 overlaps were checked by eye: every one is the same photograph.
-  - Remaining: owner decision on DEC-014 (what to do with the 6 overlapping
-    photographs whose labels disagree between the two test sets).
+  - DEC-014 accepted 2026-12-09: the 6 are not scored in either set
+    (`src/data_v2.py::excluded_from_scoring`; `docs/research/external-test-sets.md`).
 - [ ] **1.11** PLD: find the authors' release, licence, per-class counts and
       capture conditions; decide to use or drop it; manifest if used.
 - [ ] **1.12** Shabrina et al.: confirm from the article that "phytophthora" is

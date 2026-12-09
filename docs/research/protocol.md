@@ -130,8 +130,10 @@ before any model is evaluated:
 
 Overlap between two external test sets is recorded (`also_in`) and does not
 remove an image, because neither set is used for training. Whether photographs
-labelled differently in two test sets are scored is open (DEC-014, proposed:
-leave them out of scoring in both). Classes below
+labelled differently in two test sets are left out of scoring in both (DEC-014,
+accepted 2026-12-09); every external result is also reported with all 23
+shared photographs removed, as a check on how independent the two sets are
+(`docs/research/external-test-sets.md`). Classes below
 the minimum support are not removed from the manifest; the support rule is
 applied at evaluation (section 4). No image is removed for being difficult.
 

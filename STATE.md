@@ -5,7 +5,7 @@
 - **Repository:** Plant Disease Detection CV (dissertation)
 - **Project stage:** Protocol v2
 - **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
-  (Phase 01 left open: 1.10 waits on DEC-014; potato sets deferred past January)
+  (Phase 01 left open: 1.14 minimum class support; potato sets deferred past January)
 - **Status:** In progress (all tasks done except 2.14, the Colab notebook; GPU smoke run S-K1 passed)
 - **Date updated:** 2026-12-09
 
@@ -26,10 +26,9 @@ Phase 03 started: the learning-rate check (3.02; 15 runs, two per Kaggle
 session at once) is set up in `kaggle_kernels/train_v2/` and protocol section 6.
 Colab notebook withdrawn; Kaggle environment pinned (DEC-008 amendment).
 
-Waiting on the owner: the minimum class support for scoring external sets
-(1.14; proposed 5, which leaves PlantDoc's Spider Mites class with 2 images
-unscored) and DEC-014 (six photographs labelled differently in PlantDoc and
-Field-PV).
+Waiting on the owner: confirming the minimum class support for scoring
+external sets (1.14; proposed 5, which leaves PlantDoc's Spider Mites class
+with 2 images unscored).
 
 ## Authorised scope
 
@@ -74,9 +73,8 @@ training beyond a smoke run; new tooling, connectors or paid services.
 
 ## Open questions for the owner
 
-1. **DEC-014 (proposed).** Six photographs appear in both PlantDoc and Field-PV
-   with different labels. Recommendation: leave them out of scoring in both
-   sets.
+1. **DEC-014.** Resolved 2026-12-09: the six photographs labelled differently in
+   PlantDoc and Field-PV are not scored in either set.
 2. **Kaggle account.** Resolved 2026-12-09: phone-verified (the notebook editor
    offers GPU T4 x2 and internet); 30 GPU hours and 20 TPU hours a week, none
    used (see the journal).

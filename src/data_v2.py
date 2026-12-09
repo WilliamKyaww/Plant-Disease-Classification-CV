@@ -143,6 +143,40 @@ def load_external(dataset: str, version: str = "v1") -> tuple[list[Record], Mani
     return records, ManifestInfo(dataset, version, entry["path"], entry["sha256"], len(records))
 
 
+def shared_photographs(version: str = "v1") -> dict[str, dict[str, bool]]:
+    """Photographs present in both external test sets (DEC-014).
+
+    Returns ``{dataset: {manifest path: labels agree}}`` for PlantDoc and
+    Field-PV, from the ``also_in`` column of the PlantDoc manifest (only
+    included PlantDoc rows carry it).
+    """
+    plantdoc, _ = load_external("plantdoc", version)
+    field_pv = {r.path: r for r in load_external("field_pv", version)[0]}
+    out: dict[str, dict[str, bool]] = {"plantdoc": {}, "field_pv": {}}
+    for record in plantdoc:
+        for ref in filter(None, record.also_in.split(";")):
+            dataset, path = ref.split(":", 1)
+            if dataset != "field_pv" or path not in field_pv:
+                raise ValueError(f"{record.path}: unexpected overlap reference '{ref}'")
+            agree = field_pv[path].label == record.label
+            out["plantdoc"][record.path] = agree
+            out["field_pv"][path] = agree
+    return out
+
+
+def excluded_from_scoring(dataset: str, drop_all_shared: bool = False, version: str = "v1") -> set[str]:
+    """Manifest paths not scored on an external set.
+
+    DEC-014: a photograph whose copies in the two test sets carry different
+    labels is left out of both. With ``drop_all_shared`` every shared photograph
+    is left out, for the sensitivity check on how independent the sets are.
+    """
+    if dataset not in EXTERNAL_DATASETS:
+        raise ValueError(f"Unknown external dataset '{dataset}'")
+    shared = shared_photographs(version)[dataset]
+    return {path for path, agree in shared.items() if drop_all_shared or not agree}
+
+
 def data_root(dataset: str) -> str | None:
     """Directory holding a dataset's images, from the environment (see module doc)."""
     if dataset not in ROOT_ENV:

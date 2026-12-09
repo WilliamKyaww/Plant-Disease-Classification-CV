@@ -37,6 +37,19 @@ class TestManifestLoading(unittest.TestCase):
         self.assertEqual(info.rows, 1023)
         self.assertEqual(sum(1 for r in plantdoc if r.also_in), 23)
 
+    def test_shared_photographs_and_dec014_exclusions(self):
+        shared = dv.shared_photographs()
+        for dataset in ("plantdoc", "field_pv"):
+            self.assertEqual(len(shared[dataset]), 23)
+            self.assertEqual(sum(shared[dataset].values()), 17)
+            self.assertEqual(len(dv.excluded_from_scoring(dataset)), 6)
+            self.assertEqual(len(dv.excluded_from_scoring(dataset, drop_all_shared=True)), 23)
+        self.assertIn("36Tomato___Target_Spot/images (1).jpeg", dv.excluded_from_scoring("field_pv"))
+        self.assertIn("train/Potato leaf early blight/5688742112_147f33b89d_Phytophthora-Infestans.jpg",
+                      dv.excluded_from_scoring("plantdoc"))
+        with self.assertRaises(ValueError):
+            dv.excluded_from_scoring("plantvillage")
+
     def test_unknown_names_rejected(self):
         with self.assertRaises(ValueError):
             dv.load_split_v2("holdout")

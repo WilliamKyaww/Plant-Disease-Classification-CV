@@ -519,8 +519,10 @@ with `[ ]`, `[~]` and `[x]` marks, modelled on three of his other projects.
 
 ## DEC-014: Photographs labelled differently in two external test sets
 
-- **Status:** Proposed
-- **Date:** 2026-11-12
+- **Status:** Accepted and implemented (`src/data_v2.py::excluded_from_scoring`)
+- **Date:** proposed 2026-11-12; accepted by the owner 2026-12-09, before any model
+  was scored on an external set
+- **Detail:** `docs/research/external-test-sets.md` lists all 23 shared photographs
 
 ### Context
 
