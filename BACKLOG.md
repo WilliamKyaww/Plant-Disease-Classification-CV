@@ -1,67 +1,51 @@
 # Backlog
 
-Incomplete work only. Verified outcomes move to `EVIDENCE.md`; history goes in
-the journal. Each item states its acceptance condition.
+Work that does not belong to a phase checklist yet. Phase tasks live in
+`docs/checklists/` and are not repeated here. Verified outcomes move to
+`EVIDENCE.md`; history goes in the journal.
 
-## P0 - Blocks the December baseline
+Active checklist: [Phase 01: Data foundation](docs/checklists/phase-01-data-foundation.md).
 
-- [ ] **Owner decisions** listed in `STATE.md` (condition ladder, uncertainty
-      method, GPU route, documentation move, Git). Done when recorded in
-      `DECISIONS.md`.
-- [ ] **PlantDoc manifest.** File list with SHA-256 and dHash, class mapping to
-      the 15 classes, exclusion rules (conflicting-label duplicates, classes
-      below the minimum support), duplicate screening against PlantVillage.
-      Done when a frozen manifest and tests exist.
-- [ ] **Field-PV manifest.** Same as above for the 227 images of our classes,
-      fetched from the FPDR repository without cloning the synthetic data.
-- [ ] **Evaluation harness.** One aspect-preserving deterministic transform;
-      per-image logits saved with image identifiers; matched-label metrics with
-      the 15-way and restricted prediction spaces; checkpoint hash recorded.
-      Done when tests cover class-index mismatch, unsupported classes and zero
-      denominators.
-- [ ] **Training runner v2.** Registry with the five pinned weight identifiers;
-      checkpoint path includes the experiment identifier; fixed-epoch schedule;
-      run record with library versions, weight identifier, split hashes and code
-      commit; a run survives interruption. Done after a smoke run on Colab or
-      Kaggle that writes nothing into `results/phase2/`.
-- [ ] **Protocol numbers.** Fix epochs, learning-rate check, minimum class
-      support and bootstrap settings in `protocol.md` before any baseline run.
-- [ ] **C0 baselines.** Four core models and the reference model, seeds 41 to
-      43, on split v2, evaluated on PlantVillage test, PlantDoc and Field-PV.
-- [ ] **January deliverable** (due 13 January 2027): draft table of contents,
-      technical chapter, revised workplan. Agree content with the supervisor.
+## Owner actions
 
-## P1 - Important next work
+- [ ] Confirm a phone-verified Kaggle account and note its weekly GPU quota.
+- [ ] Agree the content and length of the January deliverable with the
+      supervisor (also task 4.01).
+- [ ] Decide whether the `PlantVillage` Drive folder should stay shared by link.
+- [ ] Decide where `code archives/`, `phase2_artifacts_export.zip` and the 0.5 GB
+      of smoke and stale checkpoints under `models/` should live.
 
-- [ ] Literature notes, recent work first: Wei et al. 2024, Salman et al. 2025,
-      Mohanty et al. 2016, Noyan 2022, Kumar et al. 2022, the CNN-versus-
-      transformer robustness papers, BioCLIP, and a search for 2024 to 2026
-      cross-dataset plant disease studies.
-- [ ] Leaf masks from the upstream segmented images, with a check that lesions
-      survive background replacement.
-- [ ] Conditions C1 and C2, the component ablation, then C3 (design note first:
-      how the orthogonal constraint is defined for transformer features).
-- [ ] Frozen CLIP-style zero-shot comparison with prompts fixed in advance.
-- [ ] Linear-probe diagnostic for the four core models.
-- [ ] Statistics, calibration and uncertainty analysis; attribution figures.
-- [ ] Verify access, licence and label meaning for PLD and the Shabrina et al.
-      potato dataset; build manifests if they pass.
-- [ ] Guard `src/prepare_splits.py` and `run_phase1.bat` against overwriting the
-      v1 split; mark `mc_dropout_predict` deprecated.
+## Technical debt
 
-## P2 - Useful later
+Intentional compromises with an observable cost.
 
-- [ ] Added-field-data experiment with a matched-size control (needs PlantWild
-      de-duplicated against the test sets).
-- [ ] LoRA against linear probing and full fine-tuning on the two transformers.
-- [ ] ImageNet-21k against ImageNet-1k weights for ViT-Small.
-- [ ] Box-cropped PlantDoc leaves as a second evaluation view.
-- [ ] A faithful single-model reproduction of Gui et al. (segmented inputs,
-      their optimiser and schedule) as an anchor for the adapted method.
-- [ ] Free disk space: decide where the 0.5 GB of smoke and stale checkpoints
-      under `models/` should live.
+| Debt | Cost | Revisit when |
+| --- | --- | --- |
+| The v1 runner (`src/run_phase2_benchmark.py`) writes checkpoints to one path regardless of `--out-dir` | Any reuse of it overwrites earlier weights | It is left as the historical runner; the v2 runner replaces it (task 2.08) |
+| `src/transforms.py::get_val_transform` stretches images to a square | Distorts non-square external images | Replaced for v2 by task 2.05; the v1 function stays for the record |
+| `README.md` still documents the v1 workflow below its status block | A reader may follow obsolete steps | Rewritten in task 8.09, or earlier if it causes confusion |
+| Paths inside `docs/history/` point at the old layout (`Markdown Files/`, `Documentation/`) | Historical links are stale | Not fixed on purpose: they describe the repository as it was |
+
+## Research questions not yet assigned to a phase
+
+- Is there a camera-captured tomato or pepper field dataset with exact labels?
+  All current tomato and pepper test images are web-sourced.
+- Do 2024 to 2026 papers report PlantVillage-to-PlantDoc results for ConvNeXt,
+  Swin or DINO-style features that should be cited as reference points?
+- How should the orthogonal constraint treat signed transformer features
+  (largest similarity or largest absolute similarity)? To be settled in the
+  phase 05 design note.
+
+## Deferred
+
+Candidates for phase 07 are listed in
+[phase-07-optional-extensions.md](docs/checklists/phase-07-optional-extensions.md).
 
 ## Icebox
 
+Not planned. Promote only with a decision in `DECISIONS.md`.
+
 - [ ] Object detection, severity grading, a demo application, mixture-of-experts
       models, test-time adaptation, synthetic image generation.
+- [ ] Recovering and re-evaluating the 12 historical checkpoints, should copies
+      ever surface.

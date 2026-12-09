@@ -96,4 +96,9 @@ Curriculum Vitae/
 # ============================================================
 # Publisher PDFs of papers (copyrighted: keep local, never commit)
 # ============================================================
-Documentation/research/papers/pdf/
+docs/research/papers/pdf/
+
+# ============================================================
+# Local-only reference material (module documents, past reports, CV)
+# ============================================================
+docs/reference/

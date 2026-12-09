@@ -6,7 +6,8 @@
   supervisor on 2026-11-04). Research questions and hypotheses agreed in outline
   on 2026-11-11; wording may be refined with the supervisor.
 - **Last updated:** 2026-11-12
-- **Replaces:** the research questions in `context/project-context.md`
+- **Replaces:** the research questions in the October 2026 handover
+  (`docs/history/project-context.md`)
 
 This document says what the dissertation must establish. How it will be
 established is in `protocol.md`; what has been established is in `EVIDENCE.md`.

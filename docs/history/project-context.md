@@ -502,7 +502,7 @@ The Phase 2 benchmark implements:
 
 ### Why These Models Were Selected
 
-The broad model roles below are supported by the plans. An explicit historical rationale for choosing ViT-Small over ViT-Base, or three CNNs instead of a 2-CNN/2-transformer design, was not found. The [model selection review](../Documentation/docs/model_selection_review.md) distinguishes that evidence from a retrospective justification. Only one transformer architecture was evaluated, so conclusions should concern the selected models and protocol rather than the CNN and transformer families generally.
+The broad model roles below are supported by the plans. An explicit historical rationale for choosing ViT-Small over ViT-Base, or three CNNs instead of a 2-CNN/2-transformer design, was not found. The [model selection review](notes/model_selection_review.md) distinguishes that evidence from a retrospective justification. Only one transformer architecture was evaluated, so conclusions should concern the selected models and protocol rather than the CNN and transformer families generally.
 
 ResNet18:
 

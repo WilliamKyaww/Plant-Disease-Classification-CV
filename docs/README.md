@@ -1,40 +1,22 @@
-# Documentation Index
+# Documentation
 
-Durable project knowledge. The root files (`AGENTS.md`, `STATE.md`, `BACKLOG.md`,
-`DECISIONS.md`, `EVIDENCE.md`) stay short and link here for detail.
+Durable project knowledge. The root files (`AGENTS.md`, `STATE.md`,
+`BACKLOG.md`, `DECISIONS.md`, `EVIDENCE.md`) stay short and link here for
+detail.
 
-## Current documents
+| Folder | Purpose | Start with |
+| --- | --- | --- |
+| [research/](research/) | What the study must establish and how: requirements, protocol, dataset register, paper notes, bibliography | [requirements.md](research/requirements.md) |
+| [checklists/](checklists/README.md) | Phase checklists: the task source of truth | [checklists/README.md](checklists/README.md) |
+| [planning/](planning/roadmap.md) | Phases against the module deadlines; chapter map | [roadmap.md](planning/roadmap.md) |
+| [journal/](journal/) | Project diary by date, including the record of AI assistance | Latest file |
+| [reviews/](reviews/README.md) | Independent review findings on protocol-v2 work | [reviews/README.md](reviews/README.md) |
+| [history/](history/README.md) | Superseded plans, phase records and the October 2026 handover. Not current | [history/README.md](history/README.md) |
+| `reference/` | Local-only material, ignored by Git: module documents, past reports, CV | |
 
-| Area | Purpose |
-| --- | --- |
-| `research/requirements.md` | Problem, aim, objectives, research questions, hypotheses, scope |
-| `research/protocol.md` | Experimental protocol v2, with the status of each part |
-| `research/datasets.md` | Dataset register, licences, class mapping, open checks |
-| `research/papers/` | One note per influential paper; index, template and reading queue |
-| `research/references.bib` | Checked BibTeX entries for Overleaf |
-| `planning/roadmap.md` | Milestones against the module deadlines; chapter map |
-| `journal/` | Project diary by date, including the record of AI assistance |
-| `reviews/` | Independent review findings |
+Facts, proposals and executed work are kept apart. Results appear only in
+`EVIDENCE.md`. Proposals are labelled as such in `research/protocol.md` and
+`DECISIONS.md`. A task is ticked in a checklist only when it is verified.
 
-Facts, proposals and executed work are kept apart: results appear only in
-`EVIDENCE.md`; proposals are labelled as such in `protocol.md` and `DECISIONS.md`.
-
-## Historical material
-
-These folders describe protocol v1 and the project as it stood before November
-2026. They are kept as history and no longer describe current plans. A move
-under `Documentation/history/` has been proposed (see `STATE.md`).
-
-| Folder | Contents |
-| --- | --- |
-| `plans/` | The original 15-month implementation plans (February 2026) |
-| `phase1/`, `phase2/`, `phase3/` | Phase checklists, sign-offs, the Phase 2 result analysis, the product-handoff note |
-| `docs/` | Change history, lab log up to July 2026, folder inventory, the October 2026 model-selection review |
-| `archive/` | Earlier resolved notes |
-| `../context/project-context.md` | The October 2026 handover written for external assistants |
-
-## Notes
-
-- Create a document only when it has a clear purpose that no existing document
-  serves.
-- Product deployment code and model weights stay outside this repository.
+Create a document only when it has a clear purpose that no existing document
+serves. All documentation is written in British English.
