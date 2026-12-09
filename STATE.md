@@ -4,14 +4,18 @@
 
 - **Repository:** Plant Disease Detection CV (dissertation)
 - **Project stage:** Protocol v2
-- **Active phase:** [Phase 01: Data foundation](docs/checklists/phase-01-data-foundation.md)
-- **Status:** In progress (tasks 1.01 to 1.09 done; 1.10 waits on DEC-014; potato sets next)
+- **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
+  (Phase 01 left open: 1.10 waits on DEC-014; potato sets deferred past January)
+- **Status:** In progress (2.01, 2.03, 2.05, 2.11, 2.12, 2.16 done locally; runner next)
 - **Date updated:** 2026-12-09
 
 ## In progress
 
-Nothing is mid-change. The last completed slice froze the Field-PV and PlantDoc
-manifests and guarded the v1 scripts against overwriting evidence.
+Committed 2026-12-09: the v2 model registry (`src/models_v2.py`), manifest
+datasets (`src/data_v2.py`), transforms (`src/transforms_v2.py`), metrics
+(`src/metrics_v2.py`), paired bootstrap (`src/bootstrap.py`), the deprecation
+of `mc_dropout_predict`, and their tests; 111 tests pass. Being built: the
+training runner (2.06 to 2.10).
 
 ## Authorised scope
 
@@ -30,12 +34,11 @@ Agreed by the owner (see `DECISIONS.md`):
 
 ## Working rules
 
-- **Kaggle: CLI first.** Use the `kaggle` command-line tool in the terminal
-  (datasets, kernels push/status/output, quotas) whenever it can do the job.
-  Use the Kaggle or Colab MCP tools only for what the CLI cannot do, because
-  MCP tool listings and responses consume far more context tokens. The token is
-  read from `KAGGLE_API_TOKEN` or `~/.kaggle/access_token`; never write it into
-  the repository or a log.
+- **Kaggle: CLI only.** Use the `kaggle` command-line tool in the terminal
+  (datasets, kernels push/status/output). No MCP connectors are configured for
+  Kaggle, Colab or Jupyter (owner's decision, 2026-12-09). The token is read
+  from `KAGGLE_API_TOKEN` or `~/.kaggle/access_token`; never write it into the
+  repository or a log.
 
 Not authorised without asking: Git commits or pushes; deleting files; any GPU
 training beyond a smoke run; new tooling, connectors or paid services.

@@ -1,6 +1,6 @@
 # Phase 02: Pipeline
 
-**Status:** Not started. **Target:** early December 2026.
+**Status:** In progress (2.01, 2.03, 2.05, 2.11, 2.12, 2.16 done locally). **Target:** early December 2026.
 
 ## Objective
 
@@ -22,7 +22,7 @@ evaluation part of the smoke run.
 
 ### Models
 
-- [ ] **2.01** Model registry v2 with the five pinned weight identifiers
+- [x] **2.01** Model registry v2 with the five pinned weight identifiers
       (DEC-004); the identifier is recorded in every run. Tests: output shape,
       parameter count, unknown name rejected.
 - [ ] **2.02** Confirm on the GPU platform that all five weight sets load;
@@ -30,12 +30,12 @@ evaluation part of the smoke run.
 
 ### Data
 
-- [ ] **2.03** Dataset class reading the manifest CSVs for PlantVillage v2 and
+- [x] **2.03** Dataset class reading the manifest CSVs for PlantVillage v2 and
       external sets, with data roots taken from the environment so the same code
       runs on Kaggle, Colab and locally.
 - [ ] **2.04** Check the images on the platform against
       `manifests/plantvillage/image_index.csv` by hash before training.
-- [ ] **2.05** Training transform for C0 and one deterministic evaluation
+- [x] **2.05** Training transform for C0 and one deterministic evaluation
       transform (resize the shorter side, centre crop). Test: evaluation output
       is identical on repeat and contains no augmentation.
 
@@ -55,11 +55,11 @@ evaluation part of the smoke run.
 
 - [ ] **2.10** Per-image logits saved for every evaluation set, keyed by image
       path and manifest hash.
-- [ ] **2.11** Metrics: accuracy, macro-F1 over supported classes, per-class
+- [x] **2.11** Metrics: accuracy, macro-F1 over supported classes, per-class
       precision, recall, F1 and support, confusion matrix; 15-way and restricted
       prediction spaces; matched source score. Tests: class-index mismatch,
       unsupported classes, zero denominators.
-- [ ] **2.12** Paired bootstrap intervals, resampling leaf groups for
+- [x] **2.12** Paired bootstrap intervals, resampling leaf groups for
       PlantVillage and images for external sets. Test on synthetic data with a
       known answer.
 
@@ -75,7 +75,7 @@ evaluation part of the smoke run.
 
 ### Clean-up
 
-- [ ] **2.16** Mark `mc_dropout_predict` as deprecated with the reason; leave
+- [x] **2.16** Mark `mc_dropout_predict` as deprecated with the reason; leave
       v1 code otherwise unchanged.
 
 ## Acceptance criteria

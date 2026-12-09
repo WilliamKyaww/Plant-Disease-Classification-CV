@@ -176,7 +176,19 @@ def load_model(model, path: str, device: str = "cpu"):
 # Monte Carlo Dropout: run multiple forward passes with dropout enabled to estimate uncertainty
 @torch.no_grad()
 def mc_dropout_predict(model, inputs, n_forward: int = 30):
-    
+    """Deprecated (DEC-012, task 2.16); kept only for the record of v1.
+
+    Not valid for any benchmark model: none has dropout above zero, and
+    ``model.train()`` also switches BatchNorm to batch statistics, so the spread
+    it reports is not dropout uncertainty. Protocol v2 uses seed ensembles and
+    calibration instead; Monte Carlo dropout is the optional task 7.06.
+    """
+    import warnings
+    warnings.warn(
+        "mc_dropout_predict is deprecated and invalid for the benchmark models (DEC-012)",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     model.train()  # Enable dropout
 
     all_probs = []
