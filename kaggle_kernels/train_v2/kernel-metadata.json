@@ -8,6 +8,7 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
+  "docker_image_pinning_type": "original",
   "dataset_sources": ["williamkyaww/pdd-plantvillage-15class"],
   "competition_sources": [],
   "kernel_sources": [],

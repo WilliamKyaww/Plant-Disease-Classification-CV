@@ -60,6 +60,8 @@ RECORD_SCHEMA = "pdd-run-record/v2.0"
 CONDITIONS = ("C0",)  # C1 to C3 arrive in phase 05
 EVAL_SETS = ("pv_val", "pv_test", "plantdoc", "field_pv")
 SMOKE_PREFIX = "smoke-"
+LRCHECK_PREFIX = "lrcheck-"
+FINISHED = ("complete", "failed")
 
 # Config fields that may differ between an interrupted run and its resumption.
 _RESUMABLE_FIELDS = ("num_workers",)
@@ -87,6 +89,7 @@ class RunConfig:
     amp: bool = True
     num_workers: int = 2
     smoke: bool = False
+    lr_check: bool = False          # learning-rate check (task 3.02): PlantVillage validation only
     max_per_class: int = 0          # 0 = all images; smoke runs use a small subset
     eval_sets: tuple[str, ...] = EVAL_SETS
     pretrained: bool = True
@@ -107,11 +110,20 @@ class RunConfig:
             raise ValueError("lr and batch_size must be positive")
         if self.max_per_class and not self.smoke:
             raise ValueError("A subset (max_per_class) is only allowed for smoke runs")
+        if self.lr_check and self.smoke:
+            raise ValueError("A run is either a smoke run or a learning-rate check, not both")
+        if self.lr_check and set(self.eval_sets) - {"pv_val"}:
+            raise ValueError("A learning-rate check evaluates PlantVillage validation only (task 3.02)")
+
+    @property
+    def kind(self) -> str:
+        return "smoke" if self.smoke else "lrcheck" if self.lr_check else "experiment"
 
     @property
     def run_id(self) -> str:
-        base = f"{self.condition}-{self.model}-s{self.seed}"
-        return SMOKE_PREFIX + base if self.smoke else base
+        base = f"{self.condition}-{self.model}-s{self.seed}-lr{format_lr(self.lr)}"
+        prefix = {"smoke": SMOKE_PREFIX, "lrcheck": LRCHECK_PREFIX, "experiment": ""}[self.kind]
+        return prefix + base
 
     def as_dict(self) -> dict:
         out = dataclasses.asdict(self)
@@ -120,6 +132,13 @@ class RunConfig:
 
 
 # --------------------------------------------------------------------------- utilities
+
+def format_lr(lr: float) -> str:
+    """Learning rate for identifiers: 3e-05 -> '3e-5', 0.0001 -> '1e-4', 0.00025 -> '2.5e-4'."""
+    mantissa, exponent = f"{lr:.6e}".split("e")
+    mantissa = mantissa.rstrip("0").rstrip(".")
+    return f"{mantissa}e{int(exponent)}"
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -242,7 +261,8 @@ def lr_lambda(warmup_steps: int, total_steps: int):
 # --------------------------------------------------------------------------- run folders
 
 def run_dir(out_root: str, cfg: RunConfig) -> str:
-    return os.path.join(out_root, "smoke" if cfg.smoke else "runs", cfg.run_id)
+    folder = {"smoke": "smoke", "lrcheck": "lrcheck", "experiment": "runs"}[cfg.kind]
+    return os.path.join(out_root, folder, cfg.run_id)
 
 
 def read_record(folder: str) -> dict | None:
@@ -256,6 +276,12 @@ def read_record(folder: str) -> dict | None:
 def is_complete(folder: str) -> bool:
     record = read_record(folder)
     return bool(record and record.get("status") == "complete")
+
+
+def is_finished(folder: str) -> bool:
+    """Complete, or failed (for example diverged); either way never rerun automatically."""
+    record = read_record(folder)
+    return bool(record and record.get("status") in FINISHED)
 
 
 def _check_resumable(record: dict, cfg: RunConfig) -> None:
@@ -335,8 +361,9 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
     simulate an interruption (tests and controlled pauses).
     """
     folder = run_dir(out_root, cfg)
-    if is_complete(folder):
-        raise RunExistsError(f"{cfg.run_id} is complete in {folder}; it is never overwritten")
+    if is_finished(folder):
+        raise RunExistsError(f"{cfg.run_id} is already {read_record(folder)['status']} in {folder}; "
+                             "it is never overwritten")
     os.makedirs(os.path.join(folder, "outputs"), exist_ok=True)
     ckpt_last = os.path.join(folder, "checkpoint_last.pt")
     record_path = os.path.join(folder, "run_record.json")
@@ -378,7 +405,7 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
         record = {
             "schema": RECORD_SCHEMA,
             "run_id": cfg.run_id,
-            "kind": "smoke" if cfg.smoke else "experiment",
+            "kind": cfg.kind,
             "status": "running",
             "created": _now(),
             "config": cfg.as_dict(),
@@ -415,7 +442,14 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
         tick = time.time()
         seed_everything(epoch_seed(cfg.seed, epoch))
         loader = _loader(train_ds, cfg, shuffle=True, seed=epoch_seed(cfg.seed, epoch), device=device)
-        stats = _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp)
+        try:
+            stats = _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp)
+        except FloatingPointError as error:
+            # A diverged run is a result of the learning-rate check, not a crash: record it.
+            record.update({"status": "failed", "error": str(error), "failed_in_epoch": epoch + 1,
+                           "updated": _now()})
+            _write_json_atomic(record_path, record)
+            raise
         if "pv_val" in eval_sets:
             logits, labels, _ = predict_logits(model, eval_sets["pv_val"], cfg, device, use_amp)
             stats["val_loss"] = float(nn.functional.cross_entropy(
@@ -513,16 +547,20 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--models", required=True, help="comma-separated, e.g. resnet50,vit_small")
     p.add_argument("--seeds", default="41,42,43")
-    p.add_argument("--lr", type=float, required=True, help="fixed per model by the learning-rate check")
+    p.add_argument("--lr", required=True,
+                   help="learning rate, or a comma-separated list (one run per value)")
     p.add_argument("--condition", default="C0", choices=CONDITIONS)
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--warmup-epochs", type=int, default=1)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--weight-decay", type=float, default=1e-4)
     p.add_argument("--num-workers", type=int, default=2)
-    p.add_argument("--eval-sets", default=",".join(EVAL_SETS))
+    p.add_argument("--eval-sets", default=None,
+                   help=f"default: {','.join(EVAL_SETS)}; pv_val for --lr-check")
     p.add_argument("--no-amp", action="store_true")
     p.add_argument("--smoke", action="store_true", help="smoke run: smoke- identifier and folder")
+    p.add_argument("--lr-check", action="store_true",
+                   help="learning-rate check (task 3.02): lrcheck- identifier and folder")
     p.add_argument("--max-per-class", type=int, default=0, help="smoke runs only")
     p.add_argument("--out-root", default=None)
     p.add_argument("--notes", default="")
@@ -534,29 +572,34 @@ def main(argv=None) -> int:
     out_root = args.out_root or os.environ.get("PDD_RUNS_DIR") or os.path.join(PROJECT_ROOT, "runs")
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
+    lrs = [float(v) for v in args.lr.split(",") if v.strip()]
+    if args.eval_sets:
+        eval_sets = tuple(s.strip() for s in args.eval_sets.split(",") if s.strip())
+    else:
+        eval_sets = ("pv_val",) if args.lr_check else EVAL_SETS
     failures = 0
-    for model in models:
-        for seed in seeds:
-            cfg = RunConfig(model=model, seed=seed, lr=args.lr, condition=args.condition,
-                            epochs=args.epochs, warmup_epochs=args.warmup_epochs,
-                            batch_size=args.batch_size, weight_decay=args.weight_decay,
-                            amp=not args.no_amp, num_workers=args.num_workers, smoke=args.smoke,
-                            max_per_class=args.max_per_class,
-                            eval_sets=tuple(s.strip() for s in args.eval_sets.split(",") if s.strip()),
-                            notes=args.notes)
-            if is_complete(run_dir(out_root, cfg)):
-                print(f"[{cfg.run_id}] already complete; skipped")
-                continue
-            train_ds, eval_sets, manifests = build_datasets(cfg)
-            missing = check_images(train_ds, eval_sets)
-            if missing:
-                print(f"[{cfg.run_id}] {len(missing)} image files missing, e.g. {missing[:3]}")
-                return 2
-            try:
-                train_run(cfg, train_ds, eval_sets, out_root, manifests)
-            except (ConfigMismatchError, FloatingPointError) as error:
-                print(f"[{cfg.run_id}] FAILED: {error}")
-                failures += 1
+    for model, seed, lr in [(m, s, v) for m in models for s in seeds for v in lrs]:
+        cfg = RunConfig(model=model, seed=seed, lr=lr, condition=args.condition,
+                        epochs=args.epochs, warmup_epochs=args.warmup_epochs,
+                        batch_size=args.batch_size, weight_decay=args.weight_decay,
+                        amp=not args.no_amp, num_workers=args.num_workers, smoke=args.smoke,
+                        lr_check=args.lr_check,
+                        max_per_class=args.max_per_class,
+                        eval_sets=eval_sets,
+                        notes=args.notes)
+        if is_finished(run_dir(out_root, cfg)):
+            print(f"[{cfg.run_id}] already {read_record(run_dir(out_root, cfg))['status']}; skipped")
+            continue
+        train_ds, eval_data, manifests = build_datasets(cfg)
+        missing = check_images(train_ds, eval_data)
+        if missing:
+            print(f"[{cfg.run_id}] {len(missing)} image files missing, e.g. {missing[:3]}")
+            return 2
+        try:
+            train_run(cfg, train_ds, eval_data, out_root, manifests)
+        except (ConfigMismatchError, FloatingPointError) as error:
+            print(f"[{cfg.run_id}] FAILED: {error}")
+            failures += 1
     return 1 if failures else 0
 
 

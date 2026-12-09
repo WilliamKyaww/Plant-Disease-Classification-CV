@@ -1,6 +1,6 @@
 # Phase 02: Pipeline
 
-**Status:** In progress (all tasks done except 2.14, the Colab notebook; Kaggle smoke run S-K1 passed 2026-12-09). **Target:** early December 2026.
+**Status:** Tasks done 2026-12-09 (smoke run S-K1; 2.14 withdrawn). Gate open only on resumption shown on the GPU. **Target:** early December 2026.
 
 ## Objective
 
@@ -68,8 +68,9 @@ evaluation part of the smoke run.
 - [x] **2.13** Kaggle entry notebook (thin): fetch the code at a stated commit,
       attach the datasets, verify hashes, run a queue of runs unattended, export
       the run records.
-- [ ] **2.14** Colab entry notebook (thin) with Drive persistence, as the
-      secondary route.
+- [x] **2.14** ~~Colab entry notebook (thin) with Drive persistence, as the
+      secondary route.~~ Withdrawn 2026-12-09 by the owner: Kaggle's 30 GPU hours
+      a week cover the estimate; revisit only if Kaggle becomes unusable (DEC-008).
 - [x] **2.15** Smoke run on a GPU: one model, one epoch, a small subset, outputs
       only under `smoke-`.
 
@@ -80,14 +81,17 @@ evaluation part of the smoke run.
 
 ## Acceptance criteria
 
-- [ ] One smoke run yields a complete run record, checkpoint, per-image outputs
+- [~] One smoke run yields a complete run record, checkpoint, per-image outputs
       and metrics, and resumes correctly after being interrupted.
-- [ ] Nothing under `results/phase2/`, `CSV/` or `models/phase2/` changes.
-- [ ] The same commands run on Kaggle and on Colab.
+      (S-K1 shows all but resumption on the GPU; resumption is shown on CPU by
+      `tests/test_train_v2.py` and is checked again by the first interrupted Kaggle session)
+- [x] Nothing under `results/phase2/`, `CSV/` or `models/phase2/` changes.
+- [x] ~~The same commands run on Kaggle and on Colab.~~ Kaggle only (2.14 withdrawn);
+      the code in `src/` stays platform-neutral and runs locally.
 
 ## Gate
 
 - [ ] All tasks `[x]`.
-- [ ] Tests pass.
+- [x] Tests pass.
 - [ ] `EVIDENCE.md`, `STATE.md` and the journal updated; the smoke run is
       recorded as a smoke run, not as a result.

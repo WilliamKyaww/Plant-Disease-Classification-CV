@@ -22,9 +22,14 @@ downloaded from their pinned commits and verified inside each session, not
 re-hosted (32 PlantDoc file names contain `?`; neither source has a licence
 file).
 
-Before phase 03: the learning-rate check needs a decision on protocol section 6
-(three values per model); decide whether to pin the Kaggle environment;
-2.14 (Colab notebook) is the remaining Phase 02 task.
+Phase 03 started: the learning-rate check (3.02; 15 runs, two per Kaggle
+session at once) is set up in `kaggle_kernels/train_v2/` and protocol section 6.
+Colab notebook withdrawn; Kaggle environment pinned (DEC-008 amendment).
+
+Waiting on the owner: the minimum class support for scoring external sets
+(1.14; proposed 5, which leaves PlantDoc's Spider Mites class with 2 images
+unscored) and DEC-014 (six photographs labelled differently in PlantDoc and
+Field-PV).
 
 ## Authorised scope
 

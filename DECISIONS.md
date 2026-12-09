@@ -316,6 +316,12 @@ lists using several accounts to get round limits as disallowed.
   runs and failures (an estimate; see DEC-011), spread over December to
   February.
 - Using a second account to extend a quota is not an option.
+- **Amendment 2026-12-09 (owner):** no Colab entry notebook is built (task 2.14
+  withdrawn); Kaggle alone covers the estimate. Revisit if Kaggle becomes
+  unusable. The Kaggle kernel pins its environment to the image of its first
+  version (PyTorch 2.11.0, torchvision 0.26.0, timm 1.0.30, CUDA 13.0), so all
+  protocol-v2 runs share one library set; each run still records its versions.
+  Runs use both T4 GPUs of a Kaggle session, one run per GPU.
 
 ### Revisit when
 

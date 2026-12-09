@@ -3,6 +3,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import torch
@@ -66,7 +67,7 @@ class TestTrainRunner(RunnerFixture):
         out = os.path.join(self.tmp, "out")
         record = self.start(self.cfg(), out)
         folder = tr.run_dir(out, self.cfg())
-        self.assertTrue(folder.endswith(os.path.join("smoke", "smoke-C0-resnet50-s41")))
+        self.assertTrue(folder.endswith(os.path.join("smoke", "smoke-C0-resnet50-s41-lr1e-2")))
         self.assertEqual(record["status"], "complete")
         self.assertEqual(record["kind"], "smoke")
         self.assertEqual(len(record["history"]), 3)
@@ -119,7 +120,30 @@ class TestTrainRunner(RunnerFixture):
         out = os.path.join(self.tmp, "out")
         self.start(self.cfg(), out, stop_after_epochs=1)
         with self.assertRaises(tr.ConfigMismatchError):
-            self.start(self.cfg(lr=5e-3), out)
+            self.start(self.cfg(weight_decay=5e-2), out)
+
+    def test_learning_rate_check_runs_keep_their_own_folder(self):
+        out = os.path.join(self.tmp, "out")
+        cfg = self.cfg(smoke=False, lr_check=True, epochs=1, eval_sets=("pv_val",))
+        train, evals, manifests = self.datasets()
+        record = tr.train_run(cfg, train, {"pv_val": evals["pv_val"]}, out, manifests,
+                              model_fn=tiny_model, log=lambda *_: None)
+        self.assertEqual(record["kind"], "lrcheck")
+        self.assertEqual(list(record["evaluation"]), ["pv_val"])
+        self.assertTrue(tr.run_dir(out, cfg).endswith(os.path.join("lrcheck", "lrcheck-C0-resnet50-s41-lr1e-2")))
+
+    def test_diverged_run_is_recorded_as_failed_and_not_rerun(self):
+        out = os.path.join(self.tmp, "out")
+        cfg = self.cfg(epochs=2)
+        with mock.patch.object(tr, "_train_one_epoch", side_effect=FloatingPointError("Non-finite training loss: nan")):
+            with self.assertRaises(FloatingPointError):
+                self.start(cfg, out)
+        record = tr.read_record(tr.run_dir(out, cfg))
+        self.assertEqual(record["status"], "failed")
+        self.assertEqual(record["failed_in_epoch"], 1)
+        self.assertTrue(tr.is_finished(tr.run_dir(out, cfg)))
+        with self.assertRaises(tr.RunExistsError):
+            self.start(cfg, out)
 
     def test_different_seeds_give_different_runs(self):
         out = os.path.join(self.tmp, "out")
@@ -132,12 +156,26 @@ class TestRunnerPieces(unittest.TestCase):
     def test_identifiers_and_folders(self):
         exp = tr.RunConfig(model="ViT-Small", seed=42, lr=1e-4)
         smoke = tr.RunConfig(model="vit_small", seed=42, lr=1e-4, smoke=True, max_per_class=4)
-        self.assertEqual(exp.run_id, "C0-vit_small-s42")
-        self.assertEqual(smoke.run_id, "smoke-C0-vit_small-s42")
-        self.assertIn(os.path.join("runs", "C0-vit_small-s42"), tr.run_dir("root", exp))
-        self.assertIn(os.path.join("smoke", "smoke-C0-vit_small-s42"), tr.run_dir("root", smoke))
+        self.assertEqual(exp.run_id, "C0-vit_small-s42-lr1e-4")
+        self.assertEqual(smoke.run_id, "smoke-C0-vit_small-s42-lr1e-4")
+        self.assertIn(os.path.join("runs", "C0-vit_small-s42-lr1e-4"), tr.run_dir("root", exp))
+        self.assertIn(os.path.join("smoke", "smoke-C0-vit_small-s42-lr1e-4"), tr.run_dir("root", smoke))
+
+    def test_learning_rates_in_identifiers(self):
+        self.assertEqual(tr.format_lr(3e-5), "3e-5")
+        self.assertEqual(tr.format_lr(1e-4), "1e-4")
+        self.assertEqual(tr.format_lr(3e-4), "3e-4")
+        self.assertEqual(tr.format_lr(2.5e-4), "2.5e-4")
+        ids = {tr.RunConfig(model="resnet50", seed=41, lr=v, lr_check=True, eval_sets=("pv_val",)).run_id
+               for v in (3e-5, 1e-4, 3e-4)}
+        self.assertEqual(len(ids), 3)
 
     def test_invalid_configurations_rejected(self):
+        with self.assertRaises(ValueError):
+            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, lr_check=True)       # external sets in a check
+        with self.assertRaises(ValueError):
+            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, lr_check=True, smoke=True,
+                         eval_sets=("pv_val",))
         with self.assertRaises(ValueError):
             tr.RunConfig(model="resnet50", seed=41, lr=1e-4, max_per_class=5)   # subset outside smoke
         with self.assertRaises(ValueError):

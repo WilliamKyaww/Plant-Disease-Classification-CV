@@ -6,33 +6,37 @@ a command of the repository code at a stated commit.
 2. Find the attached PlantVillage dataset and verify every image by SHA-256
    against manifests/plantvillage/image_index.csv (task 2.04).
 3. Download PlantDoc and Field-PV images from their pinned commits and verify
-   them against the frozen manifests.
+   them against the frozen manifests (skipped when no queued command needs them).
 4. Optionally load all five pretrained weight sets and record each file's
    SHA-256 (task 2.02).
 5. Copy any earlier run folders found in attached inputs, so unfinished runs
    resume and completed runs are skipped.
-6. Run the queue with src.train_v2; outputs go to /kaggle/working/runs and are
-   saved with the notebook version.
+6. Run the lanes: each lane is a list of src.train_v2 commands run in order on
+   its own GPU (Kaggle's "GPU T4 x2" gives two). Outputs go to
+   /kaggle/working/runs and are saved with the notebook version.
 
-Edit COMMIT and QUEUE, then push with:  kaggle kernels push -p kaggle_kernels/train_v2
+Edit COMMIT and LANES, then push with:  kaggle kernels push -p kaggle_kernels/train_v2
 """
 import glob
-import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
+import threading
 import urllib.request
 import zipfile
 
-COMMIT = "2dc8bafd909c02d0fc8924cc67a2bb59170d7651"
+COMMIT = "REPLACE_WITH_FULL_COMMIT_SHA"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
-CHECK_WEIGHTS = True
-# One entry per train_v2 command; each is a list of command-line arguments.
-QUEUE = [
-    ["--smoke", "--models", "resnet50", "--seeds", "41", "--lr", "1e-4",
-     "--epochs", "1", "--max-per-class", "8", "--num-workers", "2"],
+CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
+NEEDS_EXTERNAL = False  # the learning-rate check scores PlantVillage validation only
+
+# Learning-rate check (task 3.02): seed 41, C0, 10 epochs, three values per model.
+_LR = ["--lr-check", "--seeds", "41", "--lr", "3e-5,1e-4,3e-4", "--epochs", "10", "--num-workers", "2"]
+LANES = [
+    [["--models", "convnext_tiny", *_LR], ["--models", "resnet50", *_LR]],
+    [["--models", "swin_tiny", *_LR], ["--models", "vit_small", *_LR], ["--models", "efficientnet_b0", *_LR]],
 ]
 
 WORK = "/kaggle/working"
@@ -96,6 +100,18 @@ def restore_previous_runs():
             print(f"restored {kind}/{run_id} from an earlier version", flush=True)
 
 
+def run_lane(index, commands, env, results):
+    lane_env = dict(env, CUDA_VISIBLE_DEVICES=str(index))
+    codes = []
+    for args in commands:
+        cmd = [sys.executable, "-m", "src.train_v2", *args]
+        print(f"[lane {index}] $", " ".join(cmd), flush=True)
+        # Exit code 1 means a run diverged and was recorded as failed: part of the
+        # learning-rate check, so the lane carries on. Other codes are problems.
+        codes.append(subprocess.run(cmd, cwd=CODE, env=lane_env).returncode)
+    results[index] = codes
+
+
 def main():
     if not (len(COMMIT) == 40 and all(c in "0123456789abcdef" for c in COMMIT)):
         raise SystemExit("Set COMMIT to a full 40-character commit SHA")
@@ -109,20 +125,30 @@ def main():
     sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", "plantvillage",
         "--root", pv_root, "--report", os.path.join(WORK, "verify_plantvillage.json")], env=env)
 
-    for name, var in (("plantdoc", "PDD_PLANTDOC_ROOT"), ("field_pv", "PDD_FIELD_PV_ROOT")):
-        sh([sys.executable, "-m", "src.platform_data", "stage", "--dataset", name, "--out", EXTERNAL], env=env)
-        env[var] = os.path.join(EXTERNAL, name)
-        sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", name, "--root", env[var],
-            "--report", os.path.join(WORK, f"verify_{name}.json")], env=env)
+    if NEEDS_EXTERNAL:
+        for name, var in (("plantdoc", "PDD_PLANTDOC_ROOT"), ("field_pv", "PDD_FIELD_PV_ROOT")):
+            sh([sys.executable, "-m", "src.platform_data", "stage", "--dataset", name, "--out", EXTERNAL], env=env)
+            env[var] = os.path.join(EXTERNAL, name)
+            sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", name, "--root", env[var],
+                "--report", os.path.join(WORK, f"verify_{name}.json")], env=env)
 
     if CHECK_WEIGHTS:
         check_weights(env)
     restore_previous_runs()
-    for args in QUEUE:
-        sh([sys.executable, "-m", "src.train_v2", *args], env=env)
+
+    results = {}
+    threads = [threading.Thread(target=run_lane, args=(i, lane, env, results)) for i, lane in enumerate(LANES)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
 
     with open(os.path.join(WORK, "kaggle_session.json"), "w") as handle:
-        json.dump({"commit": COMMIT, "queue": QUEUE, "plantvillage_root": pv_root}, handle, indent=2)
+        json.dump({"commit": COMMIT, "lanes": LANES, "exit_codes": results,
+                   "plantvillage_root": pv_root}, handle, indent=2)
+    bad = {i: c for i, codes in results.items() for c in codes if c not in (0, 1)}
+    if bad:
+        raise SystemExit(f"lane errors: {bad}")
     print("done", flush=True)
 
 

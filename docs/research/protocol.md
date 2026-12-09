@@ -185,6 +185,17 @@ four models cannot rank architecture families in general.
 | Loss | Cross-entropy with inverse-frequency class weights, in every condition | As v1; keeps the loss constant across conditions |
 | Seeds | 41, 42, 43 | Continuity |
 
+**Learning-rate check (task 3.02; set-up accepted 2026-12-09).** Each of the
+five models is trained with seed 41 and the C0 recipe at 3e-5, 1e-4 and 3e-4
+(15 runs), for 10 epochs with the same warm-up and cosine schedule compressed
+to 10 epochs, to keep the check to about a quarter of the baseline cost. Only
+PlantVillage validation is evaluated; no external set is touched. The chosen
+value is the one with the lowest validation loss at the final epoch; a run
+whose loss becomes non-finite is recorded as failed and cannot be chosen. The
+choice is fixed for that model in every condition. The check runs are not
+reused as baselines, because the baselines train for 20 epochs. Runs are
+identified `lrcheck-C0-<model>-s41-lr<value>`.
+
 Label smoothing and dropout, which Gui et al. use, are deliberately left out of
 C0 to C2 so that they cannot masquerade as an effect of the augmentations.
 
