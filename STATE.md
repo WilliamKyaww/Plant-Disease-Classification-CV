@@ -6,7 +6,7 @@
 - **Project stage:** Protocol v2
 - **Active phase:** [Phase 01: Data foundation](docs/checklists/phase-01-data-foundation.md)
 - **Status:** In progress (tasks 1.01 to 1.09 done; 1.10 waits on DEC-014; potato sets next)
-- **Date updated:** 2026-11-12
+- **Date updated:** 2026-12-09
 
 ## In progress
 
@@ -27,6 +27,15 @@ Agreed by the owner (see `DECISIONS.md`):
 - Classification only.
 - Routine, reversible implementation work inside this repository, following the
   phase checklists.
+
+## Working rules
+
+- **Kaggle: CLI first.** Use the `kaggle` command-line tool in the terminal
+  (datasets, kernels push/status/output, quotas) whenever it can do the job.
+  Use the Kaggle or Colab MCP tools only for what the CLI cannot do, because
+  MCP tool listings and responses consume far more context tokens. The token is
+  read from `KAGGLE_API_TOKEN` or `~/.kaggle/access_token`; never write it into
+  the repository or a log.
 
 Not authorised without asking: Git commits or pushes; deleting files; any GPU
 training beyond a smoke run; new tooling, connectors or paid services.
@@ -51,9 +60,9 @@ training beyond a smoke run; new tooling, connectors or paid services.
 1. **DEC-014 (proposed).** Six photographs appear in both PlantDoc and Field-PV
    with different labels. Recommendation: leave them out of scoring in both
    sets.
-2. **Kaggle account.** GPU and internet access in Kaggle notebooks need a
-   phone-verified account. The weekly GPU quota shown in the account should be
-   noted in the journal; public reports put it at about 30 hours.
+2. **Kaggle account.** Resolved 2026-12-09: phone-verified (the notebook editor
+   offers GPU T4 x2 and internet); 30 GPU hours and 20 TPU hours a week, none
+   used (see the journal).
 3. **Other local folders.** `code archives/` (old notebook copies), the empty
    `experiments/` and `.sixth/` folders, `phase2_artifacts_export.zip`, and
    about 0.5 GB of smoke and stale checkpoints under `models/` are still where

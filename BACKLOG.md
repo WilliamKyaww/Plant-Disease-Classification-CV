@@ -8,7 +8,8 @@ Active checklist: [Phase 01: Data foundation](docs/checklists/phase-01-data-foun
 
 ## Owner actions
 
-- [ ] Confirm a phone-verified Kaggle account and note its weekly GPU quota.
+- [x] Confirm a phone-verified Kaggle account and note its weekly GPU quota
+      (2026-12-09: verified; 30 GPU hours a week).
 - [ ] Agree the content and length of the January deliverable with the
       supervisor (also task 4.01).
 - [ ] Decide whether the `PlantVillage` Drive folder should stay shared by link.
