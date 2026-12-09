@@ -36,8 +36,9 @@ they are not separate studies.
 
 ### Consequences
 
-- The older research questions in `context/project-context.md` (PlantVillage
-  ranking, attention-map overlap as a main question, severity) are superseded.
+- The older research questions in the October 2026 handover
+  (`docs/history/project-context.md`: PlantVillage ranking, attention-map overlap
+  as a main question, severity) are superseded.
 - Detection annotations may still be used to crop leaves for evaluation.
 
 ### Revisit when
@@ -185,7 +186,7 @@ weights turn out to be unavailable for one of them.
 
 ## DEC-005: Experimental scope
 
-- **Status:** Accepted (amendment proposed in DEC-011)
+- **Status:** Accepted; amended by DEC-011
 - **Date:** 2026-11-11
 
 ### Decision
@@ -239,7 +240,7 @@ augmented PlantVillage repackagings, and apple, maize or grape datasets.
 
 PlantDoc, Field-PV and PlantWild are all web-sourced, so duplicates across them
 and against PlantVillage must be screened before use. Details and the class
-mapping are in `Documentation/research/datasets.md`.
+mapping are in `docs/research/datasets.md`.
 
 ### Revisit when
 
@@ -278,19 +279,48 @@ The minimum class support, epoch count and learning-rate check must be fixed in
 
 ## DEC-008: Compute and storage
 
-- **Status:** Accepted (storage); GPU route Open
-- **Date:** 2026-11-11
+- **Status:** Accepted
+- **Date:** 2026-11-11 (storage); 2026-11-12 (compute)
+
+### Context
+
+The laptop has no GPU and about 4 GB of free disk. The owner will not pay for
+compute and does not want to use university machines. In March 2026 the 12-run
+benchmark (6 GPU-hours) exhausted one free Colab account. Colab publishes no
+limits for its free tier, offers unattended execution only on paid plans, and
+lists using several accounts to get round limits as disallowed.
 
 ### Decision
 
-External datasets and checkpoints are kept off the laptop (about 4 GB free) on
-Google Drive or Kaggle; the repository holds manifests only. Training runs on a
-hosted GPU.
+- Free tiers only.
+- Kaggle is the primary platform for training runs; Colab is the secondary
+  route and is used for short interactive work.
+- External datasets and checkpoints are kept on Kaggle or Google Drive; the
+  repository holds manifests only.
+- Code in `src/` is platform-neutral, and every run can resume after an
+  interruption.
 
-### Open
+### Alternatives considered
 
-Which GPU route (free Kaggle, Colab Pro, or a university GPU) and what budget.
-Until decided, entry points target Colab with Drive persistence, as before.
+- Colab only: familiar, but sessions need an open browser and can end without
+  warning, and the quota is unknown in advance.
+- Colab Pro or a university GPU: ruled out by the owner.
+
+### Consequences
+
+- Kaggle's weekly GPU quota is reported by third parties as about 30 hours; the
+  official page could not be read on 2026-11-12, so the figure is unverified
+  until the owner reads it from the account. GPU and internet access there need
+  a phone-verified account.
+- The study needs roughly 40 to 55 T4-hours for 60 runs including tuning, smoke
+  runs and failures (an estimate; see DEC-011), spread over December to
+  February.
+- Using a second account to extend a quota is not an option.
+
+### Revisit when
+
+The measured cost of the first baseline runs differs materially from the
+estimate, or a platform changes its free tier.
 
 ---
 
@@ -303,19 +333,20 @@ Until decided, entry points target Colab with Drive persistence, as before.
 
 Adopt the Blank Repo conventions, adapted for research: `AGENTS.md` (with
 `CLAUDE.md` as a pointer only), `STATE.md`, `BACKLOG.md`, `DECISIONS.md`,
-`EVIDENCE.md` in place of `FEATURES.md`, and `Documentation/research`,
-`planning`, `journal` and `reviews`. The journal doubles as the project diary
-the module asks for and as the record of AI assistance.
+`EVIDENCE.md` in place of `FEATURES.md`, and documentation folders for research,
+planning, journal and reviews. The journal doubles as the project diary the
+module asks for and as the record of AI assistance.
 
 ### Alternatives considered
 
-- Keeping only `context/project-context.md`: a single long handover that mixes
-  history, plans and results, and went stale between refreshes.
+- Keeping only the single handover document (now
+  `docs/history/project-context.md`): it mixes history, plans and results, and
+  went stale between refreshes.
 
 ### Consequences
 
-Older plans and phase records become history. Moving them under
-`Documentation/history/` is proposed and waits for the owner's approval.
+Older plans and phase records become history. The folder layout was settled in
+DEC-013.
 
 ---
 
@@ -337,8 +368,8 @@ source.
 
 ## DEC-011: Experimental conditions as a ladder (amends DEC-005)
 
-- **Status:** Proposed
-- **Date:** 2026-11-11
+- **Status:** Accepted
+- **Date:** proposed 2026-11-11; accepted 2026-11-12
 
 ### Context
 
@@ -348,7 +379,7 @@ component alone improves its field test (Table 4), including the two
 feature-level methods, and its baseline already includes colour and geometric
 augmentation.
 
-### Proposal
+### Decision
 
 Run four conditions on all four core models, three seeds each (48 runs):
 
@@ -363,45 +394,166 @@ Component ablation on ResNet50 and ViT-Small: background replacement only and
 leaf resizing only, on top of C1 (12 runs). Species head only and orthogonal
 constraint only are optional (12 runs).
 
+The rungs are run in order, so each completed rung can be reported on its own:
+C0 in December; C1 and C2 next; then the ablation and C3.
+
 ### Alternatives considered
 
 - DEC-005 as agreed: cheaper by 12 runs, but objective 4 is then only partly
   met and the paper's own baseline is not reproduced.
+- One CNN and one transformer, two conditions (baseline and full method), 12
+  runs: raised by the owner as a fallback. Rejected as the plan because one
+  model per family cannot separate a family effect from a model effect (RQ2),
+  and two conditions show whether the full recipe helps but not which change
+  helps (objective 4). The compute saved is not needed.
 
 ### Consequences
 
-60 core runs instead of 48 (roughly 9 more T4-hours). The paper reports no
+60 core runs instead of 48. Estimated at 30 to 40 T4-hours for the runs
+themselves at 20 epochs, and 40 to 55 with the learning-rate check, smoke runs
+and failures. The estimate is extrapolated from the March 2026 runs (60 to 83
+seconds per epoch) and is unmeasured for the new models and augmentations. The
+paper reports no
 combination of the two augmentations without the feature-level methods, so C2
 adds something the paper does not show.
+
+### If compute or time runs short
+
+Reduce in this order and record the change here: drop the optional ablation;
+run C3 on ResNet50 and ViT-Small only; drop the component ablation. The four
+models at C0 to C2 are kept.
+
+### Revisit when
+
+Measured run times from phase 03 put the total above what the free quota allows
+before the end of February 2027.
 
 ---
 
 ## DEC-012: Uncertainty analysis method
 
-- **Status:** Proposed
-- **Date:** 2026-11-11
+- **Status:** Accepted
+- **Date:** proposed 2026-11-11; accepted 2026-11-12
 
 ### Context
 
 Objective 5 includes an uncertainty analysis, and earlier notes name Monte Carlo
 dropout. The existing helper is not valid for any benchmark model: none has
-dropout above zero, and it switches BatchNorm to batch statistics.
+dropout above zero, and it switches BatchNorm to batch statistics. The technique
+itself is sound when a model is trained with dropout and only the dropout layers
+are left active at test time.
 
-### Proposal
+### Decision
 
 Use the three seeds of each model as a deep ensemble, alongside single-model
 softmax confidence, and report calibration (expected calibration error,
 negative log-likelihood, Brier score) and selective prediction (error against
 coverage) on PlantVillage and on the external sets. Temperature scaling is
-fitted on PlantVillage validation only. Monte Carlo dropout is included only if
-the models are trained with a dropout layer before the classifier, and is then
-run with BatchNorm frozen.
+fitted on PlantVillage validation only.
+
+Monte Carlo dropout is not part of the core. It remains an optional comparison
+(task 7.06): a dropout layer trained before the classifier in every model, with
+BatchNorm frozen at test time.
 
 ### Alternatives considered
 
-- Monte Carlo dropout as the main method: needs trained dropout in every model
-  and adds a design choice that differs between CNNs and transformers.
+- Monte Carlo dropout as the main method: needs trained dropout in every model;
+  inside the backbone it would mean different changes for CNNs and
+  transformers, and before the classifier only it captures little.
+- Test-time augmentation, feature-distance scores, evidential or Laplace
+  methods: each adds a method to explain and tune for a supporting analysis.
 
 ### Consequences
 
-No extra training runs. Deprecate `mc_dropout_predict` in `src/training.py`.
+No extra training runs. Deprecate `mc_dropout_predict` in `src/training.py`
+(task 2.16).
+
+---
+
+## DEC-013: Documentation layout and phase checklists
+
+- **Status:** Accepted and implemented
+- **Date:** 2026-11-12
+
+### Context
+
+The owner asked for the documentation folder to be renamed `docs`, for the old
+plans and phase records to move out of the way together with less relevant
+folders such as `FYP` and `Curriculum Vitae`, and for numbered phase checklists
+with `[ ]`, `[~]` and `[x]` marks, modelled on three of his other projects.
+
+### Decision
+
+- `Documentation/` is now `docs/`.
+- `docs/history/` holds the superseded material with its internal layout kept:
+  `plans/`, `phase1/` to `phase3/`, `archive/`, `notes/` (formerly
+  `Documentation/docs/`), `reviews/` (the March 2026 review of the v1 phase 1
+  gate) and `project-context.md` (formerly `context/`).
+- `docs/reference/` holds local-only material and is ignored by Git: `FYP/` and
+  `Curriculum Vitae/`.
+- `docs/checklists/phase-NN-name.md` holds the granular tasks of each phase and
+  is the task source of truth; `BACKLOG.md` keeps only work outside the phases.
+- Commit messages carry no `Co-Authored-By` trailer.
+
+### Alternatives considered
+
+- Dated checklist names as in the Blank Repo template: the owner asked for
+  numbered phases, as in his Clockwork and Manuscript projects.
+- Rewriting the old paths inside the historical documents: they describe the
+  repository as it was, so they are left alone.
+
+### Consequences
+
+- Links between the historical documents still resolve because their relative
+  layout is unchanged; references in them to `Documentation/` or
+  `Markdown Files/` are stale by design.
+- The journal entry for 2026-11-11 uses the old `Documentation/` paths.
+
+---
+
+## DEC-014: Photographs labelled differently in two external test sets
+
+- **Status:** Proposed
+- **Date:** 2026-11-12
+
+### Context
+
+23 photographs appear in both PlantDoc and Field-PV (checked by eye; both sets
+were collected from web image searches). In 6 the two datasets give different
+labels:
+
+| PlantDoc label | Field-PV label | Note |
+| --- | --- | --- |
+| Tomato Septoria leaf spot | Tomato Target Spot | The photograph carries the printed caption "Septoria Leaf Spot" |
+| Tomato bacterial spot | Pepper bacterial spot | |
+| Tomato bacterial spot | Tomato Septoria leaf spot | Two different photographs |
+| Tomato bacterial spot | Tomato Target Spot | |
+| Potato early blight | Potato late blight | PlantDoc's file name contains "Phytophthora-Infestans", the late-blight pathogen |
+
+At least one label in each pair is wrong. The frozen manifests keep all 12
+images (protocol section 3 records overlap without removing it). This was found
+before any model was evaluated, so a rule chosen now cannot be tuned to results.
+
+### Proposal
+
+Treat a photograph whose copies in two external test sets carry different labels
+like a within-set duplicate with conflicting labels: leave it out of scoring in
+both sets. The 17 overlaps with agreeing labels stay in both sets; results are
+also reported with them removed, as a check on how far the two test sets are
+independent.
+
+Effect: Field-PV loses 6 of 227 images (Target Spot falls from 11 to 9; Septoria
+from 17 to 15; pepper bacterial spot from 13 to 12; potato late blight from 15
+to 14). PlantDoc loses 6 of 1,021 scored images.
+
+### Alternatives considered
+
+- Keep every image as labelled: simplest, but at least six scored labels are
+  known to be contradictory.
+- Correct the labels by judgement: neither of us is a plant pathologist, and
+  relabelling test data invites bias.
+
+### Consequences
+
+The rule is applied at evaluation time from the `also_in` column of the PlantDoc
+manifest; the frozen manifests do not change.

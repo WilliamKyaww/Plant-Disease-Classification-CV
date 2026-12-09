@@ -3,76 +3,77 @@
 ## Current phase
 
 - **Repository:** Plant Disease Detection CV (dissertation)
-- **Project stage:** Protocol v2 set-up
-- **Active phase:** Data foundation: splits, dataset manifests, evaluation rules
-- **Status:** In progress
+- **Project stage:** Protocol v2
+- **Active phase:** [Phase 01: Data foundation](docs/checklists/phase-01-data-foundation.md)
+- **Status:** In progress (tasks 1.01 to 1.09 done; 1.10 waits on DEC-014; potato sets next)
 - **Date updated:** 2026-11-12
 
 ## In progress
 
-Nothing is mid-change. The last completed slice built and froze PlantVillage
-split v2 and set up these working documents.
+Nothing is mid-change. The last completed slice froze the Field-PV and PlantDoc
+manifests and guarded the v1 scripts against overwriting evidence.
 
 ## Authorised scope
 
-Agreed by the owner on 2026-11-11 (see `DECISIONS.md`):
+Agreed by the owner (see `DECISIONS.md`):
 
-- Build and use a leaf-grouped PlantVillage split v2; keep v1 untouched.
+- Leaf-grouped PlantVillage split v2; v1 untouched (DEC-003).
 - Core models ResNet50, ConvNeXt-Tiny, ViT-Small/16, Swin-Tiny on ImageNet-1k
-  weights; EfficientNet-B0 as a baseline-only reference.
-- The "stronger core" study, including a bounded frozen CLIP-style comparison.
+  weights; EfficientNet-B0 as a baseline-only reference (DEC-004).
+- Four conditions, C0 to C3, on all four core models, with a component ablation
+  on two of them (DEC-011), and a bounded zero-shot vision-language comparison.
+- Uncertainty by seed ensembles and calibration measures (DEC-012).
+- Free compute only: Kaggle for training, Colab as the secondary route (DEC-008).
 - Classification only.
-- Routine, reversible implementation work inside this repository.
+- Routine, reversible implementation work inside this repository, following the
+  phase checklists.
 
-Not authorised without asking: Git commits or pushes; moving or deleting
-existing files; downloading external datasets; any GPU training; new tooling,
-connectors or paid services.
+Not authorised without asking: Git commits or pushes; deleting files; any GPU
+training beyond a smoke run; new tooling, connectors or paid services.
 
 ## Completed recently
 
-- 2026-11-11: read-only audit of the repository, notes and literature
-  (`EVIDENCE.md`, `Documentation/journal/2026-11-11.md`).
+- 2026-11-12: Field-PV and PlantDoc manifests frozen from pinned commits
+  (`manifests/external/`), screened against PlantVillage and each other; class
+  map; v1 scripts guarded; 69 tests pass.
+- 2026-11-12: documentation moved to `docs/`; historical material under
+  `docs/history/`; phase checklists created (`docs/checklists/`); DEC-008,
+  DEC-011 and DEC-012 accepted.
 - 2026-11-11: split v2 built, frozen and tested
   (`manifests/plantvillage/splits/v2/`; 37 tests pass).
-- 2026-11-11: Gui et al. (2021) read in full; PDF stored locally
-  (`Documentation/research/papers/gui2021-fpdr.md`).
-- 2026-11-11: both Drive folders checked; the 12 historical checkpoints are not
-  in them.
+- 2026-11-11: read-only audit of the repository, notes and literature
+  (`EVIDENCE.md`, `docs/journal/2026-11-11.md`).
+- 2026-11-11: Gui et al. (2021) read in full
+  (`docs/research/papers/gui2021-fpdr.md`).
 
-## Blockers and open questions for the owner
+## Open questions for the owner
 
-1. **Condition ladder (DEC-011, proposed).** Approve C0 to C3 on all four
-   models (60 core runs) or keep the 48-run plan of DEC-005.
-2. **Uncertainty method (DEC-012, proposed).** Seed ensembles and calibration
-   rather than Monte Carlo dropout.
-3. **GPU route and budget (DEC-008, open).** Free Kaggle, Colab Pro, or a
-   university GPU.
-4. **Documentation move (proposed).** Move `Documentation/plans`, `phase1`,
-   `phase2`, `phase3`, `archive`, `docs` and `context/project-context.md` under
-   `Documentation/history/`, layout preserved. Nothing else moves.
-5. **Git.** Whether to commit this work on a branch.
-6. **Drive sharing.** The `PlantVillage` Drive folder, including the seed-44
-   product candidate, is readable by anyone holding the link; earlier notes say
-   that candidate should stay private.
+1. **DEC-014 (proposed).** Six photographs appear in both PlantDoc and Field-PV
+   with different labels. Recommendation: leave them out of scoring in both
+   sets.
+2. **Kaggle account.** GPU and internet access in Kaggle notebooks need a
+   phone-verified account. The weekly GPU quota shown in the account should be
+   noted in the journal; public reports put it at about 30 hours.
+3. **Other local folders.** `code archives/` (old notebook copies), the empty
+   `experiments/` and `.sixth/` folders, `phase2_artifacts_export.zip`, and
+   about 0.5 GB of smoke and stale checkpoints under `models/` are still where
+   they were. Say if any should move or go.
+4. **Drive sharing.** The `PlantVillage` Drive folder, including the seed-44
+   product candidate, is readable by anyone holding the link.
 
 ## Risks
 
-- PlantDoc, Field-PV and PlantWild are all web-sourced; duplicates across them
-  and against PlantVillage are unmeasured until the files are downloaded.
+- PlantDoc and Field-PV are both web-sourced and share 23 photographs, so they
+  are not fully independent tests; both carry some wrong labels.
 - Field-PV has 8 to 37 images per class; per-class estimates on it will be wide.
-- Colab or Kaggle quota interruptions; a run is currently lost if interrupted.
+- Free GPU quota is not guaranteed; runs must survive interruption.
 
 ## Proposed next steps
 
-1. Owner answers the open questions above.
-2. External dataset manifests for PlantDoc and Field-PV: file lists, hashes,
-   class mapping, exclusion rules, and duplicate screening against PlantVillage
-   (needs about 1 GB on Drive or Kaggle, not on the laptop).
-3. Evaluation harness: one deterministic transform, per-image outputs,
-   matched-label scoring, checkpoint identity, tests.
-4. Training runner for protocol v2: model registry with pinned weights,
-   per-experiment checkpoint paths, fixed schedule, complete run records,
-   interruption-safe saving; smoke run only.
-5. Fix the remaining numeric protocol details in
-   `Documentation/research/protocol.md`, then run the C0 baselines.
-6. Literature notes, most recent work first, for the January deliverable.
+1. Phase 01, tasks 1.11 and 1.12: verify the two potato field sets (access,
+   licence, label meaning); build manifests if they pass.
+2. Phase 01, task 1.14: fix the minimum class support in the protocol.
+3. Phase 02: evaluation harness and the v2 training runner, then a smoke run on
+   Kaggle.
+4. Phase 04 in parallel: literature notes, recent work first, and agreeing the
+   January deliverable with the supervisor.
