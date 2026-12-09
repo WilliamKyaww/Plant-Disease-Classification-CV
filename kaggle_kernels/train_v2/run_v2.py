@@ -27,7 +27,7 @@ import threading
 import urllib.request
 import zipfile
 
-COMMIT = "REPLACE_WITH_FULL_COMMIT_SHA"
+COMMIT = "89dea31931687db1fde0c76fdbbe7771949eb20f"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
 NEEDS_EXTERNAL = False  # the learning-rate check scores PlantVillage validation only
