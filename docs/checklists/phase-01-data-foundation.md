@@ -75,7 +75,7 @@ Phase 00.
       capture conditions; decide to use or drop it; manifest if used.
 - [ ] **1.12** Shabrina et al.: confirm from the article that "phytophthora" is
       late blight; manifest for the two usable classes if used.
-- [ ] **1.13** Datasets available on the training platform and verified there
+- [~] **1.13** Datasets available on the training platform and verified there
       against the manifests by hash.
 
 ### Documentation

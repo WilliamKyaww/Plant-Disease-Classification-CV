@@ -65,7 +65,7 @@ evaluation part of the smoke run.
 
 ### Platform
 
-- [ ] **2.13** Kaggle entry notebook (thin): fetch the code at a stated commit,
+- [~] **2.13** Kaggle entry notebook (thin): fetch the code at a stated commit,
       attach the datasets, verify hashes, run a queue of runs unattended, export
       the run records.
 - [ ] **2.14** Colab entry notebook (thin) with Drive persistence, as the

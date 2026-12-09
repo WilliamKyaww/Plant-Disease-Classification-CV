@@ -14,10 +14,21 @@
 Committed 2026-12-09 (`90df06b`): the v2 model registry, manifest datasets,
 transforms, metrics, paired bootstrap and their tests.
 
-Uncommitted, for review: the training runner `src/train_v2.py` (2.06 to 2.10)
-with `tests/test_train_v2.py`, and `runs/` added to `.gitignore`; 122 tests
-pass. Next: upload the datasets to Kaggle with the CLI (1.13, 2.04), the thin
-Kaggle notebook (2.13), then the GPU smoke run (2.02, 2.15).
+Committed 2026-12-09 (`5a52826`): the training runner `src/train_v2.py`.
+
+Uncommitted, for review: `src/platform_data.py` (stage and verify datasets by
+hash) with tests, the Kaggle entry script `kaggle_kernels/train_v2/`, and a
+`PDD_CODE_CLEAN` flag in the runner's code record; 126 tests pass.
+
+On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
+images, staged and hash-checked before upload; status ready). PlantDoc and
+Field-PV are not uploaded: the entry script downloads them from their pinned
+commits and verifies them, because 32 PlantDoc file names contain `?` (not
+storable on Windows) and neither source repository has a licence file.
+
+Blocked on the owner: the entry script downloads the code from GitHub at a
+stated commit, so the local commits must be pushed before the GPU smoke run
+(2.02, 2.04, 2.15).
 
 ## Authorised scope
 

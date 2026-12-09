@@ -175,7 +175,10 @@ def code_state(repo_dir: str = PROJECT_ROOT) -> dict:
     except (OSError, subprocess.SubprocessError):
         state = {"commit": None, "clean_tree": None, "source": "unavailable"}
     if override:
-        state.update({"commit": override, "source": "PDD_CODE_COMMIT"})
+        # Set by a platform entry script that downloaded the code archive of exactly
+        # this commit; PDD_CODE_CLEAN=1 states that nothing was changed after download.
+        state.update({"commit": override, "source": "PDD_CODE_COMMIT",
+                      "clean_tree": os.environ.get("PDD_CODE_CLEAN") == "1" or state["clean_tree"]})
     return state
 
 
