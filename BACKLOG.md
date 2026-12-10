@@ -33,12 +33,6 @@ Intentional compromises with an observable cost.
   All current tomato and pepper test images are web-sourced.
 - Do 2024 to 2026 papers report PlantVillage-to-PlantDoc results for ConvNeXt,
   Swin or DINO-style features that should be cited as reference points?
-- Detect-then-classify at test time (raised by the supervisor's YOLO question,
-  4 December): crop leaves from web images before classifying. Simplest form:
-  PlantDoc's own leaf boxes ("ideal cropping"), no detector. A detector trained
-  on PlantDoc boxes must not be tested on PlantDoc. Candidate for phase 07 only;
-  YOLO is not needed for background replacement, which uses PlantVillage's
-  segmented images as masks.
 - How should the orthogonal constraint treat signed transformer features
   (largest similarity or largest absolute similarity)? To be settled in the
   phase 05 design note.
@@ -54,5 +48,10 @@ Not planned. Promote only with a decision in `DECISIONS.md`.
 
 - [ ] Object detection, severity grading, a demo application, mixture-of-experts
       models, test-time adaptation, synthetic image generation.
+- [ ] YOLO in any form, including a detect-then-classify step on the web test
+      images. The owner decided on 10 December to keep it out entirely; the
+      supervisor's YOLO mention on 4 December was a suggestion. Future-work
+      section of the report only. Background replacement does not need it: its
+      masks come from PlantVillage's segmented images.
 - [ ] Recovering and re-evaluating the 12 historical checkpoints, should copies
       ever surface.
