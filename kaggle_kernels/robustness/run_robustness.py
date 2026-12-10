@@ -41,7 +41,8 @@ def main():
         shutil.rmtree(CODE)
     os.rename(os.path.join("/tmp/pdd", top), CODE)
 
-    pv = glob.glob("/kaggle/input/**/Pepper__bell___healthy", recursive=True)
+    pv = [h for h in glob.glob("/kaggle/input/**/Pepper__bell___healthy", recursive=True)
+          if glob.glob(os.path.join(h, "*.JPG")) or glob.glob(os.path.join(h, "*.jpg"))]
     if not pv:
         raise SystemExit("PlantVillage dataset not attached")
     pv_root = os.path.dirname(sorted(pv, key=len)[0])

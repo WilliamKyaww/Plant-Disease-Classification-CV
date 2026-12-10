@@ -66,11 +66,20 @@ def fetch_code():
     print(f"code: {REPO}@{COMMIT}", flush=True)
 
 
-def find_plantvillage():
-    hits = glob.glob("/kaggle/input/**/Pepper__bell___healthy", recursive=True)
+def find_plantvillage(base="/kaggle/input"):
+    # The leaf-mask dataset mirrors the class folders (with .png masks), so a
+    # folder name alone is not enough: the PlantVillage folder holds .JPG photos.
+    hits = [h for h in glob.glob(f"{base}/**/Pepper__bell___healthy", recursive=True)
+            if glob.glob(os.path.join(h, "*.JPG")) or glob.glob(os.path.join(h, "*.jpg"))]
     if not hits:
-        raise SystemExit("PlantVillage dataset not attached (no Pepper__bell___healthy folder under /kaggle/input)")
+        raise SystemExit("PlantVillage dataset not attached (no Pepper__bell___healthy folder with photos)")
     return os.path.dirname(sorted(hits, key=len)[0])
+
+
+def find_dataset_file(name, must_contain, base="/kaggle/input"):
+    """The folder of the attached file ``name`` whose path contains ``must_contain``."""
+    hits = [h for h in glob.glob(f"{base}/**/{name}", recursive=True) if must_contain in h]
+    return os.path.dirname(sorted(hits, key=len)[0]) if hits else None
 
 
 def check_weights(env):
@@ -136,14 +145,19 @@ def main():
                 "--report", os.path.join(WORK, f"verify_{name}.json")], env=env)
 
     # Leaf masks and background photos, needed by C2 and the ablation conditions.
-    masks = glob.glob("/kaggle/input/**/masks/masks.csv", recursive=True)
-    if masks:
-        env["PDD_MASK_ROOT"] = os.path.dirname(masks[0])
-        sh([sys.executable, "-m", "src.leaf_masks", "verify", "--root", env["PDD_MASK_ROOT"]], env=env)
-    backgrounds = glob.glob("/kaggle/input/**/backgrounds/manifest.csv", recursive=True)
-    if backgrounds:
-        env["PDD_BACKGROUND_ROOT"] = os.path.dirname(backgrounds[0])
-        sh([sys.executable, "-m", "src.backgrounds", "verify", "--root", env["PDD_BACKGROUND_ROOT"]], env=env)
+    mask_root = find_dataset_file("masks.csv", "leaf-masks")
+    if mask_root:
+        env["PDD_MASK_ROOT"] = mask_root
+        sh([sys.executable, "-m", "src.leaf_masks", "verify", "--root", mask_root], env=env)
+    background_root = find_dataset_file("manifest.csv", "backgrounds")
+    if background_root:
+        env["PDD_BACKGROUND_ROOT"] = background_root
+        sh([sys.executable, "-m", "src.backgrounds", "verify", "--root", background_root], env=env)
+    needs = any(a in ("C2", "A-BR", "A-LR") for lane in LANES for cmd in lane for a in cmd)
+    if needs and not (mask_root and background_root):
+        raise SystemExit(f"Leaf-aware conditions need masks and backgrounds; found masks={mask_root}, "
+                         f"backgrounds={background_root}")
+    print(f"PlantVillage {pv_root}; masks {mask_root}; backgrounds {background_root}", flush=True)
 
     if CHECK_WEIGHTS:
         check_weights(env)
