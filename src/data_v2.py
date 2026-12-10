@@ -220,7 +220,14 @@ class ManifestDataset(Dataset):
         record = self.records[index]
         with Image.open(resolve_path(record, self.root)) as image:
             image = image.convert("RGB")
-        if self.transform is not None:
+        if getattr(self.transform, "needs_mask", False):
+            # Leaf-aware training transforms (C2) also need the leaf mask.
+            mask_root = os.environ.get("PDD_MASK_ROOT")
+            if not mask_root:
+                raise FileNotFoundError("This transform needs leaf masks: set PDD_MASK_ROOT")
+            from src.leaf_masks import load_mask
+            image = self.transform(image, load_mask(mask_root, record.path, image.size))
+        elif self.transform is not None:
             image = self.transform(image)
         return image, record.label, index
 

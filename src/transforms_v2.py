@@ -69,10 +69,31 @@ def train_transform_c1(size: int = IMAGE_SIZE) -> T.Compose:
     )
 
 
-TRAIN_TRANSFORMS = {"C0": train_transform_c0, "C1": train_transform_c1}
+def _leaf_aware(size: int, background: bool, resize: bool):
+    """C1 preceded by background replacement and/or leaf resizing (needs PDD_BACKGROUND_ROOT)."""
+    import os
+    from src.leaf_aug import BackgroundReplace, LeafAwareTransform, LeafResize, list_backgrounds
+    steps = []
+    if background:
+        root = os.environ.get("PDD_BACKGROUND_ROOT")
+        if not root:
+            raise FileNotFoundError("Background replacement needs PDD_BACKGROUND_ROOT")
+        steps.append(BackgroundReplace(list_backgrounds(root), p=0.3))
+    if resize:
+        steps.append(LeafResize(p=0.75))
+    return LeafAwareTransform(steps, train_transform_c1(size))
 
 
-def train_transform(condition: str, size: int = IMAGE_SIZE) -> T.Compose:
+TRAIN_TRANSFORMS = {
+    "C0": train_transform_c0,
+    "C1": train_transform_c1,
+    "C2": lambda size: _leaf_aware(size, background=True, resize=True),
+    "A-BR": lambda size: _leaf_aware(size, background=True, resize=False),   # ablation: C1 + BR only
+    "A-LR": lambda size: _leaf_aware(size, background=False, resize=True),   # ablation: C1 + LR only
+}
+
+
+def train_transform(condition: str, size: int = IMAGE_SIZE):
     if condition not in TRAIN_TRANSFORMS:
         raise ValueError(f"No training transform for condition '{condition}'")
     return TRAIN_TRANSFORMS[condition](size)

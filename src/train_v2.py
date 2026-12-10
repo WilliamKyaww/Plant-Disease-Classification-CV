@@ -57,7 +57,7 @@ except ImportError:  # pragma: no cover - package-relative fallback
     from .utils import NUM_CLASSES, PROJECT_ROOT
 
 RECORD_SCHEMA = "pdd-run-record/v2.0"
-CONDITIONS = ("C0", "C1")  # C2 and C3 arrive later in phase 05
+CONDITIONS = ("C0", "C1", "C2", "A-BR", "A-LR")  # A-*: component ablation; C3 arrives later
 EVAL_SETS = ("pv_val", "pv_test", "plantdoc", "field_pv")
 SMOKE_PREFIX = "smoke-"
 LRCHECK_PREFIX = "lrcheck-"

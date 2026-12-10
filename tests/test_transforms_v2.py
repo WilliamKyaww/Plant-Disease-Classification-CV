@@ -65,7 +65,7 @@ class TestTransformsV2(unittest.TestCase):
         out = tv.train_transform("C1")(_stripes(300, 260))
         self.assertEqual(tuple(out.shape), (3, 224, 224))
         with self.assertRaises(ValueError):
-            tv.train_transform("C2")
+            tv.train_transform("C3")
 
     def test_c0_without_flip_equals_eval(self):
         image = _stripes(256, 256)

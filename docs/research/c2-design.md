@@ -1,0 +1,86 @@
+# C2 design: leaf masks, background replacement, leaf resizing
+
+- **Status:** Implemented in code (2026-12-10); background image set pending
+  (owner decision, section 3). Task 5.01 for the C2 methods; the C3 methods
+  get their own note.
+- **Sources:** Gui et al. (2021), full text and released code
+  (FPDR commit `58e393c`: `dataload/background_mixing.py`,
+  `dataload/random_crop.py`, `dataload/base_aug.py`); protocol section 8.
+
+## 1. Leaf masks (`src/leaf_masks.py`, tasks 5.02 and 5.03)
+
+| Step | This study | Paper / released code |
+| --- | --- | --- |
+| Source | The authors' segmented PlantVillage images (`raw/segmented`, pinned commit `7f7ecc7`), background set to black | Same images |
+| Foreground | Brightest channel > 25 | HSV value > 23 |
+| Clean-up | Opening (radius 2), largest connected component, **interior holes filled** | Erode and dilate once |
+| Lesions | Kept, because holes are filled | Dark lesions can fall below the threshold and be replaced by background |
+| Check | Grey-level correlation with our colour image ≥ 0.5 inside the leaf, and no better match at a 3-pixel shift | None |
+
+The segmented images are colour-enhanced by their authors, so their pixels
+differ from the colour images even where the leaf lines up exactly (mean
+absolute difference 15 to 23 on a trial). Correlation and a shift test check
+alignment without depending on colour. On a 300-image trial, all 300 passed.
+
+Masks are data: built once, uploaded to Kaggle as a private dataset, verified
+by SHA-256 from `masks.csv`. Only the colour image's pixels are used for
+training, so models never see the colour-enhanced segmented images.
+
+## 2. The two augmentations (`src/leaf_aug.py`, tasks 5.06 and 5.07)
+
+Applied to training images only, before the C1 augmentation.
+
+**Background replacement** (`BackgroundReplace`)
+
+- Probability 0.3 per image, as in the released code.
+- A random background photo; a random square crop of 50% to 100% of its
+  shorter side, randomly mirrored, resized to the image.
+- The colour image's leaf is pasted through its mask, with the mask edge
+  blurred by 1 pixel.
+- Difference from the paper: the paper pastes onto the *segmented* image with
+  its own mask; this study uses the original colour image and the filled mask
+  (protocol section 8).
+
+**Leaf resizing** (`LeafResize`)
+
+- Probability 0.75 per image (released `RandomCropping`).
+- Scale 0.5 to 2.0 (paper), placed at a random position on a 448 × 448 canvas.
+- A random square box of 0.3 to 1.0 of the canvas side is cut out and resized
+  back; the box must hold at least half of the leaf (10 tries, otherwise the
+  tight box around the leaf).
+- Difference from the paper: the canvas is filled with the image's own
+  border colour, not black, so leaf resizing adds no new background. The
+  ablation can then separate the two augmentations. The released code uses
+  `RandomResizedCrop(scale=(0.5, 1.0))` instead; this study follows the paper.
+
+**Order inside C2:** background replacement, then leaf resizing, then the C1
+pipeline (crop, flips, rotation, greyscale, colour jitter, normalisation).
+
+## 3. Background images (task 5.04): owner decision needed
+
+Rules: independent of every test set (PlantDoc, Field-PV, PlantWild) and of
+PlantVillage; licence recorded; frozen with hashes; **training backgrounds and
+the backgrounds of the stress test (task 5.21, tier A) are disjoint sets**, so
+the stress test measures transfer to unseen backgrounds.
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| **A. The owner photographs them** (about 60: soil, compost, mulch, grass, mixed foliage, bark, wood, stone, concrete, fabric), indoors and outdoors | Owned outright (no licence question), certainly independent of the test sets, real phone-camera photos, quick (about an hour), links to tier B | Needs the owner |
+| B. Wikimedia Commons, public domain or CC0 only | No owner time | Curation time; some photos may also appear in web-scraped test sets, so they must be screened by hash and dHash against PlantDoc and Field-PV |
+| C. A texture dataset (for example DTD) | Large, ready | Research-only terms; textures rather than scenes |
+| D. The 9 FPDR backgrounds | As the paper | No licence; same authors as Field-PV; only 9 |
+
+Recommendation: A, split by photo into 40 training and 20 stress-test
+backgrounds, each set covering similar-green and non-green scenes.
+
+## 4. Conditions and runs
+
+| Condition | Training transform | Runs |
+| --- | --- | --- |
+| C2 | C1 + background replacement + leaf resizing | 12 (4 models × 3 seeds) |
+| A-BR | C1 + background replacement only | 6 (ResNet50, ViT-Small × 3 seeds) |
+| A-LR | C1 + leaf resizing only | 6 |
+
+Learning rates and everything else as C0 and C1. Kaggle sessions need two
+extra private datasets: the masks (`PDD_MASK_ROOT`) and the backgrounds
+(`PDD_BACKGROUND_ROOT`).
