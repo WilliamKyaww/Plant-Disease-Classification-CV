@@ -73,8 +73,22 @@ the stress test measures transfer to unseen backgrounds.
 | C. A texture dataset (for example DTD) | Large, ready | Research-only terms; textures rather than scenes |
 | D. The 9 FPDR backgrounds | As the paper | No licence; same authors as Field-PV; only 9 |
 
-Recommendation: A, split by photo into 40 training and 20 stress-test
-backgrounds, each set covering similar-green and non-green scenes.
+The original recommendation was A (40 training and 20 stress-test photos). The
+owner chose **B** on 10 December 2026.
+
+### What was collected (backgrounds v1, executed 2026-12-10)
+
+| Step | Result |
+| --- | --- |
+| Download | 335 public-domain and CC0 photos from Wikimedia Commons, in two batches: a first batch of bark, stone, wood, sand, concrete, soil, gravel, compost, mulch, grass, hedge and lawn photos, and a second, greener batch of clover (*Trifolium repens*), ivy (*Hedera helix*), moss and leaf textures so that similar-colour backgrounds are represented |
+| Screening against the test sets | Exact hash and perceptual hash (dHash) compared with PlantVillage, PlantDoc and Field-PV: no match |
+| Visual review (contact sheets) | Removed photos showing people, vehicles, buildings or sky, old prints and scans, and photos where a single object fills the frame |
+| Kept | 178 photos: 123 for training and 55 held back for the similar-colour stress test (task 5.21); 34 of the 178 are mostly green |
+| Frozen | Title, author, licence, source page and SHA-256 of each photo in `manifests/backgrounds/v1/manifest.csv` |
+| Uploaded | Private Kaggle dataset `williamkyaww/pdd-backgrounds-v1`; training reads only the `train` rows |
+
+The split into training and stress photos was made by photo before any C2
+model was trained, and no external test result was used to choose photos.
 
 ## 4. Conditions and runs
 

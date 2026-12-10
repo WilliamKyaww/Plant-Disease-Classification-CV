@@ -179,7 +179,9 @@ text.
 `tools/` is ignored by Git and holds reusable helpers (see `tools/README.md`).
 After every Kaggle launch, start a watcher with `tools/start_watch.ps1` so the
 owner gets a pop-up when the run ends, and tell the owner the kernel's web
-address and version. Reuse and improve these scripts instead of writing
+address and version. Log every Kaggle session, including failed ones, with its
+start and end times, training time and quota used in
+`docs/research/compute-and-run-times.md` (and its copy in the owner's notes). Reuse and improve these scripts instead of writing
 one-off copies.
 
 ### Checklists

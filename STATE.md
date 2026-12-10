@@ -17,9 +17,11 @@ No CNN-versus-transformer difference at C0; on PlantDoc the two size-matched
 pairs differ in opposite directions.
 
 **Phase 05 active:** C1 complete (run C1-1): small gains, one significant
-(ConvNeXt-Tiny on PlantDoc). Tier A robustness test of C1 running on Kaggle
+(ConvNeXt-Tiny on PlantDoc). Tier A robustness test of C1 done
 (`pdd-robustness` version 2). C2 running on Kaggle (training kernel version
-5, launched 21:22 on 10 December; about 6 hours, CPU-bound augmentation). Waiting on the owner: DEC-015 (real-world testing in winter), raised
+6, launched 21:56 on 10 December; about 6 hours, CPU-bound augmentation).
+Version 5 failed at setup (wrong PlantVillage folder found; fixed in
+`96ce187`). Ablation and C3 planned for the next weekly quota. Waiting on the owner: DEC-015 (real-world testing in winter), raised
 by the supervisor's mark guide on 10 December.
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1.
