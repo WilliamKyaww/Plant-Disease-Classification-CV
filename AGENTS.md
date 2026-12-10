@@ -179,8 +179,15 @@ limitations, the next action and a proposed commit message.
 
 ## Git and release safety
 
-- Leave changes uncommitted for review unless the owner asks for a Git action.
-  Editing approval is not approval to commit, push or rewrite history.
+- Commit and push routine work to `main` without asking, once the relevant
+  checks pass (owner, 2026-12-10). One coherent change per commit; report the
+  commits in the session summary.
+- Launch Kaggle GPU runs without asking when they belong to the agreed plan
+  (phase checklists, accepted decisions) and fit the free weekly quota. Record
+  every launch in the journal.
+- Ask the owner first before deleting files or Kaggle resources, spending
+  money, changing the plan or scope, adding tools or connectors, force pushing
+  or rewriting history.
 - Commit messages use Conventional Commits and British English, and carry **no
   `Co-Authored-By` trailer** (owner's instruction, 2026-11-12). AI assistance is
   recorded in the journal instead.

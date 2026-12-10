@@ -59,8 +59,15 @@ Agreed by the owner (see `DECISIONS.md`):
   from `KAGGLE_API_TOKEN` or `~/.kaggle/access_token`; never write it into the
   repository or a log.
 
-Not authorised without asking: Git commits or pushes; deleting files; any GPU
-training beyond a smoke run; new tooling, connectors or paid services.
+Authorised without asking (owner, 2026-12-10): routine commits and pushes to
+`main`; Kaggle GPU runs within the agreed plan (the phase checklists and
+accepted decisions) and the free weekly quota; uploading project data or
+checkpoints as private Kaggle datasets.
+
+Still needs the owner first: deleting files or Kaggle resources; spending
+money; changing the plan or scope (anything that needs a new or changed entry
+in `DECISIONS.md`); new tooling, connectors or services; force pushes or
+rewriting history.
 
 ## Completed recently
 
