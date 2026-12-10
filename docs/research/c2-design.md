@@ -1,7 +1,8 @@
 # C2 design: leaf masks, background replacement, leaf resizing
 
-- **Status:** Implemented in code (2026-12-10); background image set pending
-  (owner decision, section 3). Task 5.01 for the C2 methods; the C3 methods
+- **Status:** Implemented in code (2026-12-10). Background source chosen by the
+  owner on 2026-12-10: option B, Wikimedia Commons public domain and CC0
+  (`src/backgrounds.py`); collection in progress. Task 5.01 for the C2 methods; the C3 methods
   get their own note.
 - **Sources:** Gui et al. (2021), full text and released code
   (FPDR commit `58e393c`: `dataload/background_mixing.py`,
@@ -56,7 +57,7 @@ Applied to training images only, before the C1 augmentation.
 **Order inside C2:** background replacement, then leaf resizing, then the C1
 pipeline (crop, flips, rotation, greyscale, colour jitter, normalisation).
 
-## 3. Background images (task 5.04): owner decision needed
+## 3. Background images (task 5.04): option B chosen
 
 Rules: independent of every test set (PlantDoc, Field-PV, PlantWild) and of
 PlantVillage; licence recorded; frozen with hashes; **training backgrounds and

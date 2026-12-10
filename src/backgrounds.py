@@ -4,7 +4,7 @@ of source, 2026-12-10: Wikimedia Commons, public domain or CC0 only).
 
 ``collect`` walks a fixed list of Commons categories, keeps files whose licence
 is "Public domain" or "CC0" and whose title names none of the excluded words,
-downloads a 1024-pixel rendition, and screens every image against PlantVillage,
+downloads a 1280-pixel rendition (a standard Wikimedia thumbnail width; other widths are rate-limited), and screens every image against PlantVillage,
 PlantDoc and Field-PV (SHA-256, and dHash within 2 bits): a match is excluded,
 because web-scraped test sets may contain Commons photographs. It then splits
 the set by a hash rule into **train** (two thirds) and **stress** (one third,
@@ -99,7 +99,7 @@ def candidates(category: str, limit: int) -> list[dict]:
     while len(out) < limit:
         data = api({"action": "query", "generator": "categorymembers", "gcmtitle": f"Category:{category}",
                     "gcmtype": "file", "gcmlimit": "100", "prop": "imageinfo",
-                    "iiprop": "url|size|sha1|extmetadata|mime", "iiurlwidth": "1024",
+                    "iiprop": "url|size|sha1|extmetadata|mime", "iiurlwidth": "1280",
                     "iiextmetadatafilter": "LicenseShortName|Artist", **cont})
         for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p["title"]):
             if not page.get("imageinfo"):   # the API sends image details in later batches
