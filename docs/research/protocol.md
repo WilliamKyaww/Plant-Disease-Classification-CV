@@ -174,6 +174,19 @@ DeiT-Small (Bai et al., 2021) and ConvNeXt-Tiny with Swin-Tiny (the ConvNeXt
 paper). The historical ViT-Small used ImageNet-21k weights and is not comparable
 with these.
 
+**Pretrained, not from scratch.** No architecture is written or trained from
+scratch. Each model is built by `timm` from the pinned ImageNet-1k weights
+above. Its 1,000-class head is replaced by a randomly initialised 15-class
+linear head, and all weights are then fine-tuned on PlantVillage (full
+fine-tuning). Training from random weights is ruled out for three reasons:
+14,250 training images are too few for models of 22 to 29 million parameters;
+the primary paper also fine-tunes an ImageNet-pretrained ResNet50; and the
+study concerns how fine-tuned pretrained models, as used in practice,
+generalise. Written for this project: the split, data loading, training
+runner, evaluation and statistics (`src/`). The C2 augmentations and the C3
+species head and orthogonal loss (section 8) are also implemented here, adapted
+from Gui et al. (2021).
+
 Stated limit: the pretrained weights come from different training recipes, and
 four models cannot rank architecture families in general.
 
