@@ -6,7 +6,7 @@
   (column `also_in`) and `manifests/external/field_pv/v1/images.csv`
 
 A copy of this note is kept outside the repository, in
-`Documents/University/Dissertation/Dataset Notes/`, for writing the report.
+`Documents/University/Dissertation/Agent Notes/Dataset Notes/`, for writing the report.
 
 ## 1. Why there are two external test sets
 

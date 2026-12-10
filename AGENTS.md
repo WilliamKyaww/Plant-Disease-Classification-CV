@@ -83,7 +83,7 @@ These override convenience.
 | Location | Permission |
 | --- | --- |
 | This repository | Read and write |
-| `C:\Users\willi\Documents\University\Dissertation` | Read; write only the owner's notes listed under "Owner's notes outside the repository" |
+| `C:\Users\willi\Documents\University\Dissertation` | Read; write only inside its `Agent Notes\` subfolder (see "Owner's notes outside the repository") |
 | `C:\Users\willi\Documents\Verdanta\Blank Repo` | Read only (workflow reference) |
 | `C:\Users\willi\Documents\Verdanta\Documents\Engineering Tooling` | Read only (tooling reference) |
 | Other projects the owner names as a reference | Read only, for that request |
@@ -126,11 +126,26 @@ These override convenience.
 | `docs/history/` | Superseded plans, phase records and the October 2026 handover; not current |
 | `docs/reference/` | Local-only material, ignored by Git (module documents, past reports) |
 
+### Words the owner uses
+
+- **"My notes" or "my personal notes"**: the owner's Dissertation folder,
+  `C:\Users\willi\Documents\University\Dissertation\`. Everything agents write
+  there goes in its `Agent Notes\` subfolder; the files outside it are the
+  owner's own (meeting notes, brief, drafts, module documents) and are not
+  edited unless he asks.
+- **"Docs" or "repo docs"**: this repository's `docs/` folder and its root
+  Markdown files (`AGENTS.md`, `STATE.md`, `BACKLOG.md`, `DECISIONS.md`,
+  `EVIDENCE.md`, `README.md`, `CLAUDE.md`).
+- When he asks for something to be "written down" without saying where, put it
+  in both: the plain-language version in his notes, the research record in the
+  repo docs.
+
 ### Owner's notes outside the repository
 
-The owner keeps plain-language notes in `C:\Users\willi\Documents\University\Dissertation\`
-for supervisor meetings and report writing. At the end of every working session,
-if that folder is reachable:
+The owner keeps plain-language notes for supervisor meetings and report writing
+in `C:\Users\willi\Documents\University\Dissertation\Agent Notes\` (paths below
+are relative to it). At the end of every working session, if that folder is
+reachable:
 
 - update `Progress Summary.md` and `Progress Extended.md`: add the session under
   its own dated heading below a `---` divider, so each session's work stays
@@ -146,6 +161,10 @@ if that folder is reachable:
 - add new terms to `Glossary.md` and new likely questions to `Supervisor FAQ.md`
   when a session introduces a method, metric or decision the owner may be asked
   about;
+- add a point to `Key Findings.md` whenever a result, a literature finding or
+  an explanation is worth remembering for the report or a meeting;
+- keep `Literature/` to one note per paper, listed in `Literature/README.md`;
+- keep `Experiment Notes/Kaggle Runs.md` current after every Kaggle launch;
 - keep `Dataset Notes/External Test Sets.md` identical to
   `docs/research/external-test-sets.md`, and `Experiment Notes/Compute and Run
   Times.md` identical to `docs/research/compute-and-run-times.md`, after any

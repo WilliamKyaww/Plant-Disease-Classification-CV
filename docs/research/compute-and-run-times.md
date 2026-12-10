@@ -5,7 +5,7 @@
   `seconds`), Kaggle session logs, `EVIDENCE.md` (S-K1, LR-1, H-P2)
 
 A copy is kept outside the repository, in
-`Documents/University/Dissertation/Experiment Notes/`, for supervisor meetings
+`Documents/University/Dissertation/Agent Notes/Experiment Notes/`, for supervisor meetings
 and the report.
 
 ## 1. Short answer
