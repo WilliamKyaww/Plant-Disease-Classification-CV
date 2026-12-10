@@ -232,6 +232,11 @@ def main(argv=None) -> int:
     c = sub.add_parser("collect")
     c.add_argument("--out", required=True)
     c.add_argument("--per-category", type=int, default=PER_CATEGORY)
+    c.add_argument("--categories", default="",
+                   help="comma-separated Commons categories, each as Name=group (default: the built-in list)")
+    mg = sub.add_parser("merge", help="add the rows and images of another collection, then redo the splits")
+    mg.add_argument("--root", required=True)
+    mg.add_argument("--extra", required=True)
     s = sub.add_parser("sheet")
     s.add_argument("--root", required=True)
     v = sub.add_parser("verify")
@@ -241,7 +246,28 @@ def main(argv=None) -> int:
     e.add_argument("--files", required=True, help="comma-separated file names or 8-character prefixes")
     e.add_argument("--reason", required=True)
     args = p.parse_args(argv)
+    if args.command == "merge":
+        import shutil
+        rows, seen = read(args.root), {r["sha256"] for r in read(args.root)}
+        added = 0
+        for r in read(args.extra):
+            if r["sha256"] in seen:
+                continue
+            shutil.copyfile(os.path.join(args.extra, "images", r["file"]), os.path.join(args.root, "images", r["file"]))
+            rows.append(r)
+            added += 1
+        kept = [r for r in rows if r["status"] == "ok"]
+        assign_splits(kept)
+        for r in rows:
+            if r["status"] != "ok":
+                r["split"] = ""
+        write(args.root, rows)
+        print(f"{added} added; {len(kept)} usable")
+        return 0
     if args.command == "collect":
+        if args.categories:
+            CATEGORIES.clear()
+            CATEGORIES.update(dict(item.split("=", 1) for item in args.categories.split(",")))
         rows = collect(args.out, args.per_category)
         ok = [r for r in rows if r["status"] == "ok"]
         print(f"{len(rows)} downloaded, {len(ok)} usable: "

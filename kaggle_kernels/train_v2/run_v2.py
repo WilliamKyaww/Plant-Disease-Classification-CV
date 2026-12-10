@@ -32,14 +32,14 @@ REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
 NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
 
-# C1 (task 5.10): the four core models, 20 epochs, learning rates fixed by the
-# check (protocol section 6). Lanes balanced by measured minutes per epoch.
-_C1 = ["--condition", "C1", "--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
+# C2 (task 5.11): the four core models, 20 epochs, learning rates fixed by the
+# check (protocol section 6). Needs the leaf-mask and background datasets.
+_C2 = ["--condition", "C2", "--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
 LANES = [
-    [["--models", "convnext_tiny", "--lr", "1e-4", *_C1],
-     ["--models", "resnet50", "--lr", "3e-4", *_C1]],
-    [["--models", "swin_tiny", "--lr", "1e-4", *_C1],
-     ["--models", "vit_small", "--lr", "3e-5", *_C1]],
+    [["--models", "convnext_tiny", "--lr", "1e-4", *_C2],
+     ["--models", "resnet50", "--lr", "3e-4", *_C2]],
+    [["--models", "swin_tiny", "--lr", "1e-4", *_C2],
+     ["--models", "vit_small", "--lr", "3e-5", *_C2]],
 ]
 
 WORK = "/kaggle/working"
