@@ -17,7 +17,7 @@ import sys
 import urllib.request
 import zipfile
 
-COMMIT = "REPLACE_WITH_FULL_COMMIT_SHA"
+COMMIT = "5c66ffdf78e597dc75a7e4fdfd0c2fac334bd1cf"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CONDITION = "C0"
 WORK = "/kaggle/working"
