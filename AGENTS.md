@@ -126,6 +126,27 @@ These override convenience.
 | `docs/history/` | Superseded plans, phase records and the October 2026 handover; not current |
 | `docs/reference/` | Local-only material, ignored by Git (module documents, past reports) |
 
+### Owner's notes outside the repository
+
+The owner keeps plain-language notes in `C:\Users\willi\Documents\University\Dissertation\`
+for supervisor meetings and report writing. At the end of every working session,
+if that folder is reachable:
+
+- update `Progress Summary.md` and `Progress Extended.md`: add the session under
+  its own dated heading below a `---` divider, so each session's work stays
+  visible, and refresh the status table and next steps at the top;
+- add new terms to `Glossary.md` and new likely questions to `Supervisor FAQ.md`
+  when a session introduces a method, metric or decision the owner may be asked
+  about;
+- keep `Dataset Notes/External Test Sets.md` identical to
+  `docs/research/external-test-sets.md`, and `Experiment Notes/Compute and Run
+  Times.md` identical to `docs/research/compute-and-run-times.md`, after any
+  change to either.
+
+Write these for the owner to read: plain words, numbers with their meaning
+(for example `3e-4 = 0.0003`), no unexplained jargon. They are notes, not report
+text.
+
 ### Checklists
 
 Use exactly these marks, as in `docs/checklists/README.md`:
