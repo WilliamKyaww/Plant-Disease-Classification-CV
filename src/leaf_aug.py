@@ -132,9 +132,12 @@ class LeafAwareTransform:
         self.image_transform = image_transform
         self.transforms = self.steps + list(getattr(image_transform, "transforms", [image_transform]))
 
-    def __call__(self, image: Image.Image, mask: Image.Image):
-        for step in self.steps:
-            image, mask = step(image, mask)
+    def __call__(self, image: Image.Image, mask: Image.Image | None):
+        # Images without a usable mask (0.9% of split v2, listed in masks.csv)
+        # skip the leaf-aware steps and get the C1 pipeline only.
+        if mask is not None:
+            for step in self.steps:
+                image, mask = step(image, mask)
         return self.image_transform(image)
 
     def __repr__(self):

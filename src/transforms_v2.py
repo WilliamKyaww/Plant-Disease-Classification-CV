@@ -78,7 +78,14 @@ def _leaf_aware(size: int, background: bool, resize: bool):
         root = os.environ.get("PDD_BACKGROUND_ROOT")
         if not root:
             raise FileNotFoundError("Background replacement needs PDD_BACKGROUND_ROOT")
-        steps.append(BackgroundReplace(list_backgrounds(root), p=0.3))
+        if os.path.isfile(os.path.join(root, "manifest.csv")):
+            # Frozen set (src.backgrounds): training uses the "train" split only;
+            # the "stress" split is held out for the similar-colour test (5.21).
+            from src.backgrounds import paths as background_paths
+            files = background_paths(root, "train")
+        else:
+            files = list_backgrounds(root)
+        steps.append(BackgroundReplace(files, p=0.3))
     if resize:
         steps.append(LeafResize(p=0.75))
     return LeafAwareTransform(steps, train_transform_c1(size))

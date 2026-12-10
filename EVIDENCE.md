@@ -89,6 +89,20 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   Only ConvNeXt-Tiny on PlantDoc improves significantly after correction.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### R-C1: simulated real-world conditions on the C1 models, 2026-12-10
+
+- Kernel `pdd-robustness` version 2, code `a18de6a`; C1 checkpoints read from
+  the training kernel's version 4 output; same sample and corruptions as R-C0.
+- Mean macro-F1 over all corrupted settings, C0 → C1: ConvNeXt-Tiny 0.809 →
+  0.797; ViT-Small 0.791 → 0.782; Swin-Tiny 0.758 → 0.786; ResNet50 0.633 →
+  0.723.
+- Lighting robustness rises for every model (group mean 0.76–0.95 → 0.95–0.97;
+  ResNet50 darker 0.71 → 0.98, low contrast 0.60 → 0.96), as expected from the
+  colour jitter. Out-of-focus blur and low resolution get worse for every
+  model (for example ConvNeXt-Tiny 0.51 → 0.36 and 0.57 → 0.40). Sensor noise
+  improves (ResNet50 0.18 → 0.33).
+- Artefacts: `results/v2/robustness/c1/`.
+
 ### R-C0: simulated real-world conditions on the C0 models, 2026-12-10
 
 - Kernel `williamkyaww/pdd-robustness` version 1, code `5c66ffd`, Tesla T4,

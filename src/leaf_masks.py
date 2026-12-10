@@ -176,7 +176,7 @@ def main(argv=None) -> int:
 
     if args.command == "verify":
         with open(os.path.join(args.root, "masks.csv"), newline="", encoding="utf-8") as h:
-            rows = [r for r in csv.DictReader(h) if r["mask_sha256"]]
+            rows = [r for r in csv.DictReader(h) if r["status"] == "ok"]   # only passing masks are shipped
         bad = [r["mask_path"] for r in rows
                if data_v2.sha256_file(os.path.join(args.root, *r["mask_path"].split("/"))) != r["mask_sha256"]]
         print(f"{len(rows) - len(bad)}/{len(rows)} masks match masks.csv")

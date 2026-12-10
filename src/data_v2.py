@@ -225,8 +225,11 @@ class ManifestDataset(Dataset):
             mask_root = os.environ.get("PDD_MASK_ROOT")
             if not mask_root:
                 raise FileNotFoundError("This transform needs leaf masks: set PDD_MASK_ROOT")
-            from src.leaf_masks import load_mask
-            image = self.transform(image, load_mask(mask_root, record.path, image.size))
+            from src.leaf_masks import load_mask, mask_rel
+            # Only masks that passed the checks are uploaded; a missing mask means "none".
+            has_mask = os.path.isfile(os.path.join(mask_root, *mask_rel(record.path).split("/")))
+            mask = load_mask(mask_root, record.path, image.size) if has_mask else None
+            image = self.transform(image, mask)
         elif self.transform is not None:
             image = self.transform(image)
         return image, record.label, index

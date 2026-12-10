@@ -135,6 +135,16 @@ def main():
             sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", name, "--root", env[var],
                 "--report", os.path.join(WORK, f"verify_{name}.json")], env=env)
 
+    # Leaf masks and background photos, needed by C2 and the ablation conditions.
+    masks = glob.glob("/kaggle/input/**/masks/masks.csv", recursive=True)
+    if masks:
+        env["PDD_MASK_ROOT"] = os.path.dirname(masks[0])
+        sh([sys.executable, "-m", "src.leaf_masks", "verify", "--root", env["PDD_MASK_ROOT"]], env=env)
+    backgrounds = glob.glob("/kaggle/input/**/backgrounds/manifest.csv", recursive=True)
+    if backgrounds:
+        env["PDD_BACKGROUND_ROOT"] = os.path.dirname(backgrounds[0])
+        sh([sys.executable, "-m", "src.backgrounds", "verify", "--root", env["PDD_BACKGROUND_ROOT"]], env=env)
+
     if CHECK_WEIGHTS:
         check_weights(env)
     restore_previous_runs()
