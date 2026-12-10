@@ -83,7 +83,7 @@ These override convenience.
 | Location | Permission |
 | --- | --- |
 | This repository | Read and write |
-| `C:\Users\willi\Documents\University\Dissertation` | Read only (notes, module requirements) |
+| `C:\Users\willi\Documents\University\Dissertation` | Read; write only the owner's notes listed under "Owner's notes outside the repository" |
 | `C:\Users\willi\Documents\Verdanta\Blank Repo` | Read only (workflow reference) |
 | `C:\Users\willi\Documents\Verdanta\Documents\Engineering Tooling` | Read only (tooling reference) |
 | Other projects the owner names as a reference | Read only, for that request |
