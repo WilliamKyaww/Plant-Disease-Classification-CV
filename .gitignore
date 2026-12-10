@@ -107,3 +107,6 @@ docs/reference/
 # Protocol v2 run folders (checkpoints, logits); records are copied to results/ when reported
 # ============================================================
 runs/
+
+# Local helper scripts (owner and agents; no secrets)
+tools/

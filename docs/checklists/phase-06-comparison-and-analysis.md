@@ -74,15 +74,18 @@ analyses. Phase 05 for analyses across the ladder.
 
 Tier A: digital simulation of real-world conditions.
 
-- [ ] **6.15** Corruption set fixed in advance: lighting (brightness, colour
+- [x] **6.15** Corruption set fixed in advance: lighting (brightness, colour
       cast, shadow), blur (defocus, motion), sensor noise, JPEG compression,
       low resolution, framing (scale, offset, cut-off), each at five severities;
       applied to the PlantVillage test partition with a fixed seed.
+      Evidence: `src/corruptions.py` (12 corruptions × 5 severities; tests in
+      `tests/test_robustness.py`); run R-C0 in `EVIDENCE.md`.
 - [ ] **6.16** Background substitution at test time: PlantVillage test leaves
       composited onto real backgrounds, including similar-green ones (shares
       5.21).
-- [ ] **6.17** Robustness curves per model and condition: macro-F1 against
+- [~] **6.17** Robustness curves per model and condition: macro-F1 against
       severity; area under the curve as one number per model.
+  - Remaining: done for C0 (`results/v2/robustness/c0/`); repeat for C1 to C3.
 
 Tier B: a real camera in the loop.
 

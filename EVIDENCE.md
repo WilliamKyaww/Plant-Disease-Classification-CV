@@ -69,6 +69,27 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 
+### R-C0: simulated real-world conditions on the C0 models, 2026-12-10
+
+- Kernel `williamkyaww/pdd-robustness` version 1, code `5c66ffd`, Tesla T4,
+  same image as the training runs; checkpoints from dataset
+  `williamkyaww/pdd-c0-checkpoints`, each checked against its run record.
+- Sample: PlantVillage v2 test, up to 40 images per class with seed 0 (584
+  images; Potato Healthy has 24). 12 corruptions × 5 severities
+  (`src/corruptions.py`), fixed before scoring.
+- Macro-F1, mean over 3 seeds: clean → mean over all 60 corrupted settings
+  (relative drop): ConvNeXt-Tiny 0.994 → 0.809 (19%); ViT-Small 0.994 →
+  0.791 (20%); Swin-Tiny 0.995 → 0.758 (24%); ResNet50 0.991 → 0.633 (36%).
+- By group (mean macro-F1): lighting 0.76 to 0.95, camera quality 0.44 to
+  0.65, framing 0.79 to 0.89. Most damaging: out-of-focus blur, low
+  resolution, sensor noise (ResNet50 falls to 0.46 at the mildest noise level).
+  Least damaging: shadow and leaf cut off.
+- Inference on a T4 with mixed precision, batch 1: ViT-Small 7.9 ms, ResNet50
+  10.6 ms, Swin-Tiny 14.8 ms, ConvNeXt-Tiny 19.7 ms per image; batch 64: 1,047,
+  770, 449 and 629 images per second.
+- Artefacts: `results/v2/robustness/c0/` (`robustness_C0.json`, per-image
+  logits, `robustness_curves_C0.png`).
+
 ### LR-1: learning-rate check, 2026-12-09 (tuning, not a result)
 
 - Kernel `williamkyaww/pdd-train-v2` version 2, code `89dea31` (clean), Tesla
