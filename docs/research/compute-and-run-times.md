@@ -66,6 +66,12 @@ well under a minute per run.
   checking the datasets.
 - The learning rate barely changes the run time. The model architecture does.
 
+### C0 baselines C0-1 (15 runs, 20 epochs each)
+
+- Per run: EfficientNet-B0 18 to 28 minutes, ResNet50 27, ViT-Small 26 to 29,
+  ConvNeXt-Tiny 32, Swin-Tiny 35.
+- 7.2 hours of training in a **4.0-hour session**, as estimated.
+
 ### Historical benchmark H-P2 (March 2026, protocol v1, for comparison)
 
 - 12 runs on Google Colab, one T4, 30-epoch schedule with early stopping.
@@ -82,7 +88,7 @@ particular is unmeasured, so those rows could be higher.
 | --- | --- | --- | --- | --- |
 | Smoke run | 1 | under 1 minute | 3.5 minutes | Done |
 | Learning-rate check | 15 | 3.6 hours | 2.1 hours | Done |
-| C0 baselines (4 models + EfficientNet-B0, 3 seeds) | 15 | 7.1 hours | about 4 hours | Queued |
+| C0 baselines (4 models + EfficientNet-B0, 3 seeds) | 15 | 7.2 hours (measured) | 4.0 hours (measured) | Done |
 | C1 basic augmentation | 12 | 6.2 hours | about 3.3 hours | Phase 05 |
 | C2 leaf-aware augmentation | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |
 | C3 feature-level methods | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |

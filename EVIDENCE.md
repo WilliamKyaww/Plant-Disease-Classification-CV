@@ -15,6 +15,36 @@ Last verified: 2026-12-09.
 
 No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a code check, not a result) is recorded below.
 
+### C0-1: C0 baselines, 2026-12-10 (first protocol-v2 result)
+
+- Kernel version 3, code `fbfaae1` (clean); 2 × T4; PyTorch 2.11.0, timm 1.0.30
+  (same as LR-1 and S-K1); session 4.0 hours for 7.2 hours of training.
+- 15 runs: five models × seeds 41, 42, 43; C0; 20 epochs; learning rates from
+  LR-1. All complete; checkpoint hashes re-checked after download; datasets
+  verified on Kaggle (20,638, 1,023, 227).
+- Scored by `src/score_external.py`: DEC-014 exclusions, minimum support 5
+  (PlantDoc 12 classes and 1,015 images, Field-PV 15 classes and 221 images),
+  full prediction space. Macro-F1, mean ± SD over seeds; gap with a 95%
+  bootstrap interval (2,000 resamples, preliminary):
+
+| Model | PlantVillage test (matched) | PlantDoc | Gap | Field-PV | Gap |
+| --- | --- | --- | --- | --- | --- |
+| ConvNeXt-Tiny | 0.994 | 0.237 ± 0.010 | 0.757 [0.739, 0.776] | 0.330 ± 0.024 | 0.665 [0.627, 0.710] |
+| Swin-Tiny | 0.995 | 0.207 ± 0.011 | 0.788 [0.770, 0.807] | 0.294 ± 0.062 | 0.701 [0.665, 0.744] |
+| ViT-Small/16 | 0.995 | 0.207 ± 0.016 | 0.788 [0.769, 0.808] | 0.263 ± 0.017 | 0.732 [0.696, 0.775] |
+| ResNet50 | 0.990 | 0.171 ± 0.021 | 0.819 [0.803, 0.836] | 0.268 ± 0.034 | 0.722 [0.682, 0.768] |
+| EfficientNet-B0 (reference) | 0.994 | 0.143 ± 0.024 | 0.851 [0.836, 0.865] | 0.217 ± 0.026 | 0.776 [0.743, 0.816] |
+
+- Accuracy: PlantDoc 0.19 to 0.30, Field-PV 0.32 to 0.41; PlantVillage test
+  0.99 to 1.00.
+- The restricted prediction space changes macro-F1 by at most 0.003; removing
+  all 23 shared photographs changes it by at most 0.010. Neither changes the
+  ordering of models.
+- Not yet done: 10,000-resample intervals and the pre-declared paired
+  comparisons (task 3.09). No family-level claim is made from this table.
+- Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
+  `scores.json` with confusion matrices, run records and per-image logits).
+
 ### LR-1: learning-rate check, 2026-12-09 (tuning, not a result)
 
 - Kernel `williamkyaww/pdd-train-v2` version 2, code `89dea31` (clean), Tesla

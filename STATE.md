@@ -11,15 +11,13 @@
 
 ## In progress
 
-**Running on Kaggle:** the 15 C0 baselines (tasks 3.03 to 3.07), kernel
-`williamkyaww/pdd-train-v2`, about 4 hours. Next, when it completes: fetch the
-outputs, score the external sets from the saved logits (3.08 to 3.10; minimum
-support 5, DEC-014 exclusions, sensitivity check without all 23 shared
-photographs), and record actual against estimated GPU time (3.12).
+**C0 baselines complete** (run C0-1, `EVIDENCE.md`; 2026-12-10). PlantVillage
+test macro-F1 0.99 for every model; PlantDoc 0.14 to 0.24; Field-PV 0.22 to
+0.33. Remaining in phase 03: task 3.09 (10,000-resample intervals and the
+pre-declared paired comparisons). Then phase 05 (C1, C2).
 
-The v2 pipeline is on GitHub (repository now
-`WilliamKyaww/Plant-Disease-Classification-CV`). Evidence so far: smoke run
-S-K1 and learning-rate check LR-1 (`EVIDENCE.md`).
+Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1.
+Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
 images); private kernel `williamkyaww/pdd-train-v2`. PlantDoc and Field-PV are

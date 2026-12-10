@@ -29,26 +29,30 @@ Phases 01 and 02 complete.
 
 ### Runs (seeds 41, 42, 43)
 
-- [ ] **3.03** ResNet50.
-- [ ] **3.04** ConvNeXt-Tiny.
-- [ ] **3.05** ViT-Small/16.
-- [ ] **3.06** Swin-Tiny.
-- [ ] **3.07** EfficientNet-B0 (reference).
+- [x] **3.03** ResNet50.
+- [x] **3.04** ConvNeXt-Tiny.
+- [x] **3.05** ViT-Small/16.
+- [x] **3.06** Swin-Tiny.
+- [x] **3.07** EfficientNet-B0 (reference).
 
 ### Evaluation
 
-- [ ] **3.08** Evaluate every run on the PlantVillage v2 test partition,
+- [x] **3.08** Evaluate every run on the PlantVillage v2 test partition,
       PlantDoc and Field-PV (and the potato sets if they passed phase 01).
-- [ ] **3.09** Gap table per model with intervals, on matched classes, for the
+- [~] **3.09** Gap table per model with intervals, on matched classes, for the
       15-way and restricted prediction spaces.
-- [ ] **3.10** Per-class tables and confusion matrices per evaluation set.
-- [ ] **3.11** Checks: split and manifest hashes in every run record; no
+      Evidence: run C0-1 (`EVIDENCE.md`), `results/v2/c0/`.
+  - Remaining: intervals were computed with 2,000 resamples for a first look;
+    rerun with the protocol's 10,000, and add the paired comparisons (transformer
+    pair against CNN pair) with Holm correction.
+- [x] **3.10** Per-class tables and confusion matrices per evaluation set.
+- [x] **3.11** Checks: split and manifest hashes in every run record; no
       external data used before 3.08; checkpoint hashes match the saved outputs.
 
 ### Records
 
-- [ ] **3.12** Estimated against actual GPU hours recorded.
-- [ ] **3.13** `EVIDENCE.md` lists the 15 runs and the result tables.
+- [x] **3.12** Estimated against actual GPU hours recorded.
+- [x] **3.13** `EVIDENCE.md` lists the 15 runs and the result tables. Evidence: run C0-1 (`EVIDENCE.md`), `results/v2/c0/`.
 
 ## Acceptance criteria
 
