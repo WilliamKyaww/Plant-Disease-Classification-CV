@@ -27,7 +27,7 @@ import threading
 import urllib.request
 import zipfile
 
-COMMIT = "fbfaae146cdce5f95649e6e048d0471ff818ca85"
+COMMIT = "b19f23e25fbdea3089142b59d01b3456f987b155"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
 NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
