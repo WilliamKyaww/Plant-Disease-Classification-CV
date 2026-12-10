@@ -1,6 +1,6 @@
 # Phase 05: Methods (C1 to C3)
 
-**Status:** Not started. **Target:** end of February 2027.
+**Status:** In progress (C1 transform built; C1 runs queued 2026-12-10).
 
 ## Objective
 
@@ -38,7 +38,9 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Implementation (each with tests)
 
-- [ ] **5.05** C1 transform: rotation, random greyscale, colour jitter.
+- [x] **5.05** C1 transform: rotation, random greyscale, colour jitter. Evidence:
+      `src/transforms_v2.py::train_transform_c1`, values from the authors' code
+      (FPDR `dataload/base_aug.py`); test in `tests/test_transforms_v2.py`.
 - [ ] **5.06** Background replacement transform.
 - [ ] **5.07** Leaf resizing transform, following the paper's description.
 - [ ] **5.08** Auxiliary species head for each of the four architectures.

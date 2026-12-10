@@ -50,6 +50,34 @@ def train_transform_c0(size: int = IMAGE_SIZE) -> T.Compose:
     )
 
 
+def train_transform_c1(size: int = IMAGE_SIZE) -> T.Compose:
+    """C1: C0 plus the "basic data augmentation" of Gui et al. (2021).
+
+    Values from the authors' released code (FPDR commit 58e393c,
+    ``dataload/base_aug.py::preprocess_baseline``): rotation up to 45 degrees,
+    random greyscale (torchvision default p = 0.1), colour jitter with
+    brightness, contrast and saturation 0.4 and hue 0.2. As in that code,
+    rotation leaves black corners.
+    """
+    return T.Compose(
+        _resize_and_crop(size)
+        + [T.RandomHorizontalFlip(p=0.5), T.RandomVerticalFlip(p=0.5),
+           T.RandomRotation(45, interpolation=InterpolationMode.BILINEAR),
+           T.RandomGrayscale(p=0.1),
+           T.ColorJitter(brightness=0.4, contrast=0.4, saturation=0.4, hue=0.2)]
+        + _to_normalised_tensor()
+    )
+
+
+TRAIN_TRANSFORMS = {"C0": train_transform_c0, "C1": train_transform_c1}
+
+
+def train_transform(condition: str, size: int = IMAGE_SIZE) -> T.Compose:
+    if condition not in TRAIN_TRANSFORMS:
+        raise ValueError(f"No training transform for condition '{condition}'")
+    return TRAIN_TRANSFORMS[condition](size)
+
+
 def describe(transform: T.Compose) -> list[str]:
     """Text form of a transform for the run record."""
     return [repr(step) for step in transform.transforms]

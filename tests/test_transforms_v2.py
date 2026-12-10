@@ -52,6 +52,21 @@ class TestTransformsV2(unittest.TestCase):
         self.assertEqual(names, ["Resize", "CenterCrop", "RandomHorizontalFlip",
                                  "RandomVerticalFlip", "ToTensor", "Normalize"])
 
+    def test_c1_adds_the_paper_augmentation(self):
+        steps = tv.train_transform("C1").transforms
+        names = [type(s).__name__ for s in steps]
+        self.assertEqual(names, ["Resize", "CenterCrop", "RandomHorizontalFlip", "RandomVerticalFlip",
+                                 "RandomRotation", "RandomGrayscale", "ColorJitter", "ToTensor", "Normalize"])
+        jitter = steps[6]
+        self.assertEqual(jitter.brightness, (0.6, 1.4))
+        self.assertEqual(jitter.hue, (-0.2, 0.2))
+        self.assertEqual(steps[4].degrees, [-45.0, 45.0])
+        self.assertEqual(steps[5].p, 0.1)
+        out = tv.train_transform("C1")(_stripes(300, 260))
+        self.assertEqual(tuple(out.shape), (3, 224, 224))
+        with self.assertRaises(ValueError):
+            tv.train_transform("C2")
+
     def test_c0_without_flip_equals_eval(self):
         image = _stripes(256, 256)
         train = tv.train_transform_c0()

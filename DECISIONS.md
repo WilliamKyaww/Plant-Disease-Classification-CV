@@ -565,3 +565,44 @@ to 14). PlantDoc loses 6 of 1,021 scored images.
 
 The rule is applied at evaluation time from the `also_in` column of the PlantDoc
 manifest; the frozen manifests do not change.
+
+---
+
+## DEC-015: Real-world testing in winter
+
+- **Status:** Proposed (2026-12-10); waiting for the owner
+- **Date:** 2026-12-10
+
+### Context
+
+At the 10 December meeting the supervisor gave a mark guide: classification
+alone caps at about 65%, well-evaluated background removal 65 to 70%, and a
+camera or field experiment above 70%. She suggested field testing with growers
+(Sunday markets, Derby College) or a digital simulation. Leaf diseases of the
+three crops appear outdoors from about July, after the 28 April deadline;
+markets sell produce, not leaves.
+
+### Proposal
+
+Tiers, cheapest first (detail in the owner's note `Real-World Testing
+Options.md`, Dissertation folder):
+
+- **A.** Simulated real-world corruptions of the existing test sets (lighting,
+  blur, noise, compression, resolution, real and similar-colour backgrounds,
+  framing), as robustness curves per model.
+- **B.** Phone-camera recapture of diseased test images, and printed leaves
+  photographed on real backgrounds.
+- **C.** Camera-captured healthy leaves of real potato, tomato and pepper plants
+  (grown or found under glass): false-alarm rate and crop recognition.
+- **D.** The best model on a phone through the Verdanta app: on-device latency,
+  consistency across repeated photos, model size.
+
+No plant is ever infected on purpose.
+
+### Consequences if accepted
+
+New regime "camera-captured" kept separate from the web test sets; tiers B and
+C are new test sets with their own frozen manifests, used for evaluation only.
+Tier D brings app work into scope (currently in the icebox), limited to
+measurements. Ethics: permission for others' plants; no people in photographs;
+check the Ethical Awareness Form.

@@ -57,7 +57,7 @@ except ImportError:  # pragma: no cover - package-relative fallback
     from .utils import NUM_CLASSES, PROJECT_ROOT
 
 RECORD_SCHEMA = "pdd-run-record/v2.0"
-CONDITIONS = ("C0",)  # C1 to C3 arrive in phase 05
+CONDITIONS = ("C0", "C1")  # C2 and C3 arrive later in phase 05
 EVAL_SETS = ("pv_val", "pv_test", "plantdoc", "field_pv")
 SMOKE_PREFIX = "smoke-"
 LRCHECK_PREFIX = "lrcheck-"
@@ -519,7 +519,7 @@ def build_datasets(cfg: RunConfig) -> tuple:
     manifests = {}
     train_records, manifests["train"] = data_v2.load_split_v2("train")
     train_records = subset_per_class(train_records, cfg.max_per_class)
-    train_ds = data_v2.ManifestDataset(train_records, transforms_v2.train_transform_c0(cfg.image_size))
+    train_ds = data_v2.ManifestDataset(train_records, transforms_v2.train_transform(cfg.condition, cfg.image_size))
     eval_tf = transforms_v2.eval_transform(cfg.image_size)
     eval_sets = {}
     for name in cfg.eval_sets:

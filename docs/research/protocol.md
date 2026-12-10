@@ -247,7 +247,7 @@ can be reported on its own.
 | Condition | Adds | Runs |
 | --- | --- | --- |
 | C0 | Resize and flips only | 12 (+3 reference model) |
-| C1 | Rotation, random greyscale, colour jitter (the "basic data augmentation" of Gui et al.) | 12 |
+| C1 | Rotation up to 45°, random greyscale (p = 0.1), colour jitter (brightness, contrast, saturation 0.4; hue 0.2): the "basic data augmentation" of Gui et al., values from their released code | 12 |
 | C2 | Background replacement and leaf resizing | 12 |
 | C3 | Auxiliary species head and channel orthogonal constraint | 12 |
 | Ablation | Background replacement only; leaf resizing only (ResNet50, ViT-Small, on C1) | 12 |

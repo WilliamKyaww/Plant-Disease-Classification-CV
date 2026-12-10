@@ -1,6 +1,6 @@
 # Phase 03: Baselines (C0)
 
-**Status:** Not started. **Target:** before 20 December 2026.
+**Status:** Complete 2026-12-10 (run C0-1).
 
 ## Objective
 
@@ -39,12 +39,10 @@ Phases 01 and 02 complete.
 
 - [x] **3.08** Evaluate every run on the PlantVillage v2 test partition,
       PlantDoc and Field-PV (and the potato sets if they passed phase 01).
-- [~] **3.09** Gap table per model with intervals, on matched classes, for the
-      15-way and restricted prediction spaces.
-      Evidence: run C0-1 (`EVIDENCE.md`), `results/v2/c0/`.
-  - Remaining: intervals were computed with 2,000 resamples for a first look;
-    rerun with the protocol's 10,000, and add the paired comparisons (transformer
-    pair against CNN pair) with Holm correction.
+- [x] **3.09** Gap table per model with intervals, on matched classes, for the
+      15-way and restricted prediction spaces. Evidence: C0-1 in `EVIDENCE.md`;
+      `results/v2/c0/gap_table.csv` and `statistics.json` (10,000 resamples,
+      paired comparisons with Holm correction).
 - [x] **3.10** Per-class tables and confusion matrices per evaluation set.
 - [x] **3.11** Checks: split and manifest hashes in every run record; no
       external data used before 3.08; checkpoint hashes match the saved outputs.
@@ -56,12 +54,12 @@ Phases 01 and 02 complete.
 
 ## Acceptance criteria
 
-- [ ] 15 complete run records with checkpoints and per-image outputs.
-- [ ] Each reported gap states its class set, prediction space and interval.
-- [ ] Results are reported whatever their direction.
+- [x] 15 complete run records with checkpoints and per-image outputs.
+- [x] Each reported gap states its class set, prediction space and interval.
+- [x] Results are reported whatever their direction.
 
 ## Gate
 
-- [ ] All tasks `[x]`.
-- [ ] Tests pass.
-- [ ] `EVIDENCE.md`, `STATE.md` and the journal updated.
+- [x] All tasks `[x]`.
+- [x] Tests pass.
+- [x] `EVIDENCE.md`, `STATE.md` and the journal updated.

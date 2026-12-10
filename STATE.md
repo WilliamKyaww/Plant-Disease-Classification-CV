@@ -11,10 +11,14 @@
 
 ## In progress
 
-**C0 baselines complete** (run C0-1, `EVIDENCE.md`; 2026-12-10). PlantVillage
-test macro-F1 0.99 for every model; PlantDoc 0.14 to 0.24; Field-PV 0.22 to
-0.33. Remaining in phase 03: task 3.09 (10,000-resample intervals and the
-pre-declared paired comparisons). Then phase 05 (C1, C2).
+**Phase 03 complete** (run C0-1, `EVIDENCE.md`; 2026-12-10). PlantVillage test
+macro-F1 0.99 for every model; PlantDoc 0.14 to 0.24; Field-PV 0.22 to 0.33.
+No CNN-versus-transformer difference at C0; on PlantDoc the two size-matched
+pairs differ in opposite directions.
+
+**Phase 05 active:** C1 transform built (5.05); C1 runs (5.10, 12 runs) queued
+on Kaggle. Waiting on the owner: DEC-015 (real-world testing in winter), raised
+by the supervisor's mark guide on 10 December.
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1.
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.

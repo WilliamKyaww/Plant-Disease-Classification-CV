@@ -40,8 +40,23 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 - The restricted prediction space changes macro-F1 by at most 0.003; removing
   all 23 shared photographs changes it by at most 0.010. Neither changes the
   ordering of models.
-- Not yet done: 10,000-resample intervals and the pre-declared paired
-  comparisons (task 3.09). No family-level claim is made from this table.
+- Paired statistics (`src/compare_models.py`, 10,000 resamples, Holm across 6
+  comparisons; `results/v2/c0/statistics.json`). Difference in macro-F1 gap,
+  first group minus second (negative: first loses less):
+
+| Comparison | PlantDoc | Field-PV |
+| --- | --- | --- |
+| Transformers (ViT-S, Swin-T) − CNNs (ResNet50, ConvNeXt-T) | +0.000 [−0.012, +0.013], Holm p = 1.00 | +0.023 [−0.005, +0.048], p = 0.32 |
+| ViT-Small − ResNet50 | −0.031 [−0.050, −0.011], p = 0.009 | +0.009 [−0.034, +0.051], p = 1.00 |
+| Swin-Tiny − ConvNeXt-Tiny | +0.031 [+0.013, +0.050], p = 0.004 | +0.036 [−0.003, +0.074], p = 0.29 |
+
+  At C0 there is no family-level difference. On PlantDoc the two pairs point
+  in opposite directions. The intervals reflect test-image sampling with seeds
+  averaged; training variation across seeds is reported separately as SD.
+- Coarse readings of the same predictions (`src/coarse_tasks.py`,
+  `coarse_tasks.json`): healthy-or-diseased balanced accuracy on the external
+  sets 0.58 to 0.74; specificity (healthy images called healthy) 0.17 to 0.70;
+  crop accuracy 0.50 to 0.84. On PlantVillage all are 0.999 or 1.000.
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 
