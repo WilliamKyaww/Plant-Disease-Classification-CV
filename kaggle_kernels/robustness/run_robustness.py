@@ -19,7 +19,7 @@ import zipfile
 
 COMMIT = "5c66ffdf78e597dc75a7e4fdfd0c2fac334bd1cf"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
-CONDITION = "C0"
+CONDITION = "C1"
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 
@@ -45,10 +45,19 @@ def main():
     if not pv:
         raise SystemExit("PlantVillage dataset not attached")
     pv_root = os.path.dirname(sorted(pv, key=len)[0])
-    records = glob.glob("/kaggle/input/**/run_record.json", recursive=True)
+    import json
+    records = []
+    for path in glob.glob("/kaggle/input/**/run_record.json", recursive=True):
+        with open(path) as handle:
+            rec = json.load(handle)
+        if rec.get("kind") == "experiment" and rec["config"]["condition"] == CONDITION:
+            records.append(path)
     if not records:
-        raise SystemExit("No run records found in the attached inputs")
-    runs_root = os.path.dirname(os.path.dirname(sorted(records)[0]))
+        raise SystemExit(f"No {CONDITION} run records found in the attached inputs")
+    roots = {os.path.dirname(os.path.dirname(p)) for p in records}
+    if len(roots) != 1:
+        raise SystemExit(f"{CONDITION} runs found in several folders: {sorted(roots)}")
+    runs_root = roots.pop()
     print(f"PlantVillage at {pv_root}; {len(records)} run records under {runs_root}", flush=True)
 
     env = dict(os.environ, PDD_PLANTVILLAGE_ROOT=pv_root, PDD_CODE_COMMIT=COMMIT, PDD_CODE_CLEAN="1",

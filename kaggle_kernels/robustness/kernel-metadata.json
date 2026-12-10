@@ -12,6 +12,6 @@
   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
   "dataset_sources": ["williamkyaww/pdd-plantvillage-15class", "williamkyaww/pdd-c0-checkpoints"],
   "competition_sources": [],
-  "kernel_sources": [],
+  "kernel_sources": ["williamkyaww/pdd-train-v2"],
   "model_sources": []
 }

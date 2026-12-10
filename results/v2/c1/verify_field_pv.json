@@ -1,0 +1,11 @@
+{
+  "dataset": "field_pv",
+  "root": "/tmp/pdd/external/field_pv",
+  "manifest": "manifests/external/field_pv/v1/images.csv",
+  "manifest_sha256": "048bf4fe13fe150fe992a94ef758c32c74a2ab0c68b1f98a44af40d4816a29e6",
+  "expected": 227,
+  "ok": 227,
+  "missing": [],
+  "changed": [],
+  "passed": true
+}
