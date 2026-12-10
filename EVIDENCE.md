@@ -69,6 +69,26 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 
+### C1-1: C1 (basic augmentation), 2026-12-10
+
+- Kernel `pdd-train-v2` version 4, code `b19f23e` (clean), 2 × T4, same
+  environment as C0-1; queued from 12:09 to about 13:00, session 5.1 hours for
+  9.8 hours of training (the C1 augmentation is CPU-bound). 12 runs complete,
+  checkpoint hashes verified. Artefacts: `results/v2/c1/`.
+- Macro-F1 (seed means; DEC-014, support 5, full space), C0 → C1, change with
+  95% paired bootstrap interval (10,000 resamples; Holm across 8 tests):
+
+| Model | PlantDoc | Field-PV |
+| --- | --- | --- |
+| ConvNeXt-Tiny | 0.237 → 0.261, +0.023 [+0.007, +0.040], p = 0.043 | 0.330 → 0.351, +0.021 [−0.015, +0.056], p = 1.00 |
+| Swin-Tiny | 0.207 → 0.217, +0.010 [−0.006, +0.026], p = 1.00 | 0.294 → 0.307, +0.013 [−0.021, +0.049], p = 1.00 |
+| ViT-Small | 0.207 → 0.212, +0.005 [−0.010, +0.020], p = 1.00 | 0.263 → 0.300, +0.036 [+0.007, +0.064], p = 0.11 |
+| ResNet50 | 0.171 → 0.162, −0.009 [−0.024, +0.007], p = 1.00 | 0.268 → 0.284, +0.016 [−0.022, +0.057], p = 1.00 |
+
+- PlantVillage test macro-F1 falls slightly (0.990–0.995 → 0.978–0.990).
+  Only ConvNeXt-Tiny on PlantDoc improves significantly after correction.
+- `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
+
 ### R-C0: simulated real-world conditions on the C0 models, 2026-12-10
 
 - Kernel `williamkyaww/pdd-robustness` version 1, code `5c66ffd`, Tesla T4,

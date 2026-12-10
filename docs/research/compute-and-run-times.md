@@ -70,6 +70,12 @@ well under a minute per run.
   ConvNeXt-Tiny 32, Swin-Tiny 35.
 - 7.2 hours of training in a **4.0-hour session**, as estimated.
 
+### C1 runs C1-1 (12 runs, 20 epochs each)
+
+- 9.8 hours of training in a 5.1-hour session: about 60% slower than C0,
+  because the extra augmentation runs on the CPU while the GPU waits. Expect
+  C2 (background replacement) to be at least as slow.
+
 ### Historical benchmark H-P2 (March 2026, protocol v1, for comparison)
 
 - 12 runs on Google Colab, one T4, 30-epoch schedule with early stopping.
@@ -87,7 +93,7 @@ particular is unmeasured, so those rows could be higher.
 | Smoke run | 1 | under 1 minute | 3.5 minutes | Done |
 | Learning-rate check | 15 | 3.6 hours | 2.1 hours | Done |
 | C0 baselines (4 models, 3 seeds; 3 extra runs of a model since dropped) | 15 | 7.2 hours (measured) | 4.0 hours (measured) | Done |
-| C1 basic augmentation | 12 | 6.2 hours | about 3.3 hours | Phase 05 |
+| C1 basic augmentation | 12 | 9.8 hours (measured) | 5.1 hours (measured) | Done |
 | C2 leaf-aware augmentation | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |
 | C3 feature-level methods | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |
 | Component ablation (ResNet50, ViT-Small) | 12 | 5.6 hours | about 3 hours | Phase 05 |

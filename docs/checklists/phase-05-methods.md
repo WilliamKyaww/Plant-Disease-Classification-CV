@@ -1,6 +1,6 @@
 # Phase 05: Methods (C1 to C3)
 
-**Status:** In progress (C1 transform built; C1 runs queued 2026-12-10).
+**Status:** In progress (C1 complete 2026-12-10; C2 next).
 
 ## Objective
 
@@ -51,7 +51,8 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Runs (four core models, seeds 41 to 43)
 
-- [ ] **5.10** C1: basic augmentation (12 runs).
+- [x] **5.10** C1: basic augmentation (12 runs). Evidence: run C1-1 in `EVIDENCE.md`;
+      `results/v2/c1/`.
 - [ ] **5.11** C2: C1 plus background replacement and leaf resizing (12 runs).
 - [ ] **5.12** Ablation on ResNet50 and ViT-Small: background replacement only;
       leaf resizing only (12 runs).

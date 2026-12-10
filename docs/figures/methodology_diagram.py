@@ -85,8 +85,8 @@ ax.text(79, 64.5, "Same training recipe and budget for all four models", ha="cen
 panel(44, 3, 70, 55, "4. Training conditions (cumulative)")
 rungs = [
     ("C3", "+ auxiliary crop-species head\n+ channel orthogonal constraint", PLAN),
-    ("C2", "+ background replacement\n+ leaf resizing", PLAN),
-    ("C1", "+ colour and geometric augmentation", NEXT),
+    ("C2", "+ background replacement\n+ leaf resizing", NEXT),
+    ("C1", "+ colour and geometric augmentation", DONE),
     ("C0", "Plain fine-tuning, flips only (baseline)", DONE),
 ]
 for i, (name, text, colour) in enumerate(rungs):
@@ -117,7 +117,7 @@ box(121, 41, 35.5, 11, "RQ1: how big is the gap?\nC0: macro-F1 0.99 on PlantVill
     DONE, fs=9.5)
 box(159.5, 41, 35.5, 11, "RQ2: do transformers lose\nless than CNNs? C0: no family\ndifference; depends on the pair",
     DONE, fs=9.5)
-box(121, 27, 35.5, 10, "RQ3: which training changes\nnarrow the gap? (C0 → C3)", PLAN, fs=10)
+box(121, 27, 35.5, 10, "RQ3: which training changes\nnarrow the gap? (C0 → C3)\nC1: small gains", NEXT, fs=10)
 box(159.5, 27, 35.5, 10, "RQ4: zero-shot vision-\nlanguage model (CLIP)", PLAN, fs=10)
 box(121, 7, 74, 15, "Supporting analyses:\nbackground-mask accuracy vs hand-drawn masks  ·  similar-colour backgrounds\n"
                     "real-world simulation (lighting, blur, noise)  ·  phone-camera recapture\n"
