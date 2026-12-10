@@ -1,0 +1,17 @@
+{
+  "id": "williamkyaww/pdd-robustness",
+  "title": "PDD robustness",
+  "code_file": "run_robustness.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "docker_image_pinning_type": "original",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "dataset_sources": ["williamkyaww/pdd-plantvillage-15class", "williamkyaww/pdd-c0-checkpoints"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
