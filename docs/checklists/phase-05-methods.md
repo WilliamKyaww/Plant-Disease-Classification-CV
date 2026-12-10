@@ -28,23 +28,27 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Assets
 
-- [ ] **5.02** Leaf masks from the upstream segmented images for the 15 classes:
+- [~] **5.02** Leaf masks from the upstream segmented images for the 15 classes:
       fetched off-laptop, matched to local file names, interior holes filled,
       hashes recorded.
+  - Remaining: masks for all 20,462 split v2 images being built; upload to Kaggle next.
 - [ ] **5.03** Mask quality check on a sample chosen by rule: lesions are kept
       and the mask covers the leaf. Record the result. Made thorough by 5.18 to
       5.22 (supervisor, 10 December: "how good is the background removal, what
       if the background is a similar colour").
-- [ ] **5.04** Background image set from a source independent of every test set;
+- [~] **5.04** Background image set from a source independent of every test set;
       licence recorded; files frozen with hashes.
 
 ### Implementation (each with tests)
 
+  - Remaining: owner to choose the source (`docs/research/c2-design.md`, section 3).
 - [x] **5.05** C1 transform: rotation, random greyscale, colour jitter. Evidence:
       `src/transforms_v2.py::train_transform_c1`, values from the authors' code
       (FPDR `dataload/base_aug.py`); test in `tests/test_transforms_v2.py`.
-- [ ] **5.06** Background replacement transform.
-- [ ] **5.07** Leaf resizing transform, following the paper's description.
+- [~] **5.06** Background replacement transform.
+  - Remaining: code and tests done (`src/leaf_aug.py`); needs the background set (5.04).
+- [~] **5.07** Leaf resizing transform, following the paper's description.
+  - Remaining: code and tests done (`src/leaf_aug.py`); first used in the C2 runs.
 - [ ] **5.08** Auxiliary species head for each of the four architectures.
 - [ ] **5.09** Channel orthogonal constraint for CNN and transformer features;
       test against a small example computed by hand.
