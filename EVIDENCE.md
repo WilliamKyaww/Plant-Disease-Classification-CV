@@ -33,10 +33,10 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 | Swin-Tiny | 0.995 | 0.207 ± 0.011 | 0.788 [0.770, 0.807] | 0.294 ± 0.062 | 0.701 [0.665, 0.744] |
 | ViT-Small/16 | 0.995 | 0.207 ± 0.016 | 0.788 [0.769, 0.808] | 0.263 ± 0.017 | 0.732 [0.696, 0.775] |
 | ResNet50 | 0.990 | 0.171 ± 0.021 | 0.819 [0.803, 0.836] | 0.268 ± 0.034 | 0.722 [0.682, 0.768] |
-| EfficientNet-B0 (reference) | 0.994 | 0.143 ± 0.024 | 0.851 [0.836, 0.865] | 0.217 ± 0.026 | 0.776 [0.743, 0.816] |
 
-- Accuracy: PlantDoc 0.19 to 0.30, Field-PV 0.32 to 0.41; PlantVillage test
-  0.99 to 1.00.
+- EfficientNet-B0's three runs exist but are not reported (DEC-004 amendment).
+- Accuracy (four core models): PlantDoc 0.23 to 0.30, Field-PV 0.36 to 0.41;
+  PlantVillage test 0.99 to 1.00.
 - The restricted prediction space changes macro-F1 by at most 0.003; removing
   all 23 shared photographs changes it by at most 0.010. Neither changes the
   ordering of models.
@@ -55,8 +55,17 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   averaged; training variation across seeds is reported separately as SD.
 - Coarse readings of the same predictions (`src/coarse_tasks.py`,
   `coarse_tasks.json`): healthy-or-diseased balanced accuracy on the external
-  sets 0.58 to 0.74; specificity (healthy images called healthy) 0.17 to 0.70;
-  crop accuracy 0.50 to 0.84. On PlantVillage all are 0.999 or 1.000.
+  sets 0.58 to 0.74; sensitivity 0.73 to 0.99; specificity (healthy images
+  called healthy) 0.17 to 0.70; crop accuracy 0.54 to 0.84. On PlantVillage all
+  are 0.999 or 1.000 (four core models).
+- Error pattern (mean confusion over the 12 core runs): Tomato Late Blight is
+  predicted for 35% of PlantDoc and 53% of Field-PV images. Healthy tomato
+  leaves are called healthy in 3% (PlantDoc) and 2% (Field-PV) of cases; most
+  become Tomato Late Blight. Diseased images called healthy: 10.5% (PlantDoc),
+  3.3% (Field-PV). In PlantVillage training, Tomato Late Blight is the only
+  diseased tomato class with a large greenhouse series (GHLB, 668 of 1,308
+  images; Tomato Healthy has one too, GH_HL, 408 of 1,106). A candidate
+  explanation, untested.
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 

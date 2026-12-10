@@ -33,6 +33,11 @@ Intentional compromises with an observable cost.
   All current tomato and pepper test images are web-sourced.
 - Do 2024 to 2026 papers report PlantVillage-to-PlantDoc results for ConvNeXt,
   Swin or DINO-style features that should be cited as reference points?
+- Does Tomato Late Blight act as a catch-all because of its greenhouse capture
+  series (GHLB, 668 of 1,308 training images)? At C0 it takes 35% (PlantDoc) and
+  53% (Field-PV) of predictions. Tests: Grad-CAM on background against leaf;
+  accuracy on the PlantVillage test split by capture series; whether C2
+  (background replacement) reduces the share. Assign to phase 06 (task 6.11).
 - How should the orthogonal constraint treat signed transformer features
   (largest similarity or largest absolute similarity)? To be settled in the
   phase 05 design note.

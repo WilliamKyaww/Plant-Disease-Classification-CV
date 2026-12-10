@@ -68,8 +68,8 @@ box(4.5, 6, 33, 15, "Web photos, not lab photos\nChecked against PlantVillage an
 
 # ---------------------------------------------------------------- 3 models
 panel(44, 62, 70, 47, "3. Models (pretrained, then fine-tuned)")
-box(47, 97, 64, 6, "ImageNet-1k pretrained (timm)  →  new 15-class head  →  train all weights",
-    fs=10.5, round_=True)
+box(49, 96, 60, 7, "ImageNet-1k pretrained weights (timm library)\n→  new 15-class output layer  →  fine-tune all weights",
+    fs=10, round_=True)
 ax.text(61.5, 92, "CNNs", ha="center", fontsize=12, fontweight="bold")
 ax.text(96.5, 92, "Vision Transformers", ha="center", fontsize=12, fontweight="bold")
 box(47, 80, 29, 8, "ResNet50\n25.6 M parameters, classic", fs=10)
@@ -79,7 +79,7 @@ box(82, 69, 29, 8, "Swin-Tiny\n28.3 M, hierarchical", fs=10)
 for yy in (84, 73):
     ax.annotate("", xy=(81.4, yy), xytext=(76.6, yy), arrowprops=dict(arrowstyle="<->", lw=1.2))
 ax.text(79, 78.5, "size-\nmatched", ha="center", va="center", fontsize=8.5)
-ax.text(79, 64.5, "Reference only: EfficientNet-B0 (5.3 M parameters)", ha="center", fontsize=9.5, style="italic")
+ax.text(79, 64.5, "Same training recipe and budget for all four models", ha="center", fontsize=9.5, style="italic")
 
 # ---------------------------------------------------------------- 4 training conditions
 panel(44, 3, 70, 55, "4. Training conditions (cumulative)")
@@ -107,20 +107,22 @@ box(121, 77, 74, 10, "Matched classes  ·  macro-F1 (main) and accuracy\n"
                      "per-class precision and recall  ·  confusion matrices\nmean ± SD over 3 seeds", DONE, fs=10)
 arrow(138.5, 91.3, 138.5, 87.7)
 arrow(177.5, 91.3, 177.5, 87.7)
-box(121, 66, 74, 7.5, "Gap = PlantVillage score − external score\nwith 95% bootstrap intervals", NEXT, fs=10.5,
+box(121, 66, 74, 7.5, "Gap = PlantVillage score − external score\nwith 95% bootstrap intervals", DONE, fs=10.5,
     bold=True)
 arrow(158, 76.3, 158, 74.2)
 
 # ---------------------------------------------------------------- 6 analysis
 panel(118, 3, 80, 55, "6. Analysis")
-box(121, 41, 35.5, 11, "RQ1: how big is the gap?\nC0: macro-F1 0.99 on PlantVillage\n→ 0.14 to 0.33 on web images",
+box(121, 41, 35.5, 11, "RQ1: how big is the gap?\nC0: macro-F1 0.99 on PlantVillage\n→ 0.17 to 0.33 on web images",
     DONE, fs=9.5)
-box(159.5, 41, 35.5, 11, "RQ2: do transformers\nlose less than CNNs?", NEXT, fs=10.5)
+box(159.5, 41, 35.5, 11, "RQ2: do transformers lose\nless than CNNs? C0: no family\ndifference; depends on the pair",
+    DONE, fs=9.5)
 box(121, 27, 35.5, 10, "RQ3: which training changes\nnarrow the gap? (C0 → C3)", PLAN, fs=10)
 box(159.5, 27, 35.5, 10, "RQ4: zero-shot vision-\nlanguage model (CLIP)", PLAN, fs=10)
-box(121, 7, 74, 15, "Supporting analyses:\nbackground-mask quality  ·  calibration and uncertainty\n"
-                    "Grad-CAM attention maps  ·  speed and consistency\n"
-                    "(training and inference time, variation across seeds)", PLAN, fs=10)
+box(121, 7, 74, 15, "Supporting analyses:\nbackground-mask accuracy vs hand-drawn masks  ·  similar-colour backgrounds\n"
+                    "real-world simulation (lighting, blur, noise)  ·  phone-camera recapture\n"
+                    "healthy-or-diseased reading  ·  calibration  ·  Grad-CAM  ·  speed and consistency",
+    PLAN, fs=9.3)
 
 # ---------------------------------------------------------------- flow between panels
 arrow(40.3, 50, 43.7, 80)      # split -> models

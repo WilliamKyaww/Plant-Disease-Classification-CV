@@ -32,7 +32,9 @@ Phase 03 complete (C0 is the bottom rung).
       fetched off-laptop, matched to local file names, interior holes filled,
       hashes recorded.
 - [ ] **5.03** Mask quality check on a sample chosen by rule: lesions are kept
-      and the mask covers the leaf. Record the result.
+      and the mask covers the leaf. Record the result. Made thorough by 5.18 to
+      5.22 (supervisor, 10 December: "how good is the background removal, what
+      if the background is a similar colour").
 - [ ] **5.04** Background image set from a source independent of every test set;
       licence recorded; files frozen with hashes.
 
@@ -63,6 +65,26 @@ Phase 03 complete (C0 is the bottom rung).
 - [ ] **5.16** Ladder tables: each rung against the one below, per external set
       and per model, with paired intervals.
 - [ ] **5.17** `EVIDENCE.md` lists the runs and tables.
+
+### Background-mask evaluation (supervisor's request, 10 December)
+
+Method described in the January deliverable; results in the final report.
+
+- [ ] **5.18** Reference masks: a sample of PlantVillage images chosen by a
+      written rule before looking (proposed: 10 per class, 150 images,
+      stratified by capture series), outlined by hand in a free annotation tool
+      (for example CVAT or Label Studio). Time per mask recorded.
+- [ ] **5.19** Mask accuracy against the reference: intersection over union,
+      Dice, boundary F-score, per class; lesion retention (share of lesion pixels
+      kept inside the mask, on images with visible lesions).
+- [ ] **5.20** Failure analysis: worst masks by IoU shown as a figure; causes
+      named (dark lesions, shadows, leaf edges, stems).
+- [ ] **5.21** Similar-colour stress test: composite leaves onto backgrounds
+      grouped by colour distance from the leaf (green foliage and grass to
+      soil and neutral), and measure each model's accuracy per group. Shares
+      code with tier A of DEC-015.
+- [ ] **5.22** Speed of the mask and composite step per image (CPU), so the
+      cost of background replacement is reported.
 
 ## If compute or time runs short
 

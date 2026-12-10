@@ -182,6 +182,16 @@ Proposed identifiers, to be confirmed when the registry is extended:
 A model cannot be trained within the compute budget, or matched ImageNet-1k
 weights turn out to be unavailable for one of them.
 
+### Amendment 2026-12-10 (owner): EfficientNet-B0 dropped
+
+EfficientNet-B0 is no longer part of the study and is not reported in the
+dissertation, its figures or supervisor material. Its learning-rate check runs
+and three C0 runs (LR-1, C0-1) stay in `results/v2/` unchanged, because saved
+evidence is never deleted; they are excluded from every table. No further
+EfficientNet-B0 runs are made. Reason: the owner presents the study as four
+models, two per family, and the reference model added confusion without
+answering a research question.
+
 ---
 
 ## DEC-005: Experimental scope
@@ -570,7 +580,9 @@ manifest; the frozen manifests do not change.
 
 ## DEC-015: Real-world testing in winter
 
-- **Status:** Proposed (2026-12-10); waiting for the owner
+- **Status:** Accepted in part (owner, 2026-12-10): tiers A and B accepted;
+  tiers C and D deferred until the owner has spoken to Derby College. Tasks
+  6.15 to 6.23.
 - **Date:** 2026-12-10
 
 ### Context

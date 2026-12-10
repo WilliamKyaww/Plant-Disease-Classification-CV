@@ -63,6 +63,46 @@ analyses. Phase 05 for analyses across the ladder.
 - [ ] **6.12** Every table and figure produced by a script from saved outputs.
 - [ ] **6.13** `EVIDENCE.md` lists the analyses.
 
+### Healthy-or-diseased and crop readings (supervisor's suggestion, 10 December)
+
+- [x] **6.14** Collapse the 15-way predictions to healthy or diseased and to
+      crop, with no retraining. Evidence: `src/coarse_tasks.py`,
+      `results/v2/c0/coarse_tasks.json` (C0).
+  - Repeat for every later condition with the same script.
+
+### Real-world tests (DEC-015; tiers A and B accepted 2026-12-10)
+
+Tier A: digital simulation of real-world conditions.
+
+- [ ] **6.15** Corruption set fixed in advance: lighting (brightness, colour
+      cast, shadow), blur (defocus, motion), sensor noise, JPEG compression,
+      low resolution, framing (scale, offset, cut-off), each at five severities;
+      applied to the PlantVillage test partition with a fixed seed.
+- [ ] **6.16** Background substitution at test time: PlantVillage test leaves
+      composited onto real backgrounds, including similar-green ones (shares
+      5.21).
+- [ ] **6.17** Robustness curves per model and condition: macro-F1 against
+      severity; area under the curve as one number per model.
+
+Tier B: a real camera in the loop.
+
+- [ ] **6.18** Recapture protocol written before photographing: which images
+      (rule-based sample of PlantVillage test and Field-PV), phone model,
+      distances, angles, lighting conditions, number of shots each.
+- [ ] **6.19** Printed leaves photographed on real backgrounds (soil, grass,
+      foliage), indoors and outdoors; same protocol.
+- [ ] **6.20** Frozen manifest for the tier B photographs (hashes, source
+      image, conditions); evaluation only, a separate regime from the web sets.
+- [ ] **6.21** Tier B results per model and condition, with the stated limit
+      that the leaf is a photograph of a photograph.
+
+Tiers C and D: deferred until the owner has spoken to Derby College (DEC-015).
+
+- [ ] **6.22** *(deferred)* Camera-captured real plants from a greenhouse
+      source; diseased plants only if found naturally.
+- [ ] **6.23** *(deferred)* Best model on a phone: on-device latency per photo,
+      repeat-photo consistency, model size.
+
 ## Acceptance criteria
 
 - [ ] Prompts and the prompt-screening rule carry a commit earlier than the

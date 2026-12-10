@@ -14,7 +14,6 @@ On one Kaggle T4 GPU, one training run of 20 epochs on PlantVillage takes:
 
 | Model | Minutes per epoch | One 20-epoch run |
 | --- | --- | --- |
-| EfficientNet-B0 | 0.9 | about 18 minutes |
 | ResNet50 | 1.4 | about 28 minutes |
 | ViT-Small/16 | 1.4 | about 28 minutes |
 | Swin-Tiny | 1.7 | about 34 minutes |
@@ -22,7 +21,7 @@ On one Kaggle T4 GPU, one training run of 20 epochs on PlantVillage takes:
 
 Kaggle gives two T4 GPUs per session and the project trains one run on each at
 the same time, so a session finishes about twice as many runs as one GPU would.
-The whole core study (79 runs, including the learning-rate check) needs roughly 20 hours of Kaggle session
+The whole core study (about 75 runs, including the learning-rate check) needs roughly 20 hours of Kaggle session
 time, against a free quota of 30 hours a week.
 
 ## 2. Hardware and software
@@ -50,7 +49,7 @@ well under a minute per run.
 - Whole session 3.5 minutes, including checking all 20,638 PlantVillage images
   and downloading and checking PlantDoc and Field-PV.
 
-### Learning-rate check LR-1 (15 runs, 10 epochs each)
+### Learning-rate check LR-1 (10 epochs each; 12 runs for the four models, 3 for a model since dropped)
 
 | Model | Training time per run (minutes) at 3e-5 / 1e-4 / 3e-4 |
 | --- | --- |
@@ -58,7 +57,6 @@ well under a minute per run.
 | Swin-Tiny | 17.1 / 17.1 / 17.1 |
 | ViT-Small/16 | 14.5 / 14.1 / 13.8 |
 | ResNet50 | 14.0 / 14.1 / 14.0 |
-| EfficientNet-B0 | 9.1 / 9.0 / 9.0 |
 
 - 214 minutes of training in total, finished in a **128-minute session**
   because two runs trained at once.
@@ -66,9 +64,9 @@ well under a minute per run.
   checking the datasets.
 - The learning rate barely changes the run time. The model architecture does.
 
-### C0 baselines C0-1 (15 runs, 20 epochs each)
+### C0 baselines C0-1 (20 epochs each; 12 runs for the four models, 3 for a model since dropped)
 
-- Per run: EfficientNet-B0 18 to 28 minutes, ResNet50 27, ViT-Small 26 to 29,
+- Per run: ResNet50 27 minutes, ViT-Small 26 to 29,
   ConvNeXt-Tiny 32, Swin-Tiny 35.
 - 7.2 hours of training in a **4.0-hour session**, as estimated.
 
@@ -88,7 +86,7 @@ particular is unmeasured, so those rows could be higher.
 | --- | --- | --- | --- | --- |
 | Smoke run | 1 | under 1 minute | 3.5 minutes | Done |
 | Learning-rate check | 15 | 3.6 hours | 2.1 hours | Done |
-| C0 baselines (4 models + EfficientNet-B0, 3 seeds) | 15 | 7.2 hours (measured) | 4.0 hours (measured) | Done |
+| C0 baselines (4 models, 3 seeds; 3 extra runs of a model since dropped) | 15 | 7.2 hours (measured) | 4.0 hours (measured) | Done |
 | C1 basic augmentation | 12 | 6.2 hours | about 3.3 hours | Phase 05 |
 | C2 leaf-aware augmentation | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |
 | C3 feature-level methods | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |

@@ -135,6 +135,14 @@ if that folder is reachable:
 - update `Progress Summary.md` and `Progress Extended.md`: add the session under
   its own dated heading below a `---` divider, so each session's work stays
   visible, and refresh the status table and next steps at the top;
+- update `To-Do.md` (the owner's own tasks and decisions, with `[ ]`, `[~]`,
+  `[x]`): tick what the owner has done, add new decisions or tasks only the
+  owner can do;
+- when a run's results are scored, write or update a plain-language results
+  note under `Results/` (for example `Results/C0 Baseline Results.md`),
+  including errors and their likely causes;
+- regenerate the methodology diagram (`docs/figures/methodology_diagram.py`)
+  when the plan or status changes, and copy it to `Methodology Diagram/`;
 - add new terms to `Glossary.md` and new likely questions to `Supervisor FAQ.md`
   when a session introduces a method, metric or decision the owner may be asked
   about;
