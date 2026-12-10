@@ -2,7 +2,9 @@
 
 - **Status:** Implemented in code (2026-12-10). Background source chosen by the
   owner on 2026-12-10: option B, Wikimedia Commons public domain and CC0
-  (`src/backgrounds.py`); collection in progress. Task 5.01 for the C2 methods; the C3 methods
+  (`src/backgrounds.py`); 178 photos kept after screening and a
+  visual review (123 train, 55 stress); `manifests/backgrounds/v1/`. C2 launched on
+  2026-12-10 (training kernel version 5). Task 5.01 for the C2 methods; the C3 methods
   get their own note.
 - **Sources:** Gui et al. (2021), full text and released code
   (FPDR commit `58e393c`: `dataload/background_mixing.py`,

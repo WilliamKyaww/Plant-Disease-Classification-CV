@@ -28,20 +28,20 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Assets
 
-- [~] **5.02** Leaf masks from the upstream segmented images for the 15 classes:
+- [x] **5.02** Leaf masks from the upstream segmented images for the 15 classes:
       fetched off-laptop, matched to local file names, interior holes filled,
       hashes recorded.
-  - Remaining: masks for all 20,462 split v2 images being built; upload to Kaggle next.
+      Evidence: `manifests/plantvillage/leaf_masks/v1/masks.csv`; 20,275 of 20,462 pass; private dataset `pdd-leaf-masks-v1`.
 - [ ] **5.03** Mask quality check on a sample chosen by rule: lesions are kept
       and the mask covers the leaf. Record the result. Made thorough by 5.18 to
       5.22 (supervisor, 10 December: "how good is the background removal, what
       if the background is a similar colour").
-- [~] **5.04** Background image set from a source independent of every test set;
+- [x] **5.04** Background image set from a source independent of every test set;
       licence recorded; files frozen with hashes.
 
 ### Implementation (each with tests)
 
-  - Remaining: owner to choose the source (`docs/research/c2-design.md`, section 3).
+      Evidence: `manifests/backgrounds/v1/manifest.csv`; 178 public-domain and CC0 Commons photos (123 train, 55 stress); private dataset `pdd-backgrounds-v1`.
 - [x] **5.05** C1 transform: rotation, random greyscale, colour jitter. Evidence:
       `src/transforms_v2.py::train_transform_c1`, values from the authors' code
       (FPDR `dataload/base_aug.py`); test in `tests/test_transforms_v2.py`.

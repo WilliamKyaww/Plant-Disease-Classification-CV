@@ -18,8 +18,8 @@ pairs differ in opposite directions.
 
 **Phase 05 active:** C1 complete (run C1-1): small gains, one significant
 (ConvNeXt-Tiny on PlantDoc). Tier A robustness test of C1 running on Kaggle
-(`pdd-robustness` version 2). Next: C2 (masks, background replacement, leaf
-resizing; tasks 5.01 to 5.07). Waiting on the owner: DEC-015 (real-world testing in winter), raised
+(`pdd-robustness` version 2). C2 running on Kaggle (training kernel version
+5, launched 21:22 on 10 December; about 6 hours, CPU-bound augmentation). Waiting on the owner: DEC-015 (real-world testing in winter), raised
 by the supervisor's mark guide on 10 December.
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1.
