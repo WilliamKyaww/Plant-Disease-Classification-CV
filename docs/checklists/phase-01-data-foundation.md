@@ -80,8 +80,10 @@ Phase 00.
 
 ### Documentation
 
-- [ ] **1.14** `docs/research/datasets.md` updated with verified counts,
+- [x] **1.14** `docs/research/datasets.md` updated with verified counts,
       exclusions and licences; minimum class support fixed in `protocol.md`.
+      Minimum 5 images, accepted 2026-12-09. The potato sets are covered by
+      1.11 and 1.12.
 
 ## Acceptance criteria
 

@@ -156,7 +156,7 @@ photographs removed from both sets, as a sensitivity check. If a conclusion
 changes when they are removed, the report says so.
 
 **Minimum class size.** A class is scored on an external set only if that set
-has at least 5 images of it (proposed in protocol section 4, task 1.14). A
+has at least 5 images of it (agreed 2026-12-09; protocol section 4). A
 class with fewer images cannot give a meaningful F1 score, and macro-F1 would
 give it the same weight as a class with 100 images. With 5 as the minimum,
 PlantDoc's Tomato Spider Mites class (2 images) is not scored, so PlantDoc is

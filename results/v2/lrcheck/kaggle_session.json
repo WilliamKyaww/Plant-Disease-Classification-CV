@@ -1,0 +1,86 @@
+{
+  "commit": "89dea31931687db1fde0c76fdbbe7771949eb20f",
+  "lanes": [
+    [
+      [
+        "--models",
+        "convnext_tiny",
+        "--lr-check",
+        "--seeds",
+        "41",
+        "--lr",
+        "3e-5,1e-4,3e-4",
+        "--epochs",
+        "10",
+        "--num-workers",
+        "2"
+      ],
+      [
+        "--models",
+        "resnet50",
+        "--lr-check",
+        "--seeds",
+        "41",
+        "--lr",
+        "3e-5,1e-4,3e-4",
+        "--epochs",
+        "10",
+        "--num-workers",
+        "2"
+      ]
+    ],
+    [
+      [
+        "--models",
+        "swin_tiny",
+        "--lr-check",
+        "--seeds",
+        "41",
+        "--lr",
+        "3e-5,1e-4,3e-4",
+        "--epochs",
+        "10",
+        "--num-workers",
+        "2"
+      ],
+      [
+        "--models",
+        "vit_small",
+        "--lr-check",
+        "--seeds",
+        "41",
+        "--lr",
+        "3e-5,1e-4,3e-4",
+        "--epochs",
+        "10",
+        "--num-workers",
+        "2"
+      ],
+      [
+        "--models",
+        "efficientnet_b0",
+        "--lr-check",
+        "--seeds",
+        "41",
+        "--lr",
+        "3e-5,1e-4,3e-4",
+        "--epochs",
+        "10",
+        "--num-workers",
+        "2"
+      ]
+    ]
+  ],
+  "exit_codes": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      0,
+      0,
+      0
+    ]
+  },
+  "plantvillage_root": "/kaggle/input/datasets/williamkyaww/pdd-plantvillage-15class"
+}

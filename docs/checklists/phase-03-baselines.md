@@ -20,10 +20,10 @@ Phases 01 and 02 complete.
 
 ### Before any run
 
-- [ ] **3.01** Fix the remaining protocol numbers in `docs/research/protocol.md`
+- [x] **3.01** Fix the remaining protocol numbers in `docs/research/protocol.md`
       and mark them Accepted: epochs, learning-rate values, weight decay,
       minimum class support, bootstrap settings.
-- [~] **3.02** Learning-rate check: three values per model, seed 41, C0 recipe,
+- [x] **3.02** Learning-rate check: three values per model, seed 41, C0 recipe,
       chosen on PlantVillage validation loss. Record the runs and the choice.
       External sets are not evaluated in this step.
 

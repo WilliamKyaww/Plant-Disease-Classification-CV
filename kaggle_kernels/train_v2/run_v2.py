@@ -30,13 +30,19 @@ import zipfile
 COMMIT = "89dea31931687db1fde0c76fdbbe7771949eb20f"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
-NEEDS_EXTERNAL = False  # the learning-rate check scores PlantVillage validation only
+NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
 
-# Learning-rate check (task 3.02): seed 41, C0, 10 epochs, three values per model.
-_LR = ["--lr-check", "--seeds", "41", "--lr", "3e-5,1e-4,3e-4", "--epochs", "10", "--num-workers", "2"]
+# C0 baselines (tasks 3.03 to 3.07): 20 epochs, learning rates from the check
+# (protocol section 6; results/v2/lrcheck/choice.json). Lanes balanced by the
+# measured minutes per epoch.
+_C0 = ["--condition", "C0", "--epochs", "20", "--num-workers", "2"]
 LANES = [
-    [["--models", "convnext_tiny", *_LR], ["--models", "resnet50", *_LR]],
-    [["--models", "swin_tiny", *_LR], ["--models", "vit_small", *_LR], ["--models", "efficientnet_b0", *_LR]],
+    [["--models", "convnext_tiny", "--lr", "1e-4", "--seeds", "41,42,43", *_C0],
+     ["--models", "resnet50", "--lr", "3e-4", "--seeds", "41,42,43", *_C0],
+     ["--models", "efficientnet_b0", "--lr", "3e-4", "--seeds", "41", *_C0]],
+    [["--models", "swin_tiny", "--lr", "1e-4", "--seeds", "41,42,43", *_C0],
+     ["--models", "vit_small", "--lr", "3e-5", "--seeds", "41,42,43", *_C0],
+     ["--models", "efficientnet_b0", "--lr", "3e-4", "--seeds", "42,43", *_C0]],
 ]
 
 WORK = "/kaggle/working"

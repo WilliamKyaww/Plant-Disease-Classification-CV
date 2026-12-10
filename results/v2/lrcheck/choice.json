@@ -1,0 +1,65 @@
+{
+  "rule": "lowest PlantVillage validation loss at the final epoch (protocol section 6)",
+  "choice": {
+    "convnext_tiny": {
+      "lr": 0.0001,
+      "final_val_loss": 0.012012903578579426,
+      "tried": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "failed": [],
+      "at_edge_of_range": false,
+      "run_id": "lrcheck-C0-convnext_tiny-s41-lr1e-4"
+    },
+    "efficientnet_b0": {
+      "lr": 0.0003,
+      "final_val_loss": 0.013049064204096794,
+      "tried": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "failed": [],
+      "at_edge_of_range": true,
+      "run_id": "lrcheck-C0-efficientnet_b0-s41-lr3e-4"
+    },
+    "resnet50": {
+      "lr": 0.0003,
+      "final_val_loss": 0.009900444187223911,
+      "tried": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "failed": [],
+      "at_edge_of_range": true,
+      "run_id": "lrcheck-C0-resnet50-s41-lr3e-4"
+    },
+    "swin_tiny": {
+      "lr": 0.0001,
+      "final_val_loss": 0.0073262895457446575,
+      "tried": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "failed": [],
+      "at_edge_of_range": false,
+      "run_id": "lrcheck-C0-swin_tiny-s41-lr1e-4"
+    },
+    "vit_small": {
+      "lr": 3e-05,
+      "final_val_loss": 0.010834743268787861,
+      "tried": [
+        3e-05,
+        0.0001,
+        0.0003
+      ],
+      "failed": [],
+      "at_edge_of_range": true,
+      "run_id": "lrcheck-C0-vit_small-s41-lr3e-5"
+    }
+  }
+}

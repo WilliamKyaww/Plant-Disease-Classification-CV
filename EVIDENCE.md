@@ -15,6 +15,18 @@ Last verified: 2026-12-09.
 
 No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a code check, not a result) is recorded below.
 
+### LR-1: learning-rate check, 2026-12-09 (tuning, not a result)
+
+- Kernel `williamkyaww/pdd-train-v2` version 2, code `89dea31` (clean), Tesla
+  T4 x2 with one run per GPU; PyTorch 2.11.0, timm 1.0.30; session 128 minutes.
+- 15 runs: five models × {3e-5, 1e-4, 3e-4}, seed 41, C0, 10 epochs,
+  PlantVillage validation only. All complete; none diverged.
+- Chosen by lowest final validation loss: ResNet50 3e-4, ConvNeXt-Tiny 1e-4,
+  ViT-Small 3e-5, Swin-Tiny 1e-4, EfficientNet-B0 3e-4 (table in protocol
+  section 6).
+- Artefacts: `results/v2/lrcheck/` (records, validation logits, `summary.csv`,
+  `choice.json`); report by `src/lr_check_report.py`.
+
 ### S-K1: Kaggle smoke run, 2026-12-09
 
 - Kernel `williamkyaww/pdd-train-v2` version 1, code `2dc8baf` fetched as a GitHub archive (clean tree recorded); 2 x Tesla T4 (one used), CUDA 13.0, PyTorch 2.11.0, torchvision 0.26.0, timm 1.0.30, Python 3.13.16; about 3.5 minutes in total.

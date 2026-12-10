@@ -142,7 +142,9 @@ applied at evaluation (section 4). No image is removed for being difficult.
 - All models are trained on the 15 PlantVillage classes.
 - An external set supports a class if it has an exact or conditional mapping
   (`datasets.md`) and at least the minimum number of images.
-  **Proposed** minimum: 5.
+  Minimum: **5 images** (accepted by the owner 2026-12-09, before any model was
+  scored on an external set). PlantDoc is then scored on 12 classes (its
+  Tomato Spider Mites class has 2 images) and Field-PV on all 15.
 - For each external set S with supported classes K(S):
   - **primary score:** images of K(S) only, predictions over all 15 outputs, a
     prediction outside K(S) counts as an error, macro-F1 averaged over K(S);
@@ -175,7 +177,10 @@ with these.
 Stated limit: the pretrained weights come from different training recipes, and
 four models cannot rank architecture families in general.
 
-## 6. Training recipe (Proposed; to be fixed before the first baseline)
+## 6. Training recipe (Accepted 2026-12-09)
+
+Fixed before the first baseline run: the table below, weight decay 1e-4 (as v1)
+and the learning rates chosen by the check, in the table after it.
 
 | Item | Proposal | Reason |
 | --- | --- | --- |
@@ -197,6 +202,25 @@ whose loss becomes non-finite is recorded as failed and cannot be chosen. The
 choice is fixed for that model in every condition. The check runs are not
 reused as baselines, because the baselines train for 20 epochs. Runs are
 identified `lrcheck-C0-<model>-s41-lr<value>`.
+
+**Result (Kaggle, 2026-12-09; `results/v2/lrcheck/`).** All 15 runs completed;
+none diverged. Final PlantVillage validation loss:
+
+| Model | 3e-5 | 1e-4 | 3e-4 | Chosen |
+| --- | --- | --- | --- | --- |
+| ResNet50 | 0.0362 | 0.0217 | **0.0099** | 3e-4 (edge of range) |
+| ConvNeXt-Tiny | 0.0191 | **0.0120** | 0.0135 | 1e-4 |
+| ViT-Small/16 | **0.0108** | 0.0145 | 0.0221 | 3e-5 (edge of range) |
+| Swin-Tiny | 0.0112 | **0.0073** | 0.0089 | 1e-4 |
+| EfficientNet-B0 | 0.0586 | 0.0228 | **0.0130** | 3e-4 (edge of range) |
+
+Three choices lie at the edge of the tried range, so a better value may lie
+outside it. The range is not extended: every model had the same three
+candidates, which is the equal-tuning condition this check exists to meet, and
+extending it for some models only would break that. Validation accuracy was
+0.979 to 0.997 in every run, and each loss comes from one seed, so the
+differences between neighbouring values are small. Both points are stated as
+limitations.
 
 Label smoothing and dropout, which Gui et al. use, are deliberately left out of
 C0 to C2 so that they cannot masquerade as an effect of the augmentations.
@@ -237,7 +261,7 @@ Source: Gui et al. (2021), full text and released code read
 Auxiliary species classification is a second training objective. It is not a
 crop-first pipeline, and no model receives the crop identity at test time.
 
-## 9. Evaluation and statistics (Accepted in outline; details Proposed)
+## 9. Evaluation and statistics (Accepted 2026-12-09)
 
 - **Test transform:** resize the shorter side to 224 (bicubic), centre-crop
   224×224, normalise. No augmentation. The same transform for every model and

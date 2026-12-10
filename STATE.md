@@ -11,10 +11,15 @@
 
 ## In progress
 
-The v2 pipeline is on GitHub (`2dc8baf`, repository now
-`WilliamKyaww/Plant-Disease-Classification-CV`) and ran end to end on a Kaggle
-T4 (smoke run S-K1, `EVIDENCE.md`). The smoke evidence is committed under
-`results/v2/smoke/2026-12-09-kaggle-v1/` (`049016a`). Nothing is mid-change.
+**Running on Kaggle:** the 15 C0 baselines (tasks 3.03 to 3.07), kernel
+`williamkyaww/pdd-train-v2`, about 4 hours. Next, when it completes: fetch the
+outputs, score the external sets from the saved logits (3.08 to 3.10; minimum
+support 5, DEC-014 exclusions, sensitivity check without all 23 shared
+photographs), and record actual against estimated GPU time (3.12).
+
+The v2 pipeline is on GitHub (repository now
+`WilliamKyaww/Plant-Disease-Classification-CV`). Evidence so far: smoke run
+S-K1 and learning-rate check LR-1 (`EVIDENCE.md`).
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
 images); private kernel `williamkyaww/pdd-train-v2`. PlantDoc and Field-PV are
@@ -22,13 +27,12 @@ downloaded from their pinned commits and verified inside each session, not
 re-hosted (32 PlantDoc file names contain `?`; neither source has a licence
 file).
 
-Phase 03 started: the learning-rate check (3.02; 15 runs, two per Kaggle
-session at once) is set up in `kaggle_kernels/train_v2/` and protocol section 6.
+Learning rates fixed by the check (protocol section 6): ResNet50 3e-4,
+ConvNeXt-Tiny 1e-4, ViT-Small 3e-5, Swin-Tiny 1e-4, EfficientNet-B0 3e-4.
 Colab notebook withdrawn; Kaggle environment pinned (DEC-008 amendment).
 
-Waiting on the owner: confirming the minimum class support for scoring
-external sets (1.14; proposed 5, which leaves PlantDoc's Spider Mites class
-with 2 images unscored).
+Minimum class support for external sets fixed at 5 images (1.14, accepted
+2026-12-09): PlantDoc scored on 12 classes, Field-PV on 15.
 
 ## Authorised scope
 
