@@ -155,6 +155,14 @@ Write these for the owner to read: plain words, numbers with their meaning
 (for example `3e-4 = 0.0003`), no unexplained jargon. They are notes, not report
 text.
 
+### Local helper scripts
+
+`tools/` is ignored by Git and holds reusable helpers (see `tools/README.md`).
+After every Kaggle launch, start a watcher with `tools/start_watch.ps1` so the
+owner gets a pop-up when the run ends, and tell the owner the kernel's web
+address and version. Reuse and improve these scripts instead of writing
+one-off copies.
+
 ### Checklists
 
 Use exactly these marks, as in `docs/checklists/README.md`:
