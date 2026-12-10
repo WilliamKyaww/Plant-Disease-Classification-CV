@@ -95,7 +95,24 @@ plenty of slack. The earlier planning estimate (40 to 55 T4 hours, one GPU) is
 close to the measured training time. Using both GPUs roughly halves the session
 time.
 
-## 5. If the supervisor asks
+## 5. Messages in the Kaggle log
+
+- **"You are sending unauthenticated requests to the HF Hub. Please set a
+  HF_TOKEN…"** This is harmless. At the start of each run, `timm` downloads the
+  pretrained weights from Hugging Face without logging in. That only means
+  lower download rate limits. A session downloads at most five weight files,
+  far below any limit, and the files are the same with or without a token.
+  Their SHA-256 values were recorded in smoke run S-K1
+  (`results/v2/smoke/2026-12-09-kaggle-v1/weights_check.json`). No action
+  needed. A token could be added as a Kaggle secret if downloads ever fail.
+- **"Environment: Latest Container Image"** (Kaggle page). The kernel metadata
+  on Kaggle names one fixed image by digest
+  (`gcr.io/kaggle-private-byod/python@sha256:fc720c15…`), so the image does not
+  change between versions. The run records confirm it: each records its
+  library versions, and those are compared across the smoke run, the
+  learning-rate check and the baselines.
+
+## 6. If the supervisor asks
 
 - **Why not the university GPUs?** Kaggle's free tier covers the study, and the
   same code also runs on any machine with a GPU, so moving would be easy if
