@@ -144,7 +144,12 @@ particular is unmeasured, so those rows could be higher.
 | C2 rerun | 10.2 hours (measured) |
 | Robustness version 3 (C2 models, 11 December; queued about 10 minutes) | 0.3 hours (18 minutes, measured) |
 | Stress test version 1 (36 models, 11 December; queued from 14:07) | 0.9 hours (52 minutes, measured) |
-| **Total by the end of C2** | **about 24 hours of 30** |
+| **Total by the end of C2** | **about 24 hours of 30** (Kaggle's page: 23 h 37 m) |
+
+The ablation (version 7) started at 17:41 on 11 December, 3 minutes inside the
+remaining quota, and runs across the weekly reset. Kaggle charges session time,
+not GPU time: two GPUs for one hour cost one hour, as the match between
+Kaggle's figure and the summed session lengths shows.
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
