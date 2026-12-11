@@ -51,5 +51,31 @@ class TestKaggleEntry(unittest.TestCase):
         self.assertIsNone(self.entry.find_dataset_file("masks.csv", "no-such", self.base))
 
 
+class TestStressEntry(unittest.TestCase):
+    """The stress-test entry finds one run folder per condition and refuses gaps."""
+
+    def setUp(self):
+        import json
+        self.base = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.base)
+        for cond in ("C0", "C1"):
+            d = os.path.join(self.base, f"pdd-{cond.lower()}-checkpoints", f"{cond}-m-s41")
+            os.makedirs(d)
+            with open(os.path.join(d, "run_record.json"), "w") as h:
+                json.dump({"kind": "experiment", "config": {"condition": cond}}, h)
+        path = os.path.join(PROJECT_ROOT, "kaggle_kernels", "stress", "run_stress.py")
+        spec = importlib.util.spec_from_file_location("run_stress", path)
+        self.entry = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.entry)
+
+    def test_one_root_per_condition(self):
+        roots = self.entry.run_roots(["C0", "C1"], self.base)
+        self.assertEqual(roots["C1"], os.path.join(self.base, "pdd-c1-checkpoints"))
+
+    def test_missing_condition_stops(self):
+        with self.assertRaises(SystemExit):
+            self.entry.run_roots(["C0", "C2"], self.base)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,30 @@
+{
+    "id":  "williamkyaww/pdd-stress-backgrounds",
+    "title":  "PDD stress backgrounds",
+    "code_file":  "run_stress.py",
+    "language":  "python",
+    "kernel_type":  "script",
+    "is_private":  true,
+    "enable_gpu":  true,
+    "enable_tpu":  false,
+    "enable_internet":  true,
+    "docker_image_pinning_type":  "original",
+    "docker_image":  "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "dataset_sources":  [
+                            "williamkyaww/pdd-plantvillage-15class",
+                            "williamkyaww/pdd-c0-checkpoints",
+                            "williamkyaww/pdd-c1-checkpoints",
+                            "williamkyaww/pdd-c2-checkpoints",
+                            "williamkyaww/pdd-leaf-masks-v1",
+                            "williamkyaww/pdd-backgrounds-v1"
+                        ],
+    "competition_sources":  [
+
+                            ],
+    "kernel_sources":  [
+
+                       ],
+    "model_sources":  [
+
+                      ]
+}
