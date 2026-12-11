@@ -86,12 +86,11 @@ Method described in the January deliverable; results in the final report.
       kept inside the mask, on images with visible lesions).
 - [ ] **5.20** Failure analysis: worst masks by IoU shown as a figure; causes
       named (dark lesions, shadows, leaf edges, stems).
-- [~] **5.21** Similar-colour stress test: composite leaves onto backgrounds
+- [x] **5.21** Similar-colour stress test: composite leaves onto backgrounds
       grouped by colour distance from the leaf (green foliage and grass to
       soil and neutral), and measure each model's accuracy per group. Shares
-      code with tier A of DEC-015.
-  - Remaining: code, tests and rules done (`src/stress_backgrounds.py`,
-    `docs/research/c2-design.md` section 5); Kaggle run launched 2026-12-11, results not yet read.
+      code with tier A of DEC-015. Evidence: run S-BG1 in `EVIDENCE.md`;
+      `results/v2/stress/`; rules in `docs/research/c2-design.md` section 5.
 - [ ] **5.22** Speed of the mask and composite step per image (CPU), so the
       cost of background replacement is reported.
 

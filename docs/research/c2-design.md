@@ -110,9 +110,9 @@ kernel `williamkyaww/pdd-stress-backgrounds`.
 
 | Item | Rule (fixed before any model was scored) |
 | --- | --- |
-| Images | The robustness sample: PlantVillage v2 test, 40 per class, seed 0 (584 images); all have a passed mask |
+| Images | The robustness sample: PlantVillage v2 test, 40 per class, seed 0 (584 images), less those without a mask that passed the checks (3 on Kaggle, leaving 581 and 5,810 composites) |
 | Backgrounds | The 55 held-out `stress` photographs; none used in training |
-| Composites | Each image on 10 backgrounds, a shuffled cycle with seed 0 (each background used 106 or 107 times; 5,840 composites). Placement as `BackgroundReplace`, seeded by image and background, so all models see identical pixels |
+| Composites | Each image on 10 backgrounds, a shuffled cycle with seed 0 (each background used about 106 times). Placement as `BackgroundReplace`, seeded by image and background, so all models see identical pixels |
 | Colour distance | CIE76 Delta E in CIELAB between the mean leaf colour and the mean background colour of each composite |
 | Groups | similar < 20, medium 20 to 40, distinct ≥ 40 |
 | Models | The 12 core runs of each of C0, C1 and C2 (checkpoints from `pdd-c{0,1,2}-checkpoints`, hashes checked) |
@@ -120,7 +120,7 @@ kernel `williamkyaww/pdd-stress-backgrounds`.
 
 The cut-offs were set from the distance distribution alone (no model output):
 5th, 25th, 50th, 75th and 95th percentiles 12.3, 21.4, 27.7, 35.0 and 50.6,
-giving 1,169 similar, 3,796 medium and 875 distinct composites. For reference,
+giving 1,169 similar, 3,796 medium and 875 distinct composites. (The laptop copy of the masks also held the 3 failed masks, so that check used 584 images; the Kaggle run used 581. The cut-offs are unaffected.) For reference,
 the original PlantVillage backgrounds have a median distance of 33.0 from
 their leaves. Groups differ in their class mix (green healthy leaves fall
 more often in "similar"); the class counts per group are saved with the

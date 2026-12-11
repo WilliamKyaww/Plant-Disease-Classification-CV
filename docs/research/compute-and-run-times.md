@@ -104,6 +104,12 @@ well under a minute per run.
 - Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes): about 20 minutes each, of
   which most is testing 12 checkpoints on 12 corruptions at 5 strengths.
 
+### Stress test (kernel `pdd-stress-backgrounds`)
+
+- Version 1, 11 December: 52 minutes for 36 models on 5,810 composites plus
+  the original images. Making the composites runs on the CPU, once per
+  composite, shared by all models.
+
 ### Historical benchmark H-P2 (March 2026, protocol v1, for comparison)
 
 - 12 runs on Google Colab, one T4, 30-epoch schedule with early stopping.
@@ -137,8 +143,8 @@ particular is unmeasured, so those rows could be higher.
 | C2 first attempt | about 0.45 hours |
 | C2 rerun | 10.2 hours (measured) |
 | Robustness version 3 (C2 models, 11 December; queued about 10 minutes) | 0.3 hours (18 minutes, measured) |
-| Stress test version 1 (36 models, 11 December, from 14:07) | about 0.5 hours (estimate) |
-| **Total by the end of C2** | **about 23.5 hours of 30** |
+| Stress test version 1 (36 models, 11 December; queued from 14:07) | 0.9 hours (52 minutes, measured) |
+| **Total by the end of C2** | **about 24 hours of 30** |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for

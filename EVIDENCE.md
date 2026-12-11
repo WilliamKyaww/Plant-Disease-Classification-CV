@@ -134,6 +134,34 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   weakened. The gains on other classes roughly cancel the losses.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### S-BG1: similar-colour background stress test, 2026-12-11
+- Kernel `pdd-stress-backgrounds` version 1, code `de8b2e6`; checkpoints from
+  `pdd-c{0,1,2}-checkpoints` (36 runs, hashes checked); rules in
+  `docs/research/c2-design.md` section 5. 581 test images (3 without a passed
+  mask left out) × 10 of the 55 held-out stress backgrounds = 5,810
+  composites. Session 52 minutes.
+- Accuracy, seed means (original background → all composites; similar /
+  medium / distinct colour groups):
+
+| Model | C0 | C1 | C2 |
+| --- | --- | --- | --- |
+| ConvNeXt-Tiny | 0.994 → 0.718; 0.643 / 0.723 / 0.799 | 0.978 → 0.724; 0.671 / 0.728 / 0.779 | 0.984 → 0.973; 0.975 / 0.972 / 0.977 |
+| Swin-Tiny | 0.995 → 0.689; 0.623 / 0.691 / 0.776 | 0.990 → 0.692; 0.604 / 0.706 / 0.757 | 0.987 → 0.976; 0.973 / 0.974 / 0.987 |
+| ViT-Small | 0.994 → 0.648; 0.561 / 0.655 / 0.741 | 0.988 → 0.684; 0.622 / 0.689 / 0.748 | 0.985 → 0.962; 0.961 / 0.960 / 0.973 |
+| ResNet50 | 0.991 → 0.645; 0.568 / 0.656 / 0.708 | 0.978 → 0.507; 0.430 / 0.524 / 0.539 | 0.989 → 0.975; 0.974 / 0.975 / 0.979 |
+
+- C0 and C1 lose 25 to 47 points on unseen backgrounds, most on similar
+  colours (accuracy rises by 0.14 to 0.18 from similar to distinct at C0).
+  Mostly green backgrounds (green share > 0.5, 740 composites): mean C0
+  accuracy 0.54 against 0.70 on the rest. C2 loses 1 to 2 points and shows no
+  colour-group effect. ResNet50 at C1 is worse than at C0 (0.645 → 0.507).
+- **Caveats.** C2 was trained with the same compositing procedure on other
+  backgrounds, so for C2 only the backgrounds are new; the test measures
+  transfer to unseen backgrounds, not to real photographs. Groups differ in
+  class mix (similar: most often Tomato Healthy and Target Spot; distinct:
+  Yellow Leaf Curl Virus, 204 of 875), so group differences mix colour and
+  class effects.
+- Artefacts: `results/v2/stress/`.
 ### R-C2: simulated real-world conditions on the C2 models, 2026-12-11
 - Kernel `pdd-robustness` version 3, code `740cb4a`; C2 checkpoints read from
   the training kernel's version 6 output; same sample and corruptions as R-C0.

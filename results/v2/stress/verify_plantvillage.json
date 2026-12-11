@@ -1,0 +1,11 @@
+{
+  "dataset": "plantvillage",
+  "root": "/kaggle/input/datasets/williamkyaww/pdd-plantvillage-15class",
+  "manifest": "manifests/plantvillage/image_index.csv",
+  "manifest_sha256": "87f76c6d64875d522cc2a51f90155f4739e8aba6a8eea86803e812acc65f9dec",
+  "expected": 20638,
+  "ok": 20638,
+  "missing": [],
+  "changed": [],
+  "passed": true
+}
