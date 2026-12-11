@@ -146,7 +146,9 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   level or above (for example ResNet50 defocus 0.32 → 0.47, low resolution
   0.41 → 0.55). Explanation **proposed, not tested**: the rescaling inside leaf
   resizing softens training images; the A-LR and A-BR ablation can test it.
-  Sensor noise, JPEG and motion blur roughly unchanged from C1.
+  Sensor noise, JPEG and motion blur roughly unchanged from C1. Camera quality
+  (group mean 0.50–0.67) is now the weakest group; lighting 0.96–0.97, framing
+  0.96–0.98.
 - Artefacts: `results/v2/robustness/c2/`.
 ### R-C1: simulated real-world conditions on the C1 models, 2026-12-10
 
@@ -160,6 +162,15 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   colour jitter. Out-of-focus blur and low resolution get worse for every
   model (for example ConvNeXt-Tiny 0.51 → 0.36 and 0.57 → 0.40). Sensor noise
   improves (ResNet50 0.18 → 0.33).
+- The small falls in the overall average for ConvNeXt-Tiny (−0.012) and
+  ViT-Small (−0.009) are smaller than their C0 seed spread (SD 0.015 and
+  0.013), so they read as no change. They are the net of the lighting gain and
+  the blur and low-resolution loss; models that were already good with
+  lighting at C0 had little to gain. ResNet50, poor with lighting at C0
+  (0.76), gains most. Explanation of the blur loss **proposed, not tested**:
+  C1 never shows a blurred image, and its colour and rotation changes may push
+  the models to rely more on fine detail (lesion edges, texture), which blur
+  and low resolution remove.
 - Artefacts: `results/v2/robustness/c1/`.
 
 ### R-C0: simulated real-world conditions on the C0 models, 2026-12-10
