@@ -18,13 +18,17 @@ pairs differ in opposite directions.
 
 **Phase 05 active:** C1 complete (run C1-1): small gains, one significant
 (ConvNeXt-Tiny on PlantDoc). Tier A robustness test of C1 done
-(`pdd-robustness` version 2). C2 running on Kaggle (training kernel version
-6, launched 21:56 on 10 December; about 6 hours, CPU-bound augmentation).
-Version 5 failed at setup (wrong PlantVillage folder found; fixed in
-`96ce187`). Ablation and C3 planned for the next weekly quota. Waiting on the owner: DEC-015 (real-world testing in winter), raised
+(`pdd-robustness` version 2). **C2 complete** (run C2-1, training kernel
+version 6, 10.2-hour session): every model gains significantly on both
+external sets over C1 (PlantDoc +0.06 to +0.14 macro-F1, Field-PV +0.17 to
++0.23). Tier A robustness test of C2 running (`pdd-robustness` version 3,
+launched 13:19 on 11 December). Next: similar-colour stress test (5.21), then
+ablation and C3 in the next weekly quota (about 7 hours of this week's 30
+remain). Waiting on the owner: DEC-015 (real-world testing in winter), raised
 by the supervisor's mark guide on 10 December.
 
-Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1.
+Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1,
+C1-1, C2-1, robustness R-C0 and R-C1.
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638

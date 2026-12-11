@@ -21,8 +21,11 @@ On one Kaggle T4 GPU, one training run of 20 epochs on PlantVillage takes:
 
 Kaggle gives two T4 GPUs per session and the project trains one run on each at
 the same time, so a session finishes about twice as many runs as one GPU would.
-The whole core study (about 75 runs, including the learning-rate check) needs roughly 20 hours of Kaggle session
-time, against a free quota of 30 hours a week.
+Those times are for C0. The augmented conditions are slower because the
+augmentation runs on the CPU: C1 runs took about 50 minutes and C2 runs about
+100. The whole core study (79 runs, including the learning-rate check) needs
+about 40 hours of Kaggle session time, against a free quota of 30 hours a
+week, so it spans two weeks of quota.
 
 ## 2. Hardware and software
 
@@ -87,9 +90,14 @@ well under a minute per run.
 
 ### C2 runs C2-1 (kernel version 6, 12 runs, 20 epochs each)
 
-- Launched 21:56 on 10 December. Estimate about 6 hours of session time: the
-  C2 augmentation costs about 18 ms of CPU per image locally, against 7 ms for
-  C1.
+- Session 21:56 on 10 December to about 08:08 on 11 December: **10.2 hours**
+  (36,708 s) for **19.7 hours of training**.
+- Per run 95 to 103 minutes, about three times C0 (27 to 35 minutes), with
+  little difference between models. That uniformity is the sign of a CPU
+  bottleneck: the GPU waits for the two loader workers, whatever the model.
+- The 6-hour estimate was too low. It scaled the laptop's per-image CPU cost
+  (18 ms) but the Kaggle CPU cores are slower and both lanes share them.
+  Use about 10 hours for any future session of 12 C2-type runs.
 
 ### Robustness sessions (kernel `pdd-robustness`)
 
@@ -115,10 +123,10 @@ particular is unmeasured, so those rows could be higher.
 | C0 baselines (4 models, 3 seeds; 3 extra runs of a model since dropped) | 15 | 7.2 hours (measured) | 4.0 hours (measured) | Done |
 | C1 basic augmentation | 12 | 9.8 hours (measured) | 5.1 hours (measured) | Done |
 | C2 first attempt (failed at setup) | 0 | none | 0.45 hours (measured) | Failed |
-| C2 leaf-aware augmentation | 12 | about 11 hours | about 6 hours | Running (version 6) |
-| C3 feature-level methods | 12 | 6.2 hours or more | about 3.3 hours or more | Phase 05 |
-| Component ablation (ResNet50, ViT-Small) | 12 | 5.6 hours | about 3 hours | Phase 05 |
-| **Total** | **79** | **about 35 hours** | **about 20 hours** | |
+| C2 leaf-aware augmentation | 12 | 19.7 hours (measured) | 10.2 hours (measured) | Done |
+| C3 feature-level methods (uses the C2 augmentation) | 12 | about 20 hours | about 10 hours | Phase 05 |
+| Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | about 15 hours | about 8 hours | Phase 05 |
+| **Total** | **79** | **about 75 hours** | **about 40 hours** | |
 
 ### Weekly quota used (week of 7 December 2026)
 
@@ -127,19 +135,20 @@ particular is unmeasured, so those rows could be higher.
 | Smoke run, learning-rate check, C0, C1 | about 11.3 hours |
 | Robustness versions 1 and 2 | about 0.7 hours |
 | C2 first attempt | about 0.45 hours |
-| C2 rerun (estimate) | about 6 hours |
-| **Total by the end of C2** | **about 18.5 hours of 30** |
+| C2 rerun | 10.2 hours (measured) |
+| Robustness version 3 (C2 models, from 13:19 on 11 December) | about 0.3 hours (estimate) |
+| **Total by the end of C2** | **about 23 hours of 30** |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
 the next weekly quota. The command-line tool does not show when the quota
 resets; the settings page does.
 
-The free quota is 30 hours a week, so the core study fits in one week of quota
-even with failures and re-runs. Spread over December to February, it leaves
-plenty of slack. The earlier planning estimate (40 to 55 T4 hours, one GPU) is
-close to the measured training time. Using both GPUs roughly halves the session
-time.
+The free quota is 30 hours a week. C2 took longer than estimated (10.2 hours
+against 6), so the core study needs two weeks of quota: C0 to C2 this week, the
+ablation (about 8 hours) and C3 (about 10 hours) next week. That still leaves
+slack before the January deliverable. Using both GPUs roughly halves the
+session time.
 
 ## 5. Messages in the Kaggle log
 

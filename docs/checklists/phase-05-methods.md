@@ -1,6 +1,7 @@
 # Phase 05: Methods (C1 to C3)
 
-**Status:** In progress (C1 complete 2026-12-10; C2 next).
+**Status:** In progress (C1 complete 2026-12-10; C2 complete 2026-12-11;
+ablation and C3 next).
 
 ## Objective
 
@@ -45,10 +46,10 @@ Phase 03 complete (C0 is the bottom rung).
 - [x] **5.05** C1 transform: rotation, random greyscale, colour jitter. Evidence:
       `src/transforms_v2.py::train_transform_c1`, values from the authors' code
       (FPDR `dataload/base_aug.py`); test in `tests/test_transforms_v2.py`.
-- [~] **5.06** Background replacement transform.
-  - Remaining: code and tests done (`src/leaf_aug.py`); needs the background set (5.04).
-- [~] **5.07** Leaf resizing transform, following the paper's description.
-  - Remaining: code and tests done (`src/leaf_aug.py`); first used in the C2 runs.
+- [x] **5.06** Background replacement transform. Evidence: `src/leaf_aug.py`
+      (`BackgroundReplace`), tests in `tests/test_leaf_aug.py`; used in run C2-1.
+- [x] **5.07** Leaf resizing transform, following the paper's description.
+      Evidence: `src/leaf_aug.py` (`LeafResize`), tests in `tests/test_leaf_aug.py`; used in run C2-1.
 - [ ] **5.08** Auxiliary species head for each of the four architectures.
 - [ ] **5.09** Channel orthogonal constraint for CNN and transformer features;
       test against a small example computed by hand.
@@ -57,7 +58,8 @@ Phase 03 complete (C0 is the bottom rung).
 
 - [x] **5.10** C1: basic augmentation (12 runs). Evidence: run C1-1 in `EVIDENCE.md`;
       `results/v2/c1/`.
-- [ ] **5.11** C2: C1 plus background replacement and leaf resizing (12 runs).
+- [x] **5.11** C2: C1 plus background replacement and leaf resizing (12 runs).
+      Evidence: run C2-1 in `EVIDENCE.md`; `results/v2/c2/`.
 - [ ] **5.12** Ablation on ResNet50 and ViT-Small: background replacement only;
       leaf resizing only (12 runs).
 - [ ] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).

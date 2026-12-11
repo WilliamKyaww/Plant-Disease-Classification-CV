@@ -69,6 +69,39 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 
+### C2-1: C2 (background replacement and leaf resizing), 2026-12-11
+- Kernel `pdd-train-v2` version 6, code `96ce187` (clean), 2 × T4, same
+  environment as C0-1; masks `pdd-leaf-masks-v1`, 123 training backgrounds
+  from `pdd-backgrounds-v1`. Session 21:56 on 10 December to about 08:08 on
+  11 December (36,708 s = 10.2 hours) for 19.7 hours of training (95 to 103
+  minutes per run, against about 30 at C0; CPU-bound). 12 runs complete.
+  Version 5 failed at set-up first (wrong PlantVillage root; no training).
+  Artefacts: `results/v2/c2/`.
+- Macro-F1 (seed means; DEC-014, support 5, full space), C1 → C2, change with
+  95% paired bootstrap interval (10,000 resamples; Holm across 8 tests, all
+  p < 0.001):
+
+| Model | PlantDoc | Field-PV |
+| --- | --- | --- |
+| ConvNeXt-Tiny | 0.261 → 0.333, +0.072 [+0.051, +0.093] | 0.351 → 0.516, +0.165 [+0.124, +0.205] |
+| Swin-Tiny | 0.217 → 0.321, +0.104 [+0.081, +0.127] | 0.307 → 0.484, +0.177 [+0.131, +0.224] |
+| ViT-Small | 0.212 → 0.270, +0.057 [+0.037, +0.077] | 0.300 → 0.493, +0.194 [+0.148, +0.240] |
+| ResNet50 | 0.162 → 0.301, +0.139 [+0.116, +0.162] | 0.284 → 0.511, +0.227 [+0.180, +0.276] |
+
+- Against C0, every change is also significant: PlantDoc +0.063 to +0.131,
+  Field-PV +0.186 to +0.243 (`compare_C2_vs_C0.json`). PlantVillage test
+  macro-F1 0.988–0.991 (C1: 0.978–0.990).
+- Family comparison at C2 (gap, `statistics.json`, Holm across 6): on PlantDoc
+  the transformers lose more than the CNNs (+0.022 [+0.007, +0.036], Holm
+  p = 0.020) and ViT-Small loses more than ResNet50 (+0.029, Holm p = 0.039),
+  the reverse of C0; Swin-Tiny against ConvNeXt-Tiny is not significant. On
+  Field-PV no pair differs.
+- Coarse tasks (`coarse_tasks.json`): crop accuracy 0.76–0.81 on PlantDoc and
+  0.84–0.88 on Field-PV; healthy-versus-diseased balanced accuracy 0.62–0.72,
+  because healthy leaves are still mostly called diseased (specificity
+  0.25–0.44).
+- Tomato Late Blight's share of all external predictions: PlantDoc 35% (C0)
+  → 36% (C2); Field-PV 52% → 27%.
 ### C1-1: C1 (basic augmentation), 2026-12-10
 
 - Kernel `pdd-train-v2` version 4, code `b19f23e` (clean), 2 × T4, same
