@@ -120,8 +120,34 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
 
 - PlantVillage test macro-F1 falls slightly (0.990–0.995 → 0.978–0.990).
   Only ConvNeXt-Tiny on PlantDoc improves significantly after correction.
+- PlantDoc, C0 → C1: ResNet50 is the only model whose score falls (−0.009),
+  and ViT-Small barely moves (+0.005). Both changes are inside their 95%
+  intervals and smaller than the C0 seed spread (SD 0.021 and 0.016), so
+  neither is distinguishable from no change. The per-class files show that
+  Tomato Yellow Leaf Curl Virus drops for both (F1, mean of 3 seeds: ResNet50
+  0.17 → 0.03, ViT-Small 0.14 → 0.07; recall 0.10 → 0.01 and 0.08 → 0.04), and
+  for ResNet50 also Leaf Mould (0.07 → 0.00) and Septoria (0.27 → 0.22).
+  Explanation **proposed, not tested**: the C1 colour jitter (hue ±0.2,
+  saturation ±40%) and random greyscale teach the models to ignore leaf
+  colour, and yellowing is the main visible sign of Yellow Leaf Curl Virus
+  (and the yellow patches of Leaf Mould), so a cue those classes depend on is
+  weakened. The gains on other classes roughly cancel the losses.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### R-C2: simulated real-world conditions on the C2 models, 2026-12-11
+- Kernel `pdd-robustness` version 3, code `740cb4a`; C2 checkpoints read from
+  the training kernel's version 6 output; same sample and corruptions as R-C0.
+  Session 18 minutes.
+- Mean macro-F1 over all corrupted settings, C0 → C1 → C2: ConvNeXt-Tiny
+  0.809 → 0.797 → 0.841; ViT-Small 0.791 → 0.782 → 0.840; Swin-Tiny 0.758 →
+  0.786 → 0.822; ResNet50 0.633 → 0.723 → 0.776. Seed SD at C2 0.002 to 0.015.
+- Zoom-out rises to 0.96–0.97 for every model (C1 0.66–0.81), as expected from
+  leaf resizing. Out-of-focus blur and low resolution recover to about the C0
+  level or above (for example ResNet50 defocus 0.32 → 0.47, low resolution
+  0.41 → 0.55). Explanation **proposed, not tested**: the rescaling inside leaf
+  resizing softens training images; the A-LR and A-BR ablation can test it.
+  Sensor noise, JPEG and motion blur roughly unchanged from C1.
+- Artefacts: `results/v2/robustness/c2/`.
 ### R-C1: simulated real-world conditions on the C1 models, 2026-12-10
 
 - Kernel `pdd-robustness` version 2, code `a18de6a`; C1 checkpoints read from

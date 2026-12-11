@@ -101,7 +101,7 @@ well under a minute per run.
 
 ### Robustness sessions (kernel `pdd-robustness`)
 
-- Version 1 (C0 models) and version 2 (C1 models): about 20 minutes each, of
+- Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes): about 20 minutes each, of
   which most is testing 12 checkpoints on 12 corruptions at 5 strengths.
 
 ### Historical benchmark H-P2 (March 2026, protocol v1, for comparison)
@@ -136,7 +136,7 @@ particular is unmeasured, so those rows could be higher.
 | Robustness versions 1 and 2 | about 0.7 hours |
 | C2 first attempt | about 0.45 hours |
 | C2 rerun | 10.2 hours (measured) |
-| Robustness version 3 (C2 models, from 13:19 on 11 December) | about 0.3 hours (estimate) |
+| Robustness version 3 (C2 models, 11 December; queued about 10 minutes) | 0.3 hours (18 minutes, measured) |
 | **Total by the end of C2** | **about 23 hours of 30** |
 
 Kaggle's own counter on the account settings page is the authority; these
