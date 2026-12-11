@@ -137,7 +137,8 @@ particular is unmeasured, so those rows could be higher.
 | C2 first attempt | about 0.45 hours |
 | C2 rerun | 10.2 hours (measured) |
 | Robustness version 3 (C2 models, 11 December; queued about 10 minutes) | 0.3 hours (18 minutes, measured) |
-| **Total by the end of C2** | **about 23 hours of 30** |
+| Stress test version 1 (36 models, 11 December, from 14:07) | about 0.5 hours (estimate) |
+| **Total by the end of C2** | **about 23.5 hours of 30** |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for

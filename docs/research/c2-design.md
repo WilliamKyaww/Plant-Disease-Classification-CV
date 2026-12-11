@@ -101,3 +101,27 @@ model was trained, and no external test result was used to choose photos.
 Learning rates and everything else as C0 and C1. Kaggle sessions need two
 extra private datasets: the masks (`PDD_MASK_ROOT`) and the backgrounds
 (`PDD_BACKGROUND_ROOT`).
+
+## 5. Similar-colour stress test (task 5.21; implemented 2026-12-11)
+
+Question: does accuracy fall when the background colour is close to the leaf
+colour, and does C2 training change that? Code: `src/stress_backgrounds.py`;
+kernel `williamkyaww/pdd-stress-backgrounds`.
+
+| Item | Rule (fixed before any model was scored) |
+| --- | --- |
+| Images | The robustness sample: PlantVillage v2 test, 40 per class, seed 0 (584 images); all have a passed mask |
+| Backgrounds | The 55 held-out `stress` photographs; none used in training |
+| Composites | Each image on 10 backgrounds, a shuffled cycle with seed 0 (each background used 106 or 107 times; 5,840 composites). Placement as `BackgroundReplace`, seeded by image and background, so all models see identical pixels |
+| Colour distance | CIE76 Delta E in CIELAB between the mean leaf colour and the mean background colour of each composite |
+| Groups | similar < 20, medium 20 to 40, distinct ≥ 40 |
+| Models | The 12 core runs of each of C0, C1 and C2 (checkpoints from `pdd-c{0,1,2}-checkpoints`, hashes checked) |
+| Reported | Accuracy and macro-F1 per group, seed means, against the same images on their original background |
+
+The cut-offs were set from the distance distribution alone (no model output):
+5th, 25th, 50th, 75th and 95th percentiles 12.3, 21.4, 27.7, 35.0 and 50.6,
+giving 1,169 similar, 3,796 medium and 875 distinct composites. For reference,
+the original PlantVillage backgrounds have a median distance of 33.0 from
+their leaves. Groups differ in their class mix (green healthy leaves fall
+more often in "similar"); the class counts per group are saved with the
+results and must be read alongside accuracy.
