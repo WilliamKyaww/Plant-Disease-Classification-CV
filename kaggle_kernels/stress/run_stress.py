@@ -20,7 +20,7 @@ import sys
 import urllib.request
 import zipfile
 
-COMMIT = ""
+COMMIT = "de8b2e641c0a7ce13311812d0b901d621ff5345e"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CONDITIONS = "C0,C1,C2"
 WORK = "/kaggle/working"
