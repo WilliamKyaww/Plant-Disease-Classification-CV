@@ -32,16 +32,16 @@ REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
 NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
 
-# C2 (task 5.11): the four core models, 20 epochs, learning rates fixed by the
-# check (protocol section 6). Needs the leaf-mask and background datasets.
-_C2 = ["--condition", "C2", "--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
+# Component ablation (task 5.12; DEC-011): background replacement only (A-BR)
+# and leaf resizing only (A-LR) on ResNet50 and ViT-Small, 20 epochs, learning
+# rates fixed by the check. One model per GPU lane. Needs masks and backgrounds.
+_ABL = ["--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
 LANES = [
-    [["--models", "convnext_tiny", "--lr", "1e-4", *_C2],
-     ["--models", "resnet50", "--lr", "3e-4", *_C2]],
-    [["--models", "swin_tiny", "--lr", "1e-4", *_C2],
-     ["--models", "vit_small", "--lr", "3e-5", *_C2]],
+    [["--models", "resnet50", "--lr", "3e-4", "--condition", "A-BR", *_ABL],
+     ["--models", "resnet50", "--lr", "3e-4", "--condition", "A-LR", *_ABL]],
+    [["--models", "vit_small", "--lr", "3e-5", "--condition", "A-BR", *_ABL],
+     ["--models", "vit_small", "--lr", "3e-5", "--condition", "A-LR", *_ABL]],
 ]
-
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 EXTERNAL = "/tmp/pdd/external"
