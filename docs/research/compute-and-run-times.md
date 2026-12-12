@@ -101,7 +101,7 @@ well under a minute per run.
 
 ### Robustness sessions (kernel `pdd-robustness`)
 
-- Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes): about 20 minutes each, of
+- Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes) and version 4 (both ablation conditions, 17 minutes): about 20 minutes each, of
   which most is testing 12 checkpoints on 12 corruptions at 5 strengths.
 
 ### Ablation runs AB-1 (kernel version 7, 12 runs)

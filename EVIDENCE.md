@@ -134,6 +134,20 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   weakened. The gains on other classes roughly cancel the losses.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### R-AB: simulated real-world conditions on the ablation models, 2026-12-12
+- Kernel `pdd-robustness` version 4 (A-BR and A-LR, checkpoints from
+  `pdd-ablation-checkpoints`); same sample and corruptions as R-C0. Session 17
+  minutes.
+- Mean macro-F1 over all corrupted settings, C1 / A-BR / A-LR / C2: ResNet50
+  0.723 / 0.720 / 0.774 / 0.776; ViT-Small 0.782 / 0.776 / 0.835 / 0.840.
+- The recovery of blur, low resolution and zoom-out at C2 comes from leaf
+  resizing: A-LR matches C2 (ResNet50 defocus 0.32 / 0.34 / 0.48 / 0.47, low
+  resolution 0.41 / 0.39 / 0.58 / 0.55, zoom-out 0.66 / 0.64 / 0.98 / 0.97;
+  ViT-Small the same pattern), while A-BR stays at the C1 level. This was the
+  prediction recorded under R-C2 before this run. It supports, but does not
+  prove, the proposed mechanism (rescaling softens training images); greater
+  scale variety alone would give the same pattern.
+- Artefacts: `results/v2/robustness/ablation/`.
 ### AB-1: component ablation (A-BR, A-LR), 2026-12-12
 - Kernel `pdd-train-v2` version 7, code `96ce187`, 2 × T4; ResNet50 (3e-4)
   and ViT-Small (3e-5), seeds 41 to 43, 20 epochs. A-BR = C1 + background

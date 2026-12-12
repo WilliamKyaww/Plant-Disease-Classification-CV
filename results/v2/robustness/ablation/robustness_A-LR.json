@@ -1,0 +1,4078 @@
+{
+ "condition": "A-LR",
+ "sample": {
+  "partition": "test",
+  "per_class": 40,
+  "seed": 0,
+  "images": 584,
+  "manifest_sha256": "ffd8937356b1bef796ef495559fef2b2bf1c63d544657270abfa3bcfa080072e"
+ },
+ "corruptions": {
+  "darker": [
+   0.8,
+   0.65,
+   0.5,
+   0.35,
+   0.2
+  ],
+  "brighter": [
+   1.2,
+   1.4,
+   1.6,
+   1.8,
+   2.0
+  ],
+  "low_contrast": [
+   0.75,
+   0.6,
+   0.45,
+   0.3,
+   0.15
+  ],
+  "colour_cast": [
+   0.08,
+   0.16,
+   0.24,
+   0.32,
+   0.4
+  ],
+  "shadow": [
+   0.85,
+   0.7,
+   0.55,
+   0.4,
+   0.25
+  ],
+  "defocus_blur": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "motion_blur": [
+   5,
+   9,
+   13,
+   17,
+   23
+  ],
+  "sensor_noise": [
+   0.08,
+   0.12,
+   0.18,
+   0.26,
+   0.38
+  ],
+  "jpeg": [
+   25,
+   18,
+   15,
+   10,
+   7
+  ],
+  "low_resolution": [
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "zoom_out": [
+   0.85,
+   0.7,
+   0.55,
+   0.45,
+   0.35
+  ],
+  "cut_off": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ]
+ },
+ "runs": [
+  "A-LR-resnet50-s41-lr3e-4",
+  "A-LR-resnet50-s42-lr3e-4",
+  "A-LR-resnet50-s43-lr3e-4",
+  "A-LR-vit_small-s41-lr3e-5",
+  "A-LR-vit_small-s42-lr3e-5",
+  "A-LR-vit_small-s43-lr3e-5"
+ ],
+ "summary": {
+  "resnet50": {
+   "settings": {
+    "clean:0": {
+     "macro_f1": 0.9937144165057608,
+     "accuracy": 0.9937214611872146,
+     "macro_f1_sd": 0.0011408565753858832
+    },
+    "darker:1": {
+     "macro_f1": 0.9942700588804374,
+     "accuracy": 0.9942922374429224,
+     "macro_f1_sd": 0.0028504771372793334
+    },
+    "darker:2": {
+     "macro_f1": 0.9931588609502052,
+     "accuracy": 0.9931506849315068,
+     "macro_f1_sd": 0.0019429366011054806
+    },
+    "darker:3": {
+     "macro_f1": 0.9909199944779792,
+     "accuracy": 0.9908675799086758,
+     "macro_f1_sd": 0.002068188897223892
+    },
+    "darker:4": {
+     "macro_f1": 0.989793494578165,
+     "accuracy": 0.9897260273972602,
+     "macro_f1_sd": 0.004316696531480426
+    },
+    "darker:5": {
+     "macro_f1": 0.9867191932621013,
+     "accuracy": 0.9868721461187214,
+     "macro_f1_sd": 0.011061331703201156
+    },
+    "brighter:1": {
+     "macro_f1": 0.9937144165057608,
+     "accuracy": 0.9937214611872146,
+     "macro_f1_sd": 0.0011408565753858832
+    },
+    "brighter:2": {
+     "macro_f1": 0.9920400963996544,
+     "accuracy": 0.9920091324200914,
+     "macro_f1_sd": 0.0011500044024096816
+    },
+    "brighter:3": {
+     "macro_f1": 0.985916142183494,
+     "accuracy": 0.985730593607306,
+     "macro_f1_sd": 0.002837762705254176
+    },
+    "brighter:4": {
+     "macro_f1": 0.9716692370331648,
+     "accuracy": 0.9714611872146118,
+     "macro_f1_sd": 0.008649018539773944
+    },
+    "brighter:5": {
+     "macro_f1": 0.9443619038856661,
+     "accuracy": 0.9429223744292238,
+     "macro_f1_sd": 0.00873550636044425
+    },
+    "low_contrast:1": {
+     "macro_f1": 0.9925879909912068,
+     "accuracy": 0.992579908675799,
+     "macro_f1_sd": 0.0012660414110807845
+    },
+    "low_contrast:2": {
+     "macro_f1": 0.9926096428647104,
+     "accuracy": 0.992579908675799,
+     "macro_f1_sd": 0.0012843856179247904
+    },
+    "low_contrast:3": {
+     "macro_f1": 0.9877526391731527,
+     "accuracy": 0.988013698630137,
+     "macro_f1_sd": 0.0030415647753283554
+    },
+    "low_contrast:4": {
+     "macro_f1": 0.978125601803094,
+     "accuracy": 0.978310502283105,
+     "macro_f1_sd": 0.002089723167849798
+    },
+    "low_contrast:5": {
+     "macro_f1": 0.9395771285574119,
+     "accuracy": 0.9389269406392694,
+     "macro_f1_sd": 0.009216430586074777
+    },
+    "colour_cast:1": {
+     "macro_f1": 0.9810982654514749,
+     "accuracy": 0.9811643835616438,
+     "macro_f1_sd": 0.0032524735843405123
+    },
+    "colour_cast:2": {
+     "macro_f1": 0.9264025366998971,
+     "accuracy": 0.9263698630136986,
+     "macro_f1_sd": 0.010955414292700486
+    },
+    "colour_cast:3": {
+     "macro_f1": 0.869798173233749,
+     "accuracy": 0.8698630136986302,
+     "macro_f1_sd": 0.005116175662297753
+    },
+    "colour_cast:4": {
+     "macro_f1": 0.7534276717036698,
+     "accuracy": 0.7562785388127854,
+     "macro_f1_sd": 0.008599731619134294
+    },
+    "colour_cast:5": {
+     "macro_f1": 0.6973938158500195,
+     "accuracy": 0.7111872146118722,
+     "macro_f1_sd": 0.025434441030935742
+    },
+    "shadow:1": {
+     "macro_f1": 0.9937069228273809,
+     "accuracy": 0.9937214611872146,
+     "macro_f1_sd": 0.0011607633356285093
+    },
+    "shadow:2": {
+     "macro_f1": 0.9942700588804373,
+     "accuracy": 0.9942922374429224,
+     "macro_f1_sd": 0.001279018097722104
+    },
+    "shadow:3": {
+     "macro_f1": 0.9927757355579029,
+     "accuracy": 0.9931506849315068,
+     "macro_f1_sd": 0.001659303185060551
+    },
+    "shadow:4": {
+     "macro_f1": 0.9894497627920024,
+     "accuracy": 0.9897260273972602,
+     "macro_f1_sd": 0.001664119299472714
+    },
+    "shadow:5": {
+     "macro_f1": 0.9896160864189354,
+     "accuracy": 0.9897260273972602,
+     "macro_f1_sd": 0.0027871832012532306
+    },
+    "defocus_blur:1": {
+     "macro_f1": 0.9838647580031589,
+     "accuracy": 0.9840182648401826,
+     "macro_f1_sd": 0.004280868534377838
+    },
+    "defocus_blur:2": {
+     "macro_f1": 0.7183800436766694,
+     "accuracy": 0.7288812785388128,
+     "macro_f1_sd": 0.05902422360806207
+    },
+    "defocus_blur:3": {
+     "macro_f1": 0.4155552906530838,
+     "accuracy": 0.46689497716894973,
+     "macro_f1_sd": 0.04365383508882208
+    },
+    "defocus_blur:4": {
+     "macro_f1": 0.21071193246328473,
+     "accuracy": 0.2608447488584475,
+     "macro_f1_sd": 0.03939884647627849
+    },
+    "defocus_blur:5": {
+     "macro_f1": 0.09095844927138422,
+     "accuracy": 0.14554794520547945,
+     "macro_f1_sd": 0.025500495740222253
+    },
+    "motion_blur:1": {
+     "macro_f1": 0.858166605028633,
+     "accuracy": 0.8624429223744292,
+     "macro_f1_sd": 0.04465836262823167
+    },
+    "motion_blur:2": {
+     "macro_f1": 0.5993574486490367,
+     "accuracy": 0.6404109589041096,
+     "macro_f1_sd": 0.07965609623833322
+    },
+    "motion_blur:3": {
+     "macro_f1": 0.4137418923087299,
+     "accuracy": 0.4720319634703196,
+     "macro_f1_sd": 0.10785732261771487
+    },
+    "motion_blur:4": {
+     "macro_f1": 0.30340972974905683,
+     "accuracy": 0.3744292237442922,
+     "macro_f1_sd": 0.07760282587101049
+    },
+    "motion_blur:5": {
+     "macro_f1": 0.19998521122328544,
+     "accuracy": 0.2865296803652968,
+     "macro_f1_sd": 0.061730341481764
+    },
+    "sensor_noise:1": {
+     "macro_f1": 0.5852061703675542,
+     "accuracy": 0.5656392694063928,
+     "macro_f1_sd": 0.0748079611908359
+    },
+    "sensor_noise:2": {
+     "macro_f1": 0.3569472255007285,
+     "accuracy": 0.3567351598173516,
+     "macro_f1_sd": 0.0573974827744448
+    },
+    "sensor_noise:3": {
+     "macro_f1": 0.18207983194467145,
+     "accuracy": 0.22031963470319635,
+     "macro_f1_sd": 0.027929070664488007
+    },
+    "sensor_noise:4": {
+     "macro_f1": 0.06626721203751175,
+     "accuracy": 0.11643835616438357,
+     "macro_f1_sd": 0.03509515470790191
+    },
+    "sensor_noise:5": {
+     "macro_f1": 0.02496776314612172,
+     "accuracy": 0.06906392694063927,
+     "macro_f1_sd": 0.01505418630590993
+    },
+    "jpeg:1": {
+     "macro_f1": 0.9712306612741844,
+     "accuracy": 0.9708904109589042,
+     "macro_f1_sd": 0.003246565382491158
+    },
+    "jpeg:2": {
+     "macro_f1": 0.9287183494812589,
+     "accuracy": 0.9269406392694064,
+     "macro_f1_sd": 0.004668295649691204
+    },
+    "jpeg:3": {
+     "macro_f1": 0.8616527524432434,
+     "accuracy": 0.8561643835616438,
+     "macro_f1_sd": 0.015334868482305544
+    },
+    "jpeg:4": {
+     "macro_f1": 0.6637887228179542,
+     "accuracy": 0.6552511415525114,
+     "macro_f1_sd": 0.017233384330540766
+    },
+    "jpeg:5": {
+     "macro_f1": 0.3504762371551315,
+     "accuracy": 0.3984018264840183,
+     "macro_f1_sd": 0.03228483132889342
+    },
+    "low_resolution:1": {
+     "macro_f1": 0.9527817182511206,
+     "accuracy": 0.9531963470319635,
+     "macro_f1_sd": 0.004310596609888629
+    },
+    "low_resolution:2": {
+     "macro_f1": 0.8270487465694597,
+     "accuracy": 0.8287671232876712,
+     "macro_f1_sd": 0.009169273171104128
+    },
+    "low_resolution:3": {
+     "macro_f1": 0.6276832938230071,
+     "accuracy": 0.6603881278538813,
+     "macro_f1_sd": 0.07955580856434218
+    },
+    "low_resolution:4": {
+     "macro_f1": 0.3262224995250906,
+     "accuracy": 0.3812785388127854,
+     "macro_f1_sd": 0.033839275151031516
+    },
+    "low_resolution:5": {
+     "macro_f1": 0.15721801784063846,
+     "accuracy": 0.21746575342465754,
+     "macro_f1_sd": 0.017249192961755977
+    },
+    "zoom_out:1": {
+     "macro_f1": 0.9931647892759099,
+     "accuracy": 0.9931506849315068,
+     "macro_f1_sd": 0.00032239194496637414
+    },
+    "zoom_out:2": {
+     "macro_f1": 0.9914829017033153,
+     "accuracy": 0.9914383561643836,
+     "macro_f1_sd": 0.0016988928021240963
+    },
+    "zoom_out:3": {
+     "macro_f1": 0.988083780262746,
+     "accuracy": 0.988013698630137,
+     "macro_f1_sd": 0.005722805298066815
+    },
+    "zoom_out:4": {
+     "macro_f1": 0.9800727404937422,
+     "accuracy": 0.9800228310502282,
+     "macro_f1_sd": 0.005423048925248083
+    },
+    "zoom_out:5": {
+     "macro_f1": 0.9535942496335511,
+     "accuracy": 0.9531963470319634,
+     "macro_f1_sd": 0.00811619622682507
+    },
+    "cut_off:1": {
+     "macro_f1": 0.9914686913229722,
+     "accuracy": 0.9914383561643836,
+     "macro_f1_sd": 0.0016807474205994073
+    },
+    "cut_off:2": {
+     "macro_f1": 0.9909704020532495,
+     "accuracy": 0.9914383561643836,
+     "macro_f1_sd": 0.003052053257649313
+    },
+    "cut_off:3": {
+     "macro_f1": 0.984995415379509,
+     "accuracy": 0.9851598173515982,
+     "macro_f1_sd": 0.004802954933802303
+    },
+    "cut_off:4": {
+     "macro_f1": 0.9781591606314005,
+     "accuracy": 0.9788812785388128,
+     "macro_f1_sd": 0.0020177600543934554
+    },
+    "cut_off:5": {
+     "macro_f1": 0.968925094353936,
+     "accuracy": 0.968607305936073,
+     "macro_f1_sd": 0.010312988659543604
+    }
+   },
+   "clean_macro_f1": 0.9937144165057608,
+   "mean_corrupted_macro_f1": 0.7736415536546001,
+   "relative_drop": 0.22146489896464627,
+   "per_corruption": {
+    "darker": 0.9909723204297777,
+    "brighter": 0.977540359201548,
+    "low_contrast": 0.9781306006779151,
+    "colour_cast": 0.845624092587762,
+    "shadow": 0.9919637132953317,
+    "defocus_blur": 0.4838940948135162,
+    "motion_blur": 0.47493217739174837,
+    "sensor_noise": 0.2430936405993175,
+    "jpeg": 0.7551733446343545,
+    "low_resolution": 0.5781908552018633,
+    "zoom_out": 0.9812796922738529,
+    "cut_off": 0.9829037527482134
+   },
+   "per_group": {
+    "lighting": 0.956846217238467,
+    "camera": 0.50705682252816,
+    "framing": 0.9820917225110332
+   }
+  },
+  "vit_small": {
+   "settings": {
+    "clean:0": {
+     "macro_f1": 0.989264704534516,
+     "accuracy": 0.9891552511415526,
+     "macro_f1_sd": 0.0020953536730558705
+    },
+    "darker:1": {
+     "macro_f1": 0.989264704534516,
+     "accuracy": 0.9891552511415526,
+     "macro_f1_sd": 0.0020953536730558705
+    },
+    "darker:2": {
+     "macro_f1": 0.988885745383998,
+     "accuracy": 0.9885844748858448,
+     "macro_f1_sd": 0.0025404173600024984
+    },
+    "darker:3": {
+     "macro_f1": 0.9903451152279382,
+     "accuracy": 0.990296803652968,
+     "macro_f1_sd": 0.0028022725214775558
+    },
+    "darker:4": {
+     "macro_f1": 0.9870142465146046,
+     "accuracy": 0.9868721461187214,
+     "macro_f1_sd": 0.0022445942607954815
+    },
+    "darker:5": {
+     "macro_f1": 0.9743943522019499,
+     "accuracy": 0.9743150684931507,
+     "macro_f1_sd": 0.005572043950890438
+    },
+    "brighter:1": {
+     "macro_f1": 0.9887158404038994,
+     "accuracy": 0.9885844748858448,
+     "macro_f1_sd": 0.002785489625142417
+    },
+    "brighter:2": {
+     "macro_f1": 0.9863063091404218,
+     "accuracy": 0.9863013698630136,
+     "macro_f1_sd": 0.0035969400378931056
+    },
+    "brighter:3": {
+     "macro_f1": 0.983002192839865,
+     "accuracy": 0.9828767123287672,
+     "macro_f1_sd": 0.0052484264180654595
+    },
+    "brighter:4": {
+     "macro_f1": 0.9733004788232755,
+     "accuracy": 0.9731735159817352,
+     "macro_f1_sd": 0.003116248006531331
+    },
+    "brighter:5": {
+     "macro_f1": 0.9479314539905669,
+     "accuracy": 0.946917808219178,
+     "macro_f1_sd": 0.007524541295359216
+    },
+    "low_contrast:1": {
+     "macro_f1": 0.9903769718539459,
+     "accuracy": 0.990296803652968,
+     "macro_f1_sd": 0.001762740724548836
+    },
+    "low_contrast:2": {
+     "macro_f1": 0.9870616404052104,
+     "accuracy": 0.9868721461187214,
+     "macro_f1_sd": 0.003228607103920568
+    },
+    "low_contrast:3": {
+     "macro_f1": 0.986667600480321,
+     "accuracy": 0.9863013698630136,
+     "macro_f1_sd": 0.0033152720641460094
+    },
+    "low_contrast:4": {
+     "macro_f1": 0.981624781532085,
+     "accuracy": 0.9811643835616438,
+     "macro_f1_sd": 0.00298262428841142
+    },
+    "low_contrast:5": {
+     "macro_f1": 0.9291702490466794,
+     "accuracy": 0.9292237442922374,
+     "macro_f1_sd": 0.006212612231352543
+    },
+    "colour_cast:1": {
+     "macro_f1": 0.961603504148079,
+     "accuracy": 0.9606164383561644,
+     "macro_f1_sd": 0.005782021297599169
+    },
+    "colour_cast:2": {
+     "macro_f1": 0.8816244581122409,
+     "accuracy": 0.879566210045662,
+     "macro_f1_sd": 0.012391423625131405
+    },
+    "colour_cast:3": {
+     "macro_f1": 0.8426813977446388,
+     "accuracy": 0.8430365296803652,
+     "macro_f1_sd": 0.014547724826294692
+    },
+    "colour_cast:4": {
+     "macro_f1": 0.7846927411978157,
+     "accuracy": 0.7876712328767124,
+     "macro_f1_sd": 0.014559202109935011
+    },
+    "colour_cast:5": {
+     "macro_f1": 0.7538946255768167,
+     "accuracy": 0.7631278538812786,
+     "macro_f1_sd": 0.010532334234380937
+    },
+    "shadow:1": {
+     "macro_f1": 0.988161922941814,
+     "accuracy": 0.988013698630137,
+     "macro_f1_sd": 0.0016722518978870185
+    },
+    "shadow:2": {
+     "macro_f1": 0.9799691644213397,
+     "accuracy": 0.9794520547945206,
+     "macro_f1_sd": 0.002849743674890623
+    },
+    "shadow:3": {
+     "macro_f1": 0.9795206887879179,
+     "accuracy": 0.9788812785388128,
+     "macro_f1_sd": 0.0057967781839399464
+    },
+    "shadow:4": {
+     "macro_f1": 0.9734245140496264,
+     "accuracy": 0.9726027397260274,
+     "macro_f1_sd": 0.004366482724290696
+    },
+    "shadow:5": {
+     "macro_f1": 0.9667669770083132,
+     "accuracy": 0.9657534246575342,
+     "macro_f1_sd": 0.005724590630766196
+    },
+    "defocus_blur:1": {
+     "macro_f1": 0.9779141630753116,
+     "accuracy": 0.9777397260273972,
+     "macro_f1_sd": 0.0002704968558477185
+    },
+    "defocus_blur:2": {
+     "macro_f1": 0.7210686654043653,
+     "accuracy": 0.7288812785388128,
+     "macro_f1_sd": 0.0705392552844078
+    },
+    "defocus_blur:3": {
+     "macro_f1": 0.3744216363650624,
+     "accuracy": 0.4383561643835617,
+     "macro_f1_sd": 0.09570313498518089
+    },
+    "defocus_blur:4": {
+     "macro_f1": 0.2824401830618756,
+     "accuracy": 0.365296803652968,
+     "macro_f1_sd": 0.08400495960188228
+    },
+    "defocus_blur:5": {
+     "macro_f1": 0.19656131569499352,
+     "accuracy": 0.271689497716895,
+     "macro_f1_sd": 0.052243069020404154
+    },
+    "motion_blur:1": {
+     "macro_f1": 0.9476788576518244,
+     "accuracy": 0.9480593607305936,
+     "macro_f1_sd": 0.009375699588274604
+    },
+    "motion_blur:2": {
+     "macro_f1": 0.7589908625400578,
+     "accuracy": 0.7808219178082192,
+     "macro_f1_sd": 0.03461796869386982
+    },
+    "motion_blur:3": {
+     "macro_f1": 0.5851303839812001,
+     "accuracy": 0.6335616438356164,
+     "macro_f1_sd": 0.06598947292858162
+    },
+    "motion_blur:4": {
+     "macro_f1": 0.4561686015167794,
+     "accuracy": 0.5159817351598174,
+     "macro_f1_sd": 0.05280178248008146
+    },
+    "motion_blur:5": {
+     "macro_f1": 0.33659092871767815,
+     "accuracy": 0.4081050228310502,
+     "macro_f1_sd": 0.05147123857318963
+    },
+    "sensor_noise:1": {
+     "macro_f1": 0.967476720875446,
+     "accuracy": 0.9668949771689498,
+     "macro_f1_sd": 0.0042133202878341
+    },
+    "sensor_noise:2": {
+     "macro_f1": 0.9124866042857227,
+     "accuracy": 0.9098173515981736,
+     "macro_f1_sd": 0.012394531601385936
+    },
+    "sensor_noise:3": {
+     "macro_f1": 0.7641258286308935,
+     "accuracy": 0.7608447488584474,
+     "macro_f1_sd": 0.034116528978698366
+    },
+    "sensor_noise:4": {
+     "macro_f1": 0.582811492706645,
+     "accuracy": 0.5918949771689498,
+     "macro_f1_sd": 0.034152072881842015
+    },
+    "sensor_noise:5": {
+     "macro_f1": 0.348876552330911,
+     "accuracy": 0.3778538812785388,
+     "macro_f1_sd": 0.013888635706172993
+    },
+    "jpeg:1": {
+     "macro_f1": 0.9686404328285905,
+     "accuracy": 0.9680365296803654,
+     "macro_f1_sd": 0.007874829062671217
+    },
+    "jpeg:2": {
+     "macro_f1": 0.9636264300727133,
+     "accuracy": 0.9623287671232876,
+     "macro_f1_sd": 0.006424610407334402
+    },
+    "jpeg:3": {
+     "macro_f1": 0.9476757378907213,
+     "accuracy": 0.9474885844748858,
+     "macro_f1_sd": 0.00496597803715987
+    },
+    "jpeg:4": {
+     "macro_f1": 0.8869332833096198,
+     "accuracy": 0.8858447488584476,
+     "macro_f1_sd": 0.001241605721039518
+    },
+    "jpeg:5": {
+     "macro_f1": 0.7138100902686171,
+     "accuracy": 0.7111872146118722,
+     "macro_f1_sd": 0.0296236506561297
+    },
+    "low_resolution:1": {
+     "macro_f1": 0.9467855223345021,
+     "accuracy": 0.9480593607305936,
+     "macro_f1_sd": 0.004848941393415994
+    },
+    "low_resolution:2": {
+     "macro_f1": 0.8059514135562661,
+     "accuracy": 0.8116438356164384,
+     "macro_f1_sd": 0.02456702760555429
+    },
+    "low_resolution:3": {
+     "macro_f1": 0.5884281965936594,
+     "accuracy": 0.6232876712328768,
+     "macro_f1_sd": 0.06223343267495311
+    },
+    "low_resolution:4": {
+     "macro_f1": 0.3298700242290537,
+     "accuracy": 0.4081050228310502,
+     "macro_f1_sd": 0.06573788546747958
+    },
+    "low_resolution:5": {
+     "macro_f1": 0.2429012247276195,
+     "accuracy": 0.3333333333333333,
+     "macro_f1_sd": 0.0677539252121348
+    },
+    "zoom_out:1": {
+     "macro_f1": 0.9859742624059822,
+     "accuracy": 0.9863013698630136,
+     "macro_f1_sd": 0.000628807857524111
+    },
+    "zoom_out:2": {
+     "macro_f1": 0.9804323075244988,
+     "accuracy": 0.980593607305936,
+     "macro_f1_sd": 0.005697014853572517
+    },
+    "zoom_out:3": {
+     "macro_f1": 0.9728641220050662,
+     "accuracy": 0.9726027397260274,
+     "macro_f1_sd": 0.006054892767508025
+    },
+    "zoom_out:4": {
+     "macro_f1": 0.9598762953483468,
+     "accuracy": 0.9594748858447488,
+     "macro_f1_sd": 0.0054159073495804195
+    },
+    "zoom_out:5": {
+     "macro_f1": 0.919750112960245,
+     "accuracy": 0.9200913242009132,
+     "macro_f1_sd": 0.009429761104498953
+    },
+    "cut_off:1": {
+     "macro_f1": 0.9818879088351438,
+     "accuracy": 0.9817351598173516,
+     "macro_f1_sd": 0.002112101183844155
+    },
+    "cut_off:2": {
+     "macro_f1": 0.9822502473328265,
+     "accuracy": 0.9828767123287672,
+     "macro_f1_sd": 0.0014928231666650627
+    },
+    "cut_off:3": {
+     "macro_f1": 0.9766774810544696,
+     "accuracy": 0.9765981735159818,
+     "macro_f1_sd": 0.0005878237149849192
+    },
+    "cut_off:4": {
+     "macro_f1": 0.9606657956794259,
+     "accuracy": 0.9606164383561644,
+     "macro_f1_sd": 0.004018781412301919
+    },
+    "cut_off:5": {
+     "macro_f1": 0.9480896222368034,
+     "accuracy": 0.946917808219178,
+     "macro_f1_sd": 0.0019189862476035162
+    }
+   },
+   "clean_macro_f1": 0.989264704534516,
+   "mean_corrupted_macro_f1": 0.8345372497400136,
+   "relative_drop": 0.15640652505368324,
+   "per_corruption": {
+    "darker": 0.9859808327726013,
+    "brighter": 0.9758512550396057,
+    "low_contrast": 0.9749802486636483,
+    "colour_cast": 0.8448993453559183,
+    "shadow": 0.9775686534418022,
+    "defocus_blur": 0.5104811927203217,
+    "motion_blur": 0.616911926881508,
+    "sensor_noise": 0.7151554397659237,
+    "jpeg": 0.8961371948740524,
+    "low_resolution": 0.5827872762882201,
+    "zoom_out": 0.9637794200488278,
+    "cut_off": 0.9699142110277338
+   },
+   "per_group": {
+    "lighting": 0.9518560670547151,
+    "camera": 0.6642946061060052,
+    "framing": 0.9668468155382808
+   }
+  }
+ },
+ "speed": {
+  "resnet50": {
+   "ms_per_image_batch1": 10.142627720001656,
+   "images_per_second_batch64": 802.1738882290092,
+   "parameters": 23538767,
+   "device": "Tesla T4"
+  },
+  "vit_small": {
+   "ms_per_image_batch1": 7.560034479997739,
+   "images_per_second_batch64": 1150.080025353695,
+   "parameters": 21671439,
+   "device": "Tesla T4"
+  }
+ },
+ "per_run": [
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.9933307277823762,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.9949976549064059,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.9928148668285002,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.9883668867923265,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.991659365057684,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "clean",
+   "severity": 0,
+   "macro_f1": 0.9877678617535374,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.9966862200267571,
+   "accuracy": 0.9965753424657534
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.9949976549064059,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.9911263017081491,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.9883668867923265,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.991659365057684,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 1,
+   "macro_f1": 0.9877678617535374,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.9933526262360607,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.9949976549064059,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.9911263017081491,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.9866718951658504,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.991659365057684,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 2,
+   "macro_f1": 0.9883259759284596,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9900137396415397,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9932866087509153,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9894596350414824,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9899447642752262,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9933260317243507,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 3,
+   "macro_f1": 0.9877645496842377,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9849675732754307,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9932866087509153,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9911263017081491,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9882762734296916,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9883437609055735,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 4,
+   "macro_f1": 0.9844227052085486,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9741416750521243,
+   "accuracy": 0.9743150684931506
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9949334616001283,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9910824431340512,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9760844108201551,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9789257018035016,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "darker",
+   "severity": 5,
+   "macro_f1": 0.9681729439821931,
+   "accuracy": 0.9674657534246576
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.9933307277823762,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.9949976549064059,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.9928148668285002,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.9883668867923265,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.991659365057684,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 1,
+   "macro_f1": 0.9861212693616875,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.9916622369368415,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.9933314900966097,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.991126562165512,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.9861207484469614,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.9899924379336543,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 2,
+   "macro_f1": 0.9828057410406498,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9883075460997315,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9866604885890468,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9827803918617037,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9778547505376335,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9883460869413118,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 3,
+   "macro_f1": 0.9828057410406498,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9671897768996616,
+   "accuracy": 0.9674657534246576
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9816391902134894,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9661787439863432,
+   "accuracy": 0.9657534246575342
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9724471692163854,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9767544919924088,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 4,
+   "macro_f1": 0.9706997752610325,
+   "accuracy": 0.9708904109589042
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9361021715291156,
+   "accuracy": 0.934931506849315
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9535059187875011,
+   "accuracy": 0.952054794520548
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9434776213403815,
+   "accuracy": 0.9417808219178082
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9396427040298592,
+   "accuracy": 0.9383561643835616
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9498194624731602,
+   "accuracy": 0.9486301369863014
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "brighter",
+   "severity": 5,
+   "macro_f1": 0.9543321954686814,
+   "accuracy": 0.9537671232876712
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.993350802057193,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.9932866087509153,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.991126562165512,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.9883668867923265,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.991659365057684,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 1,
+   "macro_f1": 0.9911046637118273,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.993350802057193,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.9933515643714265,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.991126562165512,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.9833853782877832,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.9883633700615552,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 2,
+   "macro_f1": 0.9894361728662929,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9883468125175098,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9904532741041521,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9844578308977961,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9833601242374752,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9866520634487014,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 3,
+   "macro_f1": 0.9899906137547864,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9761993252978473,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9803473253874486,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9778301547239864,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9799153698013872,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9798901860829794,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 4,
+   "macro_f1": 0.9850687887118885,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.9307844332785091,
+   "accuracy": 0.9297945205479452
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.9491656794909578,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.938781272902769,
+   "accuracy": 0.9366438356164384
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.9294144265758663,
+   "accuracy": 0.928082191780822
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.9228391479823856,
+   "accuracy": 0.9246575342465754
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_contrast",
+   "severity": 5,
+   "macro_f1": 0.9352571725817865,
+   "accuracy": 0.934931506849315
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.9843743636590577,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.9778699428436795,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.9810504898516877,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.964744485075605,
+   "accuracy": 0.964041095890411
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.9549308132378833,
+   "accuracy": 0.9537671232876712
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 1,
+   "macro_f1": 0.965135214130749,
+   "accuracy": 0.964041095890411
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.9190600194087545,
+   "accuracy": 0.9195205479452054
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.9389949321674581,
+   "accuracy": 0.9383561643835616
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.9211526585234788,
+   "accuracy": 0.9212328767123288
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.8934413162931502,
+   "accuracy": 0.8921232876712328
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.8827030724957224,
+   "accuracy": 0.8801369863013698
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 2,
+   "macro_f1": 0.8687289855478502,
+   "accuracy": 0.8664383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8647056922925535,
+   "accuracy": 0.8664383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8749377188937061,
+   "accuracy": 0.8732876712328768
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8697511085149875,
+   "accuracy": 0.8698630136986302
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8592327613389968,
+   "accuracy": 0.8613013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8319206465325119,
+   "accuracy": 0.8304794520547946
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 3,
+   "macro_f1": 0.8368907853624076,
+   "accuracy": 0.8373287671232876
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.7455112660424529,
+   "accuracy": 0.7482876712328768
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.7521942201759423,
+   "accuracy": 0.7517123287671232
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.7625775288926141,
+   "accuracy": 0.7688356164383562
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.799720864512196,
+   "accuracy": 0.8047945205479452
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.7837045510007274,
+   "accuracy": 0.7876712328767124
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 4,
+   "macro_f1": 0.7706528080805238,
+   "accuracy": 0.7705479452054794
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.6761502121043573,
+   "accuracy": 0.696917808219178
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.7255781564197222,
+   "accuracy": 0.7294520547945206
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.690453079025979,
+   "accuracy": 0.7071917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.7560268208203611,
+   "accuracy": 0.7722602739726028
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.7631977310105965,
+   "accuracy": 0.7705479452054794
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "colour_cast",
+   "severity": 5,
+   "macro_f1": 0.7424593248994926,
+   "accuracy": 0.7465753424657534
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.9950192929027273,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.9932866087509153,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.9928148668285002,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.9867209528130044,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.9899955702701748,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 1,
+   "macro_f1": 0.987769245742263,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9950192929027273,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9949976549064059,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9927932288321788,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9816692511316331,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9766791788751377,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 2,
+   "macro_f1": 0.9815590632572484,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9944447350429555,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9927561699226041,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9911263017081491,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9850122326932522,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9800892563570318,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 3,
+   "macro_f1": 0.9734605773134695,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9877991463648463,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9894230779887783,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9911270640223825,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9750074596459933,
+   "accuracy": 0.9743150684931506
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9767787479234997,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 4,
+   "macro_f1": 0.9684873345793862,
+   "accuracy": 0.9674657534246576
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.9883236866307565,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.9877097057975494,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.9928148668285002,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.973377164800051,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.9634628361741331,
+   "accuracy": 0.9623287671232876
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "shadow",
+   "severity": 5,
+   "macro_f1": 0.9634609300507555,
+   "accuracy": 0.9623287671232876
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.987798384050613,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.9793054992234479,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.9844903907354156,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.9777563111900912,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.9777596781446259,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 1,
+   "macro_f1": 0.9782264998912178,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.650418398865615,
+   "accuracy": 0.6866438356164384
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.7568072239700162,
+   "accuracy": 0.7465753424657534
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.747914508194377,
+   "accuracy": 0.7534246575342466
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.6475756190548421,
+   "accuracy": 0.6558219178082192
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.7274035848762808,
+   "accuracy": 0.7414383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 2,
+   "macro_f1": 0.7882267922819732,
+   "accuracy": 0.7893835616438356
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.37602567874132914,
+   "accuracy": 0.4520547945205479
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.4624072643188126,
+   "accuracy": 0.4811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.4082329288991096,
+   "accuracy": 0.4674657534246575
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.2664112466847815,
+   "accuracy": 0.3527397260273973
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.4081930268959002,
+   "accuracy": 0.4726027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 3,
+   "macro_f1": 0.4486606355145055,
+   "accuracy": 0.4897260273972603
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.18289723884767828,
+   "accuracy": 0.22602739726027396
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.2557966142752832,
+   "accuracy": 0.285958904109589
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.19344194426689273,
+   "accuracy": 0.2705479452054795
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.1882618909556183,
+   "accuracy": 0.3013698630136986
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.30941291269270815,
+   "accuracy": 0.3801369863013699
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 4,
+   "macro_f1": 0.34964574553730043,
+   "accuracy": 0.4143835616438356
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.07018734948443418,
+   "accuracy": 0.1386986301369863
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.11941874240584378,
+   "accuracy": 0.15924657534246575
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.0832692559238747,
+   "accuracy": 0.1386986301369863
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.1362362219050351,
+   "accuracy": 0.2208904109589041
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.22670030213048603,
+   "accuracy": 0.2791095890410959
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "defocus_blur",
+   "severity": 5,
+   "macro_f1": 0.22674742304945944,
+   "accuracy": 0.3150684931506849
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.8274974241877682,
+   "accuracy": 0.8356164383561644
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.9094027324989938,
+   "accuracy": 0.9092465753424658
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.8375996583991369,
+   "accuracy": 0.8424657534246576
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.950481143616992,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.9372215489355186,
+   "accuracy": 0.9383561643835616
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 1,
+   "macro_f1": 0.9553338804029626,
+   "accuracy": 0.9554794520547946
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.5091739511764227,
+   "accuracy": 0.5667808219178082
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.6601111339078775,
+   "accuracy": 0.6866438356164384
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.6287872608628099,
+   "accuracy": 0.6678082191780822
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.7567908026054521,
+   "accuracy": 0.7705479452054794
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.7255253958567575,
+   "accuracy": 0.7585616438356164
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 2,
+   "macro_f1": 0.7946563891579638,
+   "accuracy": 0.8133561643835616
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.2896307703885837,
+   "accuracy": 0.3578767123287671
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.4668239308804772,
+   "accuracy": 0.5291095890410958
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.4847709756571288,
+   "accuracy": 0.5291095890410958
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.5782998918997716,
+   "accuracy": 0.6198630136986302
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.522821822913408,
+   "accuracy": 0.589041095890411
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 3,
+   "macro_f1": 0.6542694371304209,
+   "accuracy": 0.6917808219178082
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.21380267339137496,
+   "accuracy": 0.285958904109589
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.3485740505966044,
+   "accuracy": 0.4212328767123288
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.34785246525919117,
+   "accuracy": 0.4160958904109589
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.4356005493503746,
+   "accuracy": 0.4931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.41674604196353043,
+   "accuracy": 0.5017123287671232
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 4,
+   "macro_f1": 0.5161592132364332,
+   "accuracy": 0.553082191780822
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.13341524210894262,
+   "accuracy": 0.2089041095890411
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.21120292434645815,
+   "accuracy": 0.3082191780821918
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.25533746721445555,
+   "accuracy": 0.3424657534246575
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.2911126742059519,
+   "accuracy": 0.3732876712328767
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.32619269525813144,
+   "accuracy": 0.4195205479452055
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "motion_blur",
+   "severity": 5,
+   "macro_f1": 0.3924674166889512,
+   "accuracy": 0.4315068493150685
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.5235165362013054,
+   "accuracy": 0.5136986301369864
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.6684153153357513,
+   "accuracy": 0.6678082191780822
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.5636866595656057,
+   "accuracy": 0.5154109589041096
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.9626135932892737,
+   "accuracy": 0.9623287671232876
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.9700289511855584,
+   "accuracy": 0.9691780821917808
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 1,
+   "macro_f1": 0.969787618151506,
+   "accuracy": 0.9691780821917808
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.33601381073069303,
+   "accuracy": 0.339041095890411
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.4218732308833511,
+   "accuracy": 0.4229452054794521
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.3129546348881413,
+   "accuracy": 0.3082191780821918
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.9116059086041245,
+   "accuracy": 0.9075342465753424
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.9252979947242606,
+   "accuracy": 0.9246575342465754
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 2,
+   "macro_f1": 0.9005559095287832,
+   "accuracy": 0.8972602739726028
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.17545936423535444,
+   "accuracy": 0.21232876712328766
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.21272429422568914,
+   "accuracy": 0.24143835616438356
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.15805583737297077,
+   "accuracy": 0.2071917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.7485076337420674,
+   "accuracy": 0.7465753424657534
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.8032557105620551,
+   "accuracy": 0.8013698630136986
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 3,
+   "macro_f1": 0.740614141588558,
+   "accuracy": 0.7345890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.0721358801039873,
+   "accuracy": 0.11815068493150685
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.09805806965695917,
+   "accuracy": 0.14897260273972604
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.02860768635158879,
+   "accuracy": 0.0821917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.5632992204570926,
+   "accuracy": 0.589041095890411
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.6222461986398058,
+   "accuracy": 0.6284246575342466
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 4,
+   "macro_f1": 0.5628890590230365,
+   "accuracy": 0.5582191780821918
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.02834767719055393,
+   "accuracy": 0.07363013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.0380446832860626,
+   "accuracy": 0.09075342465753425
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.008510928961748633,
+   "accuracy": 0.04280821917808219
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.3448421593386772,
+   "accuracy": 0.3835616438356164
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.3643357336755146,
+   "accuracy": 0.3904109589041096
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "sensor_noise",
+   "severity": 5,
+   "macro_f1": 0.3374517639785413,
+   "accuracy": 0.3595890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.973076761748541,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.9674819922442945,
+   "accuracy": 0.9674657534246576
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.973133229829718,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.9611000603320538,
+   "accuracy": 0.9606164383561644
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.9768117575348485,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 1,
+   "macro_f1": 0.9680094806188692,
+   "accuracy": 0.9674657534246576
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.927439805153401,
+   "accuracy": 0.9246575342465754
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.9338927046184312,
+   "accuracy": 0.9332191780821918
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.9248225386719443,
+   "accuracy": 0.922945205479452
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.9634981310575496,
+   "accuracy": 0.9623287671232876
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.9701142291199307,
+   "accuracy": 0.9691780821917808
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 2,
+   "macro_f1": 0.9572669300406595,
+   "accuracy": 0.9554794520547946
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.8641660098566538,
+   "accuracy": 0.8613013698630136
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.8755757431075916,
+   "accuracy": 0.8715753424657534
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.8452165043654847,
+   "accuracy": 0.8356164383561644
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.9506186181989957,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.9419421938565816,
+   "accuracy": 0.9417808219178082
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 3,
+   "macro_f1": 0.9504664016165866,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.6495627910154371,
+   "accuracy": 0.636986301369863
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.6829518623174116,
+   "accuracy": 0.6815068493150684
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.6588515151210139,
+   "accuracy": 0.6472602739726028
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.885994544083266,
+   "accuracy": 0.8818493150684932
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.8883410884641082,
+   "accuracy": 0.886986301369863
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 4,
+   "macro_f1": 0.8864642173814854,
+   "accuracy": 0.8886986301369864
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.3160469119851862,
+   "accuracy": 0.3613013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.3553104106467069,
+   "accuracy": 0.410958904109589
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.38007138883350133,
+   "accuracy": 0.4229452054794521
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.7479923489857486,
+   "accuracy": 0.7345890410958904
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.6956051521550465,
+   "accuracy": 0.7071917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "jpeg",
+   "severity": 5,
+   "macro_f1": 0.697832769665056,
+   "accuracy": 0.6917808219178082
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9555844743925738,
+   "accuracy": 0.9554794520547946
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9478180850460944,
+   "accuracy": 0.9486301369863014
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9549425953146934,
+   "accuracy": 0.9554794520547946
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9489010467803689,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9412382556983858,
+   "accuracy": 0.9434931506849316
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 1,
+   "macro_f1": 0.9502172645247514,
+   "accuracy": 0.9503424657534246
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.816483637470414,
+   "accuracy": 0.8202054794520548
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.8329308199095765,
+   "accuracy": 0.8304794520547946
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.8317317823283887,
+   "accuracy": 0.8356164383561644
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.7878014885293548,
+   "accuracy": 0.7893835616438356
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.7961458567042438,
+   "accuracy": 0.8047945205479452
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 2,
+   "macro_f1": 0.8339068954351998,
+   "accuracy": 0.8407534246575342
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.5378773411708697,
+   "accuracy": 0.6164383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.6558442622794146,
+   "accuracy": 0.6592465753424658
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.6893282780187371,
+   "accuracy": 0.7054794520547946
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.5240051041985913,
+   "accuracy": 0.553082191780822
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.5930671292552898,
+   "accuracy": 0.6438356164383562
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 3,
+   "macro_f1": 0.6482123563270973,
+   "accuracy": 0.672945205479452
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.3003092216587454,
+   "accuracy": 0.3613013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.3645064570177437,
+   "accuracy": 0.3955479452054795
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.3138518198987826,
+   "accuracy": 0.386986301369863
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.2560198655490083,
+   "accuracy": 0.3527397260273973
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.35159361900556907,
+   "accuracy": 0.4332191780821918
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 4,
+   "macro_f1": 0.3819965881325837,
+   "accuracy": 0.4383561643835616
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.13952721971297824,
+   "accuracy": 0.20376712328767124
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.17398878150407357,
+   "accuracy": 0.22945205479452055
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.15813805230486358,
+   "accuracy": 0.2191780821917808
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.16496499919180385,
+   "accuracy": 0.2705479452054795
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.2877898901364903,
+   "accuracy": 0.3681506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "low_resolution",
+   "severity": 5,
+   "macro_f1": 0.2759487848545643,
+   "accuracy": 0.3613013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9933704112131746,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9933307277823762,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9927932288321788,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9856309387483069,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9866999964063322,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 1,
+   "macro_f1": 0.9855918520633076,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.9899906137547865,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.9933317896470104,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.991126301708149,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.9756121456743149,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.9867193083669156,
+   "accuracy": 0.9863013698630136
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 2,
+   "macro_f1": 0.9789654685322662,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.981482355503338,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.9916421626620248,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.9911268226228752,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.9660294235255947,
+   "accuracy": 0.9657534246575342
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.9750059717555614,
+   "accuracy": 0.9743150684931506
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 3,
+   "macro_f1": 0.9775569707340427,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9742319922401712,
+   "accuracy": 0.9743150684931506
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9849485441192415,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9810376851218138,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9593643348562131,
+   "accuracy": 0.958904109589041
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9547345469276401,
+   "accuracy": 0.9537671232876712
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 4,
+   "macro_f1": 0.9655300042611874,
+   "accuracy": 0.9657534246575342
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9519753136460186,
+   "accuracy": 0.952054794520548
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9464095368754495,
+   "accuracy": 0.9452054794520548
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9623978983791851,
+   "accuracy": 0.9623287671232876
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9142738531038239,
+   "accuracy": 0.9143835616438356
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9143378853517192,
+   "accuracy": 0.9143835616438356
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "zoom_out",
+   "severity": 5,
+   "macro_f1": 0.9306386004251919,
+   "accuracy": 0.9315068493150684
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.9899712650561678,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.9932866087509153,
+   "accuracy": 0.9931506849315068
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.9911482001618335,
+   "accuracy": 0.9914383561643836
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.979479217090084,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.9834233505680475,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 1,
+   "macro_f1": 0.9827611588472996,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9944817939525301,
+   "accuracy": 0.9948630136986302
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9894747528009106,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9889546594063077,
+   "accuracy": 0.9897260273972602
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9805564101208055,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9828202045131628,
+   "accuracy": 0.9828767123287672
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 2,
+   "macro_f1": 0.9833741273645114,
+   "accuracy": 0.9845890410958904
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.9794494407316362,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.9877684027034453,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.9877684027034455,
+   "accuracy": 0.988013698630137
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.9760806685525251,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.9766958911482526,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 3,
+   "macro_f1": 0.977255883462631,
+   "accuracy": 0.9777397260273972
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.9760451930463827,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.980064502499386,
+   "accuracy": 0.9811643835616438
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.9783677863484327,
+   "accuracy": 0.9794520547945206
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.95770114893838,
+   "accuracy": 0.9571917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.9652398428919936,
+   "accuracy": 0.9657534246575342
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 4,
+   "macro_f1": 0.9590563952079042,
+   "accuracy": 0.958904109589041
+  },
+  {
+   "run_id": "A-LR-resnet50-s41-lr3e-4",
+   "model": "resnet50",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.9762467969875718,
+   "accuracy": 0.976027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s42-lr3e-4",
+   "model": "resnet50",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.9733976456461332,
+   "accuracy": 0.9726027397260274
+  },
+  {
+   "run_id": "A-LR-resnet50-s43-lr3e-4",
+   "model": "resnet50",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.957130840428103,
+   "accuracy": 0.9571917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s41-lr3e-5",
+   "model": "vit_small",
+   "seed": 41,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.9481186952976921,
+   "accuracy": 0.946917808219178
+  },
+  {
+   "run_id": "A-LR-vit_small-s42-lr3e-5",
+   "model": "vit_small",
+   "seed": 42,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.9461562646395737,
+   "accuracy": 0.9452054794520548
+  },
+  {
+   "run_id": "A-LR-vit_small-s43-lr3e-5",
+   "model": "vit_small",
+   "seed": 43,
+   "corruption": "cut_off",
+   "severity": 5,
+   "macro_f1": 0.9499939067731444,
+   "accuracy": 0.9486301369863014
+  }
+ ]
+}
