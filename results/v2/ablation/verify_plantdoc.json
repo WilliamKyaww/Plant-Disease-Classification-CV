@@ -1,0 +1,11 @@
+{
+  "dataset": "plantdoc",
+  "root": "/tmp/pdd/external/plantdoc",
+  "manifest": "manifests/external/plantdoc/v1/images.csv",
+  "manifest_sha256": "aae5e30e3b4174d2ab5c304fbabefec4c12406f1a0828be937c9cd3dbf0a6813",
+  "expected": 1023,
+  "ok": 1023,
+  "missing": [],
+  "changed": [],
+  "passed": true
+}

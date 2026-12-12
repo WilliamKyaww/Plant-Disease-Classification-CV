@@ -1,0 +1,121 @@
+{
+ "n_resamples": 10000,
+ "datasets": {
+  "plantdoc": {
+   "classes": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    14
+   ],
+   "n_external": 1015,
+   "models": {
+    "resnet50": {
+     "external_b": 0.24328478345076485,
+     "external_a": 0.21319307836766543,
+     "external_change": -0.030091705083099413,
+     "external_change_ci": [
+      -0.05123741714575855,
+      -0.008554962157440348
+     ],
+     "gap_b": 0.7420512656060045,
+     "gap_a": 0.7780435552540147,
+     "gap_change": 0.035992289648010156,
+     "gap_change_ci": [
+      0.014431804981165612,
+      0.05766886787643445
+     ],
+     "p_raw": 0.0052,
+     "p_holm": 0.0156
+    },
+    "vit_small": {
+     "external_b": 0.2465192741688024,
+     "external_a": 0.22640568523111126,
+     "external_change": -0.020113588937691135,
+     "external_change_ci": [
+      -0.03895707711403596,
+      -0.0010048560723879094
+     ],
+     "gap_b": 0.7395097686463928,
+     "gap_a": 0.7642006178403464,
+     "gap_change": 0.02469084919395359,
+     "gap_change_ci": [
+      0.00534998650411937,
+      0.04384816641145768
+     ],
+     "p_raw": 0.0366,
+     "p_holm": 0.0732
+    }
+   }
+  },
+  "field_pv": {
+   "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_external": 221,
+   "models": {
+    "resnet50": {
+     "external_b": 0.32511385618152017,
+     "external_a": 0.45716105656428385,
+     "external_change": 0.13204720038276369,
+     "external_change_ci": [
+      0.09162669864177486,
+      0.17313046691693243
+     ],
+     "gap_b": 0.6507336616715202,
+     "gap_a": 0.5329822062832255,
+     "gap_change": -0.11775145538829479,
+     "gap_change_ci": [
+      -0.15906914247539547,
+      -0.07689247612789463
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0
+    },
+    "vit_small": {
+     "external_b": 0.3971054230078221,
+     "external_a": 0.38828980216005915,
+     "external_change": -0.00881562084776294,
+     "external_change_ci": [
+      -0.05535124954069454,
+      0.03865511810378498
+     ],
+     "gap_b": 0.5829640316073845,
+     "gap_a": 0.600408439198782,
+     "gap_change": 0.017444407591397426,
+     "gap_change_ci": [
+      -0.030045208852342253,
+      0.06421904676745195
+     ],
+     "p_raw": 0.7088,
+     "p_holm": 0.7088
+    }
+   }
+  }
+ },
+ "note": "Positive external_change: the higher rung scores better on the external set. Negative gap_change: the gap narrowed. p is for external_change, Holm across all.",
+ "a": "A-LR",
+ "b": "A-BR"
+}
