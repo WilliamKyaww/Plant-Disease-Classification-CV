@@ -151,6 +151,11 @@ remaining quota, and runs across the weekly reset. Kaggle charges session time,
 not GPU time: two GPUs for one hour cost one hour, as the match between
 Kaggle's figure and the summed session lengths shows.
 
+The quota reset at about 00:00 on 12 December while version 7 was running; at
+00:03 Kaggle showed 30 h of 30 available and the next reset in 167 h 47 m
+(about 23:50 on Saturday 18 December). The session kept running across the
+reset. Weekly reset: about midnight between Friday and Saturday, UK time.
+
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
 the next weekly quota. The command-line tool does not show when the quota
