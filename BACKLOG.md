@@ -47,6 +47,11 @@ Intentional compromises with an observable cost.
 Candidates for phase 07 are listed in
 [phase-07-optional-extensions.md](docs/checklists/phase-07-optional-extensions.md).
 
+- [ ] Extend the component ablation (A-BR, A-LR) to ConvNeXt-Tiny and Swin-Tiny:
+      12 runs, about 8 Kaggle hours. Optional (owner, 2026-12-12); the planned
+      ablation (DEC-011) covers ResNet50 and ViT-Small. If run, use the frozen
+      recipe and code of run AB-1 and report the results whatever they show.
+
 ## Icebox
 
 Not planned. Promote only with a decision in `DECISIONS.md`.
