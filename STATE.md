@@ -2,7 +2,7 @@
 
 ## Current phase
 
-- **Repository:** Plant Disease Detection CV (dissertation)
+- **Repository:** Plant-Disease-Classification-CV (dissertation; the local folder keeps its old name, Plant Disease Detection CV)
 - **Project stage:** Protocol v2
 - **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
   (Phase 01 left open: 1.14 minimum class support; potato sets deferred past January)
