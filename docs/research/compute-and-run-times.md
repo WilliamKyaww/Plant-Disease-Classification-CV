@@ -104,6 +104,13 @@ well under a minute per run.
 - Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes): about 20 minutes each, of
   which most is testing 12 checkpoints on 12 corruptions at 5 strengths.
 
+### Ablation runs AB-1 (kernel version 7, 12 runs)
+
+- Session 17:41 on 11 December to 01:54 on 12 December: **8.1 hours** for
+  **15.1 hours of training**. A-BR runs 78 to 81 minutes, A-LR runs 69 to 73
+  minutes (C2 runs, with both, took 95 to 103). Started with 6 h 22 m of quota
+  left and crossed the weekly reset without stopping.
+
 ### Stress test (kernel `pdd-stress-backgrounds`)
 
 - Version 1, 11 December: 52 minutes for 36 models on 5,810 composites plus
@@ -131,7 +138,7 @@ particular is unmeasured, so those rows could be higher.
 | C2 first attempt (failed at setup) | 0 | none | 0.45 hours (measured) | Failed |
 | C2 leaf-aware augmentation | 12 | 19.7 hours (measured) | 10.2 hours (measured) | Done |
 | C3 feature-level methods (uses the C2 augmentation) | 12 | about 20 hours | about 10 hours | Phase 05 |
-| Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | about 15 hours | about 8 hours | Phase 05 |
+| Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | 15.1 hours (measured) | 8.1 hours (measured) | Done |
 | **Total** | **79** | **about 75 hours** | **about 40 hours** | |
 
 ### Weekly quota used (week of 7 December 2026)

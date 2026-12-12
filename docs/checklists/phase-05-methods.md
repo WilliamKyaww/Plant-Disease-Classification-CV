@@ -1,7 +1,7 @@
 # Phase 05: Methods (C1 to C3)
 
 **Status:** In progress (C1 complete 2026-12-10; C2 complete 2026-12-11;
-ablation and C3 next).
+ablation complete 2026-12-12; C3 next).
 
 ## Objective
 
@@ -60,8 +60,9 @@ Phase 03 complete (C0 is the bottom rung).
       `results/v2/c1/`.
 - [x] **5.11** C2: C1 plus background replacement and leaf resizing (12 runs).
       Evidence: run C2-1 in `EVIDENCE.md`; `results/v2/c2/`.
-- [ ] **5.12** Ablation on ResNet50 and ViT-Small: background replacement only;
-      leaf resizing only (12 runs).
+- [x] **5.12** Ablation on ResNet50 and ViT-Small: background replacement only;
+      leaf resizing only (12 runs). Evidence: run AB-1 in `EVIDENCE.md`;
+      `results/v2/ablation/`.
 - [ ] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
 - [ ] **5.14** *(optional)* Species head only and orthogonal constraint only on
       ResNet50 and ViT-Small (12 runs).

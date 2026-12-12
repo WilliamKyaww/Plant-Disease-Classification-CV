@@ -134,6 +134,37 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   weakened. The gains on other classes roughly cancel the losses.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### AB-1: component ablation (A-BR, A-LR), 2026-12-12
+- Kernel `pdd-train-v2` version 7, code `96ce187`, 2 × T4; ResNet50 (3e-4)
+  and ViT-Small (3e-5), seeds 41 to 43, 20 epochs. A-BR = C1 + background
+  replacement only; A-LR = C1 + leaf resizing only. Session 17:41 on
+  11 December to 01:54 on 12 December (29,263 s = 8.1 hours; crossed the
+  weekly quota reset) for 15.1 hours of training. 12 runs complete, no
+  resumes. Checkpoints in private dataset `pdd-ablation-checkpoints`.
+  Artefacts: `results/v2/ablation/`.
+- Macro-F1 (seed means; DEC-014, support 5, full space):
+
+| Model, set | C1 | A-BR | A-LR | C2 |
+| --- | --- | --- | --- | --- |
+| ResNet50, PlantDoc | 0.162 | 0.243 | 0.213 | 0.301 |
+| ViT-Small, PlantDoc | 0.212 | 0.247 | 0.226 | 0.270 |
+| ResNet50, Field-PV | 0.284 | 0.325 | 0.457 | 0.511 |
+| ViT-Small, Field-PV | 0.300 | 0.397 | 0.388 | 0.493 |
+
+- Paired changes, 95% bootstrap intervals (10,000 resamples; Holm across the
+  4 tests of each comparison file, not across files):
+  - Against C1, every change is positive and significant except ViT-Small
+    A-LR on PlantDoc (+0.014 [−0.001, +0.029], p = 0.065).
+  - C2 beats each component alone in all 8 cases (+0.023 to +0.186, all
+    p ≤ 0.004): both components contribute.
+  - A-LR against A-BR: on PlantDoc background replacement is ahead (ResNet50
+    −0.030, p = 0.016; ViT-Small −0.020, p = 0.073); on Field-PV leaf resizing
+    is far ahead for ResNet50 (+0.132, p < 0.001) and level for ViT-Small
+    (−0.009, p = 0.71).
+  - The two single-component gains add up roughly to the C2 gain (sum of
+    gains over C1 against C2 gain: ResNet50 PlantDoc 0.132 / 0.139, Field-PV
+    0.214 / 0.227; ViT-Small 0.048 / 0.057 and 0.187 / 0.194).
+- PlantVillage test macro-F1: A-BR 0.976–0.986, A-LR 0.989–0.991.
 ### S-BG1: similar-colour background stress test, 2026-12-11
 - Kernel `pdd-stress-backgrounds` version 1, code `de8b2e6`; checkpoints from
   `pdd-c{0,1,2}-checkpoints` (36 runs, hashes checked); rules in

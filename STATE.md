@@ -23,12 +23,16 @@ version 6, 10.2-hour session): every model gains significantly on both
 external sets over C1 (PlantDoc +0.06 to +0.14 macro-F1, Field-PV +0.17 to
 +0.23). Tier A robustness test of C2 done (run R-C2). Similar-colour
 stress test done (run S-BG1): C0 and C1 lose 25 to 47 points on unseen
-backgrounds, most on similar colours; C2 loses 1 to 2. Next: ablation and C3
-in the next weekly quota (about 6 hours of this week's 30 remain). Waiting on the owner: DEC-015 (real-world testing in winter), raised
+backgrounds, most on similar colours; C2 loses 1 to 2. Component ablation done (run AB-1): each part helps alone,
+C2 beats both, and the gains roughly add up; background replacement matters
+more on PlantDoc, leaf resizing more on Field-PV. Robustness test of the
+ablation models running (`pdd-robustness` version 4). Next: C3 design note
+(5.01) and code, then the C3 runs. Quota resets about midnight between Friday
+and Saturday (UK). Waiting on the owner: DEC-015 (real-world testing in winter), raised
 by the supervisor's mark guide on 10 December.
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1,
-C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1.
+C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1, ablation AB-1.
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
