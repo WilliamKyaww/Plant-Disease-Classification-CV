@@ -139,6 +139,13 @@ These override convenience.
 - When he asks for something to be "written down" without saying where, put it
   in both: the plain-language version in his notes, the research record in the
   repo docs.
+- **Chat replies:** he often asks several things in one message. Answer each
+  topic in its own section, separated by a `---` line, in the order he asked.
+- **Names that stay as they are** (owner, 2026-12-12): the local folder keeps
+  its old name, `Plant Disease Detection CV`, and the Kaggle kernels and
+  datasets keep the `pdd-` prefix (from the old title). Do not rename them.
+  The project is classification; "detection" appears only in published paper
+  titles and where it means object detection.
 
 ### Owner's notes outside the repository
 

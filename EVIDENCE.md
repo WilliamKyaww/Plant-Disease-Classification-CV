@@ -147,6 +147,17 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   prediction recorded under R-C2 before this run. It supports, but does not
   prove, the proposed mechanism (rescaling softens training images); greater
   scale variety alone would give the same pattern.
+- A-BR against C1 is unchanged within seed noise (ResNet50 0.723 → 0.720,
+  seed SD 0.006 to 0.012; ViT-Small 0.782 → 0.776, SD 0.007 to 0.010). Expected:
+  the corruptions keep the PlantVillage background and alter lighting, camera
+  quality and framing, none of which background replacement simulates.
+  Proposed, untested reason for the slight dip: A-BR trains 30% of images on
+  other backgrounds, and its clean PlantVillage score is also slightly lower
+  (ResNet50 0.978 → 0.973, ViT-Small 0.988 → 0.979); the corrupted average
+  follows the clean score.
+- Only ResNet50 and ViT-Small were in the ablation (DEC-011: one CNN and one
+  transformer, to fit the compute budget); ConvNeXt-Tiny and Swin-Tiny have no
+  A-BR or A-LR runs.
 - Artefacts: `results/v2/robustness/ablation/`.
 ### AB-1: component ablation (A-BR, A-LR), 2026-12-12
 - Kernel `pdd-train-v2` version 7, code `96ce187`, 2 × T4; ResNet50 (3e-4)

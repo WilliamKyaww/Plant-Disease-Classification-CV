@@ -21,11 +21,14 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Design (before any code)
 
-- [ ] **5.01** Design note with exact definitions for each method and
+- [~] **5.01** Design note with exact definitions for each method and
       architecture, every difference from the paper and from its released code,
       and the fixed hyperparameters taken from the paper. Agreed by the owner.
       It must state, for the transformers, which features feed the species head
       and how the orthogonal constraint is computed on signed token features.
+  - Remaining: C2 part done (`docs/research/c2-design.md`); C3 part drafted
+    (`docs/research/c3-design.md`, 2026-12-12), awaiting the owner's agreement and
+    an independent review.
 
 ### Assets
 
