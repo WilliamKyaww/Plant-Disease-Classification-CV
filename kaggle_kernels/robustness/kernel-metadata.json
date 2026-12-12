@@ -10,8 +10,8 @@
   "enable_internet": true,
   "docker_image_pinning_type": "original",
   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
-  "dataset_sources": ["williamkyaww/pdd-plantvillage-15class", "williamkyaww/pdd-c0-checkpoints"],
+  "dataset_sources": ["williamkyaww/pdd-plantvillage-15class", "williamkyaww/pdd-ablation-checkpoints"],
   "competition_sources": [],
-  "kernel_sources": ["williamkyaww/pdd-train-v2"],
+  "kernel_sources": [],
   "model_sources": []
 }
