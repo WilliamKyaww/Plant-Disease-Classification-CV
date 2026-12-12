@@ -9,5 +9,10 @@ Name files `YYYY-MM-DD-scope-reviewer.md`. Each review states the reviewer (and
 model, if an AI), the date, the scope, the evidence examined, each finding with
 its severity, a verdict, and how each finding was resolved.
 
-There are no protocol-v2 reviews yet. The March 2026 review of the v1 phase 1
-gate is in `docs/history/reviews/`.
+Protocol-v2 reviews:
+
+- `2026-12-12-c3-design-astra.md`: the C3 design note (task 5.01), by Astra
+  6.3 (OpenAI, Codex extension); 12 findings; resolution by the author;
+  decisions pending with the owner.
+
+The March 2026 review of the v1 phase 1 gate is in `docs/history/reviews/`.
