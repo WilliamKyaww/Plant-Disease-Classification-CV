@@ -181,7 +181,13 @@ After every Kaggle launch, start a watcher with `tools/start_watch.ps1` so the
 owner gets a pop-up when the run ends, and tell the owner the kernel's web
 address and version. Log every Kaggle session, including failed ones, with its
 start and end times, training time and quota used in
-`docs/research/compute-and-run-times.md` (and its copy in the owner's notes). Reuse and improve these scripts instead of writing
+`docs/research/compute-and-run-times.md` (and its copy in the owner's notes).
+Kaggle's weekly GPU quota resets at about midnight between Friday and
+Saturday, UK time (observed 12 December 2026; the settings page shows the
+exact countdown). A session still running at the reset carries on and uses the
+new week's quota, so a long run may be started late in the week if it is
+still running when the old hours run out. Quota is charged per session, not
+per GPU. Reuse and improve these scripts instead of writing
 one-off copies.
 
 ### Checklists
