@@ -33,14 +33,16 @@ CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kag
 NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
 
 # Component ablation (task 5.12; DEC-011): background replacement only (A-BR)
-# and leaf resizing only (A-LR) on ResNet50 and ViT-Small, 20 epochs, learning
+# and leaf resizing only (A-LR), 20 epochs, learning
 # rates fixed by the check. One model per GPU lane. Needs masks and backgrounds.
+# Version 7 ran ResNet50 and ViT-Small; this queue extends it to ConvNeXt-Tiny
+# and Swin-Tiny (owner, 2026-12-12) with the same code commit.
 _ABL = ["--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
 LANES = [
-    [["--models", "resnet50", "--lr", "3e-4", "--condition", "A-BR", *_ABL],
-     ["--models", "resnet50", "--lr", "3e-4", "--condition", "A-LR", *_ABL]],
-    [["--models", "vit_small", "--lr", "3e-5", "--condition", "A-BR", *_ABL],
-     ["--models", "vit_small", "--lr", "3e-5", "--condition", "A-LR", *_ABL]],
+    [["--models", "convnext_tiny", "--lr", "1e-4", "--condition", "A-BR", *_ABL],
+     ["--models", "convnext_tiny", "--lr", "1e-4", "--condition", "A-LR", *_ABL]],
+    [["--models", "swin_tiny", "--lr", "1e-4", "--condition", "A-BR", *_ABL],
+     ["--models", "swin_tiny", "--lr", "1e-4", "--condition", "A-LR", *_ABL]],
 ]
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
