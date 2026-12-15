@@ -443,7 +443,7 @@ models at C0 to C2 are kept.
 
 Measured run times from phase 03 put the total above what the free quota allows
 before the end of February 2027.
-### Amendment (2026-12-12, owner): component ablation on all four models
+### Amendment (2026-12-15, owner): component ablation on all four models
 The component ablation (A-BR, A-LR) is extended to ConvNeXt-Tiny and Swin-Tiny
 (12 more runs, training kernel version 8, same code commit `96ce187` and recipe
 as run AB-1), with the same robustness test of the new models. Reason: compute

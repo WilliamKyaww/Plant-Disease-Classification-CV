@@ -27,7 +27,7 @@ backgrounds, most on similar colours; C2 loses 1 to 2. Component ablation done (
 C2 beats both, and the gains roughly add up; background replacement matters
 more on PlantDoc, leaf resizing more on Field-PV. Robustness test of the
 ablation models done (run R-AB). Ablation being extended to ConvNeXt-Tiny and
-Swin-Tiny (task 5.23; training kernel version 8, launched 15:33 on 12 December). Next: the owner's decisions on the C3 design after Astra's review
+Swin-Tiny (task 5.23; training kernel version 8, launched 15:33 on 15 December). Next: the owner's decisions on the C3 design after Astra's review
 (`docs/reviews/2026-12-12-c3-design-astra.md`), then C3 code and runs. Quota resets about midnight between Friday
 and Saturday (UK). Waiting on the owner: DEC-015 (real-world testing in winter), raised
 by the supervisor's mark guide on 10 December.

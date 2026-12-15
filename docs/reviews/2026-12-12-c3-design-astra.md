@@ -103,7 +103,7 @@ inspired by" theirs, which weakens the replication claim.
    example). 2048 vectors in a 49-dimensional space cannot all be orthogonal:
    the Welch bound puts the lowest possible largest |cosine| at about 0.14 and
    the lowest possible mean squared cosine at about 0.020 (ConvNeXt-Tiny and
-   Swin-Tiny 0.019, ViT-Small 0.0025). *Correction (same day):* an earlier
+   Swin-Tiny 0.019, ViT-Small 0.0025). *Correction (15 December):* an earlier
    version of this paragraph said the maximum "will sit near 1 for every
    image". That does not follow from the geometry; the bound is 0.14. That the
    maximum stays high in practice, because some pair among millions is close
@@ -132,7 +132,7 @@ advance.
 2. Drop the external species-head reading; report its PlantVillage
    validation crop accuracy instead (recommended).
 3. Task 5.14 rule, fixed before any C3 result: since the owner extended the C2
-   ablation to all four models (DEC-011 amendment, 2026-12-12), the options are
+   ablation to all four models (DEC-011 amendment, 2026-12-15), the options are
    (a) ResNet50 and ViT-Small, (b) all four models, each whatever C3 shows, or
    (c) not at all. (b) recommended for symmetry with the C2 ablation.
 4. Accept the remaining findings as implementation requirements.

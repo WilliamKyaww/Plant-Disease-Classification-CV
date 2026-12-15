@@ -113,7 +113,7 @@ well under a minute per run.
 
 ### Ablation extension (kernel version 8, 12 runs)
 
-- ConvNeXt-Tiny and Swin-Tiny, A-BR and A-LR, launched 15:33 on 12 December.
+- ConvNeXt-Tiny and Swin-Tiny, A-BR and A-LR, launched 15:33 on 15 December.
   Estimate 8 to 9 hours (version 7 took 8.1 hours for ResNet50 and ViT-Small).
 
 ### Stress test (kernel `pdd-stress-backgrounds`)
