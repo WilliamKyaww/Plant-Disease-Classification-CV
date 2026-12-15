@@ -111,6 +111,11 @@ well under a minute per run.
   minutes (C2 runs, with both, took 95 to 103). Started with 6 h 22 m of quota
   left and crossed the weekly reset without stopping.
 
+### Ablation extension (kernel version 8, 12 runs)
+
+- ConvNeXt-Tiny and Swin-Tiny, A-BR and A-LR, launched 15:33 on 12 December.
+  Estimate 8 to 9 hours (version 7 took 8.1 hours for ResNet50 and ViT-Small).
+
 ### Stress test (kernel `pdd-stress-backgrounds`)
 
 - Version 1, 11 December: 52 minutes for 36 models on 5,810 composites plus

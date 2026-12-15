@@ -97,14 +97,18 @@ inspired by" theirs, which weakens the replication claim.
 
 **For the mean squared cosine.**
 
-1. **The maximum is nearly inert in this setting.** ResNet50 has 2048
-   channels over 49 positions; 2048 non-negative vectors in a 49-dimensional
-   space cannot be near-orthogonal, so the largest similarity will sit near
-   1 for every image. The loss is then almost constant, and its gradient
-   reaches one pair of channels per image, scaled by how far that pair is
-   from identical (zero for exact duplicates, as Astra's example shows).
-   ConvNeXt-Tiny and Swin-Tiny (768 over 49) and ViT-Small (384 over 196) are
-   in the same position. A null C3 result would then say more about the
+1. **The maximum acts on very little.** It passes a gradient to one pair of
+   channels per image, out of about 2.1 million pairs for ResNet50 (2048
+   channels), and that gradient vanishes when the pair is identical (Astra's
+   example). 2048 vectors in a 49-dimensional space cannot all be orthogonal:
+   the Welch bound puts the lowest possible largest |cosine| at about 0.14 and
+   the lowest possible mean squared cosine at about 0.020 (ConvNeXt-Tiny and
+   Swin-Tiny 0.019, ViT-Small 0.0025). *Correction (same day):* an earlier
+   version of this paragraph said the maximum "will sit near 1 for every
+   image". That does not follow from the geometry; the bound is 0.14. That the
+   maximum stays high in practice, because some pair among millions is close
+   to a duplicate, is an expectation, unverified until the smoke run logs it.
+   A null C3 result under the maximum would still say more about the
    reduction than about the idea.
 2. **Neither version reproduces what produced the paper's numbers.** The
    released code computes the similarity between positions, not channels. If
@@ -127,7 +131,10 @@ advance.
 1. COC reduction: mean squared cosine (recommended) or the paper's maximum.
 2. Drop the external species-head reading; report its PlantVillage
    validation crop accuracy instead (recommended).
-3. Task 5.14 rule as in finding 7 (recommended).
+3. Task 5.14 rule, fixed before any C3 result: since the owner extended the C2
+   ablation to all four models (DEC-011 amendment, 2026-12-12), the options are
+   (a) ResNet50 and ViT-Small, (b) all four models, each whatever C3 shows, or
+   (c) not at all. (b) recommended for symmetry with the C2 ablation.
 4. Accept the remaining findings as implementation requirements.
 
 After his decisions: revise `docs/research/c3-design.md` (version 2),

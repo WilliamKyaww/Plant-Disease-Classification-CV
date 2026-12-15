@@ -443,6 +443,15 @@ models at C0 to C2 are kept.
 
 Measured run times from phase 03 put the total above what the free quota allows
 before the end of February 2027.
+### Amendment (2026-12-12, owner): component ablation on all four models
+The component ablation (A-BR, A-LR) is extended to ConvNeXt-Tiny and Swin-Tiny
+(12 more runs, training kernel version 8, same code commit `96ce187` and recipe
+as run AB-1), with the same robustness test of the new models. Reason: compute
+is ample (an 8-hour session; Kaggle's weekly quota resets on Friday nights), and
+four models let the ablation say whether the pattern holds for both models of
+each family rather than one. The extension was decided after the two-model
+results were seen; it adds models, not choices, and all 24 runs are reported
+whatever they show, with the analysis used for AB-1.
 
 ---
 
