@@ -38,9 +38,6 @@ Intentional compromises with an observable cost.
   53% (Field-PV) of predictions. Tests: Grad-CAM on background against leaf;
   accuracy on the PlantVillage test split by capture series; whether C2
   (background replacement) reduces the share. Assign to phase 06 (task 6.11).
-- How should the orthogonal constraint treat signed transformer features
-  (largest similarity or largest absolute similarity)? To be settled in the
-  phase 05 design note.
 
 ## Deferred
 

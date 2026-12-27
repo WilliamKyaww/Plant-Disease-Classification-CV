@@ -21,14 +21,15 @@ Phase 03 complete (C0 is the bottom rung).
 
 ### Design (before any code)
 
-- [~] **5.01** Design note with exact definitions for each method and
+- [x] **5.01** Design note with exact definitions for each method and
       architecture, every difference from the paper and from its released code,
       and the fixed hyperparameters taken from the paper. Agreed by the owner.
       It must state, for the transformers, which features feed the species head
       and how the orthogonal constraint is computed on signed token features.
-  - Remaining: C2 part done (`docs/research/c2-design.md`); C3 part drafted
-    (`docs/research/c3-design.md`, 2026-12-12), awaiting the owner's agreement and
-    an independent review.
+      Evidence: C2 in `docs/research/c2-design.md`; C3 in
+      `docs/research/c3-design.md` version 2, after the independent review
+      `docs/reviews/2026-12-12-c3-design-astra.md`; owner's decisions recorded as
+      DEC-016 (dated 15 December, recorded 27 December 2026), protocol section 8.
 
 ### Assets
 
@@ -70,8 +71,11 @@ Phase 03 complete (C0 is the bottom rung).
       robustness test of their ablation models (DEC-011 amendment, 2026-12-15).
       Launched as training kernel version 8.
 - [ ] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
-- [ ] **5.14** *(optional)* Species head only and orthogonal constraint only on
-      ResNet50 and ViT-Small (12 runs).
+- [ ] **5.14** Species head only and orthogonal constraint only, each on C2, on
+      all four models, seeds 41 to 43 (24 runs). Rule fixed before any C3 result
+      (DEC-016): run whatever C3 shows, as quota allows; still the first item
+      dropped if compute runs short. Changed on 27 December from "optional, on
+      ResNet50 and ViT-Small (12 runs)".
 
 ### Evaluation
 

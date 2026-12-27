@@ -452,6 +452,11 @@ four models let the ablation say whether the pattern holds for both models of
 each family rather than one. The extension was decided after the two-model
 results were seen; it adds models, not choices, and all 24 runs are reported
 whatever they show, with the analysis used for AB-1.
+### Amendment (DEC-016, owner): the optional feature-level ablation
+Species head only and orthogonal constraint only (task 5.14) are run on C2 on
+all four models (24 runs), whatever C3 shows, as quota allows. The rule was
+fixed before any C3 result. They are still the first item dropped if compute
+runs short.
 
 ---
 
@@ -627,3 +632,105 @@ C are new test sets with their own frozen manifests, used for evaluation only.
 Tier D brings app work into scope (currently in the icebox), limited to
 measurements. Ethics: permission for others' plants; no people in photographs;
 check the Ethical Awareness Form.
+
+---
+
+## DEC-016: C3 method definitions (species head and channel orthogonal constraint)
+
+- **Status:** Accepted (owner). His decisions are dated 15 December 2026 in his
+  message and were recorded on 27 December 2026. Both dates are before any C3
+  code, run or result.
+- **Detail:** `docs/research/c3-design.md` (version 2); review and resolution
+  in `docs/reviews/2026-12-12-c3-design-astra.md`; protocol section 8.
+
+### Context
+
+Gui et al. (2021) define the species classification task and the channel
+orthogonal constraint for ResNet50 only. Their released code differs from
+their text in the constraint (it compares spatial positions, not channels).
+The draft design (12 December) was reviewed by Astra 6.3, who found nine
+must-fix items. The author's resolution left four decisions to the owner. The
+owner accepted every recommendation.
+
+### Decision
+
+1. **Channels, not positions.** The orthogonal constraint compares the
+   channel maps of the last feature map, as in the paper's text (Eq. 1,
+   Fig. 6). The released code's position-wise matrix is recorded as a
+   difference in the source, not adopted.
+2. **Reduction: mean squared cosine.** For each image, channels whose
+   Euclidean norm is 1e-6 or less are left out. The rest are scaled to unit
+   length, and the loss is the mean squared cosine over all pairs of distinct
+   valid channels. An image with fewer than two valid channels contributes
+   zero, and the batch loss is the mean over images. The weight α = 0.1 comes
+   from the paper and is not tuned. This is an adaptation of the paper's
+   largest off-diagonal value. The reasons: the largest value passes a
+   gradient to one pair of channels per image (out of about 2.1 million for
+   ResNet50), and none when that pair is an exact duplicate; and the paper's
+   released code computes neither form. The paper's largest |cosine| is
+   computed every training batch without gradient and logged per epoch. It is
+   never trained on.
+3. **Species loss weighted by inverse crop frequency**, N / (3 × n_crop) from
+   the training split only: pepper 2.773, potato 3.175, tomato 0.430
+   (14,250 images; tomato 77.5%). This is an adaptation; the paper's species
+   loss is unweighted.
+4. **Layers.** The species head reads the output of the stage ending at
+   stride 16. The constraint reads the output of the last stage. Both are raw
+   outputs without intermediate normalisation, and ViT-Small's are patch
+   tokens only, without the class token. The layers: ResNet50 `layer3` and
+   `layer4`; ConvNeXt-Tiny `stages.2` and `stages.3`; Swin-Tiny `layers.2` and
+   `layers.3`; ViT-Small block 10 of 12 (`blocks.9`) and `blocks.11`. The
+   choice for ViT-Small is by depth alone: the other three models end their
+   third stage at 81 to 83% of their depth, and block 10 of 12 is at 83%.
+5. **Task 5.14 fixed now.** Species head only and constraint only, each added
+   to C2, on all four models with seeds 41 to 43 (24 runs). They are run
+   whatever C3 shows, as quota allows. This amends DEC-011, where the single
+   parts were optional, on ResNet50 and ViT-Small only, and to be decided
+   after C3.
+6. **The species head is never run on PlantDoc or Field-PV.** Its crop
+   accuracy is reported on PlantVillage validation. Crop accuracy on the
+   external sets stays the one derived from the disease head
+   (`src/coarse_tasks.py`).
+7. **Astra's other findings are implementation requirements.** These are:
+   checkpoints the existing loaders read; the full C3 specification in the run
+   record, checked on resume; extra outputs in training only; C3 registered in
+   the runner, the transforms and the Kaggle entry; a missing background
+   manifest is an error; the hand-computed loss tests; and checks on output
+   hashes and seed completeness before scoring. The list is in
+   `c3-design.md` section 5.
+
+Everything else is as in C2: the disease loss, optimiser, learning rates,
+schedule, 20 epochs, batch 32, seeds and augmentation. There is no label
+smoothing, no backbone freezing and no added dropout.
+
+### Alternatives considered
+
+- **The paper's largest value.** It is the published definition, so it is the
+  more faithful replication. It was rejected because of its weak and stalling
+  gradient (answer 5 of the review), and because the released code did not
+  compute it either.
+- **Positions (the released code).** This does not match the method's name or
+  its text.
+- **An unweighted species loss.** This is closer to the paper. It was
+  rejected for consistency with the class-weighted disease loss, given that
+  77.5% of training images are tomato.
+- **ViT-Small block 9 (75% of depth), or including the class token.** Block 10
+  matches the other models' depth more closely, and the class token has no
+  image position.
+- **Deciding 5.14 after C3, or running it on two models only.** A decision
+  taken after the result would risk being driven by it. Four models match the
+  extended C2 ablation (DEC-011 amendment, 15 December).
+- **A species-head reading on the external sets.** This contradicts the rule
+  that evaluation uses the disease head only, and would add a test-set result
+  that could steer interpretation.
+
+### Consequences
+
+- C3 is Gui et al.'s two feature-level methods as adapted here, not an exact
+  reproduction. `c3-design.md` section 6 lists every difference.
+- C3 minus C2 identifies the joint effect of the two additions. Task 5.14
+  separates each part on C2. Interactions are not identified.
+- Cost: C3 is 12 runs (about 10 hours of session time). Task 5.14 is 24 runs
+  (about 20 hours, two sessions).
+- If compute runs short, DEC-011's order still applies: task 5.14 is dropped
+  first.

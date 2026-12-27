@@ -2,7 +2,7 @@
 
 ## Document status
 
-- **Last updated:** 2026-11-12
+- **Last updated:** 2026-12-27 (section 8: C3 definitions, DEC-016)
 - **Supersedes:** protocol v1 (the March 2026 benchmark), which stays on record
   in `EVIDENCE.md` and is not modified.
 
@@ -250,26 +250,51 @@ can be reported on its own.
 | C1 | Rotation up to 45°, random greyscale (p = 0.1), colour jitter (brightness, contrast, saturation 0.4; hue 0.2): the "basic data augmentation" of Gui et al., values from their released code | 12 |
 | C2 | Background replacement and leaf resizing | 12 |
 | C3 | Auxiliary species head and channel orthogonal constraint | 12 |
-| Ablation | Background replacement only; leaf resizing only (ResNet50, ViT-Small, on C1) | 12 |
-| Optional ablation | Species head only; orthogonal constraint only | 12 |
+| Ablation | Background replacement only; leaf resizing only, on C1 (ResNet50 and ViT-Small; ConvNeXt-Tiny and Swin-Tiny added by the DEC-011 amendment of 2026-12-15) | 24 |
+| Feature-level ablation (task 5.14) | Species head only; orthogonal constraint only, each on C2, all four models (DEC-016); run whatever C3 shows, as quota allows; dropped first if compute runs short | 24 |
 
 What each comparison identifies: C1 minus C0, the effect of ordinary
 augmentation; C2 minus C1, the joint effect of the two leaf-aware augmentations;
 C3 minus C2, what the feature-level methods add once those augmentations are
-present; the ablation, each augmentation alone on two models only. Interactions
-beyond these are not identified.
+present; the ablation, each augmentation alone; the feature-level ablation,
+each feature-level method alone on top of C2. Interactions beyond these are
+not identified.
 
-## 8. Method definitions (Proposed; design note required before C2 and C3)
+## 8. Method definitions (C2 Implemented; C3 Accepted 2026-12-15, DEC-016)
 
 Source: Gui et al. (2021), full text and released code read
-(`papers/gui2021-fpdr.md`).
+(`papers/gui2021-fpdr.md`). Design notes: `c2-design.md` and `c3-design.md`
+(version 2, after the independent review
+`../reviews/2026-12-12-c3-design-astra.md`).
 
 | Method | Paper | Released code | This study |
 | --- | --- | --- | --- |
 | Background replacement | Leaf mask from the segmented image by an HSV threshold and a morphological opening; paste onto one of 9 backgrounds; probability 0.3; segmented images are the training input | As the paper; backgrounds in the repository | Mask from the upstream segmented image with interior holes filled so dark lesions are kept; composite the **colour** image's leaf onto a background; backgrounds from a source independent of every test set; mask quality checked on a fixed sample |
 | Leaf resizing | Resize 0.5 to 2.0 times, paste on a 448×448 black canvas, crop a box of 0.3 to 1.0 of the input size, resize to 224 | `RandomResizedCrop(scale=(0.5, 1.0))`; the paste-and-crop class is commented out | Implement the paper's description; record that the released code differs |
-| Species head | Linear head on pooled third-stage features, cross-entropy, 14 species | As the paper | Same idea with 3 crops; the stage used for each transformer is a stated adaptation |
-| Orthogonal constraint | Cosine similarity between the C channel maps of the last feature map; loss is the largest off-diagonal value; weight 0.1 | Computes a 49×49 matrix over spatial positions, not C×C over channels | Follow the paper's equation. For transformers, the "channels" are embedding dimensions over patch tokens. Signed features need a stated choice between the largest similarity and the largest absolute similarity |
+| Species head | Linear head on pooled third-stage features, cross-entropy with label smoothing 0.1, 14 species, weight 1 (Eq. 2) | As the paper; dropout before the linear layer (the text puts it after) | One linear layer (PyTorch default initialisation, bias, no dropout) on the globally averaged raw output of the stage ending at stride 16, 3 crops, inverse-frequency crop weights from the training split, weight 1.0, no smoothing. Layers below |
+| Orthogonal constraint | Cosine similarity between the C channel maps of the last feature map; loss is the largest off-diagonal value (Eq. 1); weight 0.1 (section 3.1) | Computes a 49×49 matrix over spatial positions, not C×C over channels | Channels, as the text. Per image: channels with norm ≤ 1e-6 left out, the rest unit length; **mean squared cosine** over distinct valid pairs (an adaptation, DEC-016); images with fewer than two valid channels give 0; batch mean over images; weight 0.1, not tuned; float32 outside mixed precision. The paper's largest \|cosine\| is logged every epoch, never trained on |
+
+**C3 layers (DEC-016).** Raw outputs, intermediate normalisation off; for
+ViT-Small, patch tokens only (no class token) for both additions. The disease
+head receives the model's usual final features unchanged.
+
+| Model | Species head input | Constraint input (channels × positions) |
+| --- | --- | --- |
+| ResNet50 | `layer3`, 1024 × 14 × 14 | `layer4`, 2048 × 49 |
+| ConvNeXt-Tiny | `stages.2`, 384 × 14 × 14 | `stages.3`, 768 × 49 |
+| Swin-Tiny | `layers.2`, 384 × 14 × 14 | `layers.3`, 768 × 49 |
+| ViT-Small/16 | block 10 of 12 (`blocks.9`), 384 × 196 | `blocks.11`, 384 × 196 |
+
+**C3 total loss:** L = L_disease + 1.0 · L_species + 0.1 · L_orthogonal. The
+disease loss, optimiser, learning rates, schedule, epochs, batch size, seeds
+and augmentation are those of C2. Label smoothing, backbone freezing and
+dropout are not added, so that C2 to C3 changes only the two methods.
+
+**C3 evaluation.** The disease head only, through the same paths as C0 to C2.
+The saved final checkpoint is the plain 15-class model. The species head is
+run on PlantVillage validation only (crop accuracy and per-crop recall) and
+never on an external test set. External crop accuracy is the one derived
+from the disease head.
 
 Auxiliary species classification is a second training objective. It is not a
 crop-first pipeline, and no model receives the crop identity at test time.

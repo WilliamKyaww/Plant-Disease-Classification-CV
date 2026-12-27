@@ -141,3 +141,26 @@ After his decisions: revise `docs/research/c3-design.md` (version 2),
 amend protocol section 8 and record the C3 definitions as a decision in
 `DECISIONS.md`, then implement with tests and a Kaggle smoke run before the
 12 C3 runs.
+
+### Owner's decisions (William Kyaw, 15 December 2026; recorded 27 December 2026)
+
+The owner accepted every recommendation, before any C3 code or result.
+Recorded as DEC-016.
+
+1. **Orthogonal constraint compares channels** (the paper's text), not
+   positions (its released code).
+2. **Reduction:** the mean squared cosine over valid channel pairs, per image,
+   then the batch mean; α = 0.1, not tuned. Recorded as an adaptation with
+   its reasons. The paper's largest |cosine| is computed and logged every
+   epoch without being trained on.
+3. **Species loss** weighted by inverse crop frequency (training split only).
+4. **ViT-Small:** species head on block 10 of 12; patch tokens only, no class
+   token, for both additions.
+5. **Task 5.14** is fixed now, before any C3 result: species head only and
+   constraint only, each on C2, on all four models with 3 seeds (24 runs),
+   whatever C3 shows, as quota allows. This is option (b) above.
+6. **The species head is never run on PlantDoc or Field-PV.** Its crop accuracy
+   is reported on PlantVillage validation; the existing disease-derived crop
+   accuracy is kept for the external sets.
+7. **Astra's other findings are accepted as implementation requirements.** How
+   each is met is listed in `docs/research/c3-design.md` section 5.
