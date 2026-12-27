@@ -58,6 +58,7 @@ def load_runs(folder: str, condition: str) -> list[dict]:
         outputs = {}
         for name in ("pv_test", *EXTERNAL):
             npz = os.path.join(os.path.dirname(path), "outputs", f"{name}.npz")
+            _check_output_file(record, name, npz)
             with np.load(npz) as z:
                 outputs[name] = {"logits": z["logits"].astype(np.float64), "labels": z["labels"].astype(int),
                                  "paths": [str(p) for p in z["paths"]], "manifest_sha256": str(z["manifest_sha256"])}
@@ -65,6 +66,21 @@ def load_runs(folder: str, condition: str) -> list[dict]:
     if not runs:
         raise FileNotFoundError(f"No complete {condition} runs under {folder}")
     return runs
+
+
+def _check_output_file(record: dict, name: str, npz: str) -> None:
+    """The archive must be the one the run record lists (hash) and carry the run's own identifier.
+
+    The manifest check alone would accept another seed's predictions copied
+    into the wrong folder (C3 review, finding 3).
+    """
+    entry = (record.get("evaluation") or {}).get(name) or {}
+    if not entry.get("outputs_sha256") or data_v2.sha256_file(npz) != entry["outputs_sha256"]:
+        raise ValueError(f"{record['run_id']}/{name}: outputs file does not match the hash in its run record")
+    with np.load(npz) as z:
+        run_id = str(z["run_id"]) if "run_id" in z.files else None
+    if run_id != record["run_id"]:
+        raise ValueError(f"{record['run_id']}/{name}: outputs belong to run {run_id}")
 
 
 def _check_against_manifest(runs: list[dict]) -> dict:

@@ -18,6 +18,7 @@ def _write_run(root, model, seed, wrong_external=0.0, rng=None):
     os.makedirs(os.path.join(folder, "outputs"))
     sets = {"pv_test": dv.load_split_v2("test"), "plantdoc": dv.load_external("plantdoc"),
             "field_pv": dv.load_external("field_pv")}
+    evaluation = {}
     for name, (records, info) in sets.items():
         labels = np.array([r.label for r in records])
         preds = labels.copy()
@@ -26,12 +27,15 @@ def _write_run(root, model, seed, wrong_external=0.0, rng=None):
             preds[flip] = (labels[flip] + 1) % 15
         logits = np.zeros((len(labels), 15), np.float32)
         logits[np.arange(len(labels)), preds] = 5.0
-        np.savez_compressed(os.path.join(folder, "outputs", f"{name}.npz"), logits=logits,
+        npz = os.path.join(folder, "outputs", f"{name}.npz")
+        np.savez_compressed(npz, logits=logits,
                             labels=labels.astype(np.int16), paths=np.array([r.path for r in records]),
-                            manifest_sha256=np.array(info.sha256))
+                            manifest_sha256=np.array(info.sha256), run_id=np.array(run_id))
+        evaluation[name] = {"outputs": f"outputs/{name}.npz", "outputs_sha256": dv.sha256_file(npz)}
     with open(os.path.join(folder, "run_record.json"), "w") as handle:
         json.dump({"run_id": run_id, "kind": "experiment", "status": "complete",
-                   "config": {"model": model, "seed": seed, "condition": "C0"}}, handle)
+                   "config": {"model": model, "seed": seed, "condition": "C0"},
+                   "evaluation": evaluation}, handle)
 
 
 class TestScoreExternal(unittest.TestCase):
@@ -82,6 +86,26 @@ class TestScoreExternal(unittest.TestCase):
         np.savez_compressed(npz, **data)
         with self.assertRaises(ValueError):
             se.score(se.load_runs(self.tmp, "C0"), min_support=5, n_resamples=0)
+
+    def test_outputs_must_match_the_record_hash_and_run(self):
+        # Another seed's predictions pass the manifest check but not these two.
+        _write_run(self.tmp, "resnet50", 41)
+        _write_run(self.tmp, "resnet50", 42)
+        se.load_runs(self.tmp, "C0")
+        a = os.path.join(self.tmp, "C0-resnet50-s41-lr1e-4", "outputs", "plantdoc.npz")
+        b = os.path.join(self.tmp, "C0-resnet50-s42-lr1e-4", "outputs", "plantdoc.npz")
+        shutil.copyfile(b, a)
+        with self.assertRaisesRegex(ValueError, "hash"):
+            se.load_runs(self.tmp, "C0")
+        # Same bytes as recorded, but the archive names another run.
+        record_path = os.path.join(self.tmp, "C0-resnet50-s41-lr1e-4", "run_record.json")
+        with open(record_path) as handle:
+            record = json.load(handle)
+        record["evaluation"]["plantdoc"]["outputs_sha256"] = dv.sha256_file(a)
+        with open(record_path, "w") as handle:
+            json.dump(record, handle)
+        with self.assertRaisesRegex(ValueError, "belong to run"):
+            se.load_runs(self.tmp, "C0")
 
 
 if __name__ == "__main__":

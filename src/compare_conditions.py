@@ -33,13 +33,26 @@ except ImportError:  # pragma: no cover
     from .score_external import EXTERNAL, _align, _check_against_manifest, load_runs, supported_for
 
 
+SEEDS = (41, 42, 43)
+
+
+def check_seeds(runs: list[dict], models: list[str], label: str, required=SEEDS) -> None:
+    """Each compared model must have exactly the required seeds, once each (C3 review, finding 12)."""
+    for model in models:
+        seeds = sorted(r["record"]["config"]["seed"] for r in runs if r["record"]["config"]["model"] == model)
+        if seeds != sorted(required):
+            raise ValueError(f"{label}, {model}: seeds {seeds}; need exactly {list(required)} once each")
+
+
 def analyse(runs_a: list[dict], runs_b: list[dict], n_resamples: int = 10_000, min_support: int = 5,
-            seed: int = 0) -> dict:
+            seed: int = 0, required_seeds=SEEDS) -> dict:
     reference = _check_against_manifest(runs_a + runs_b)
     pv = reference["pv_test"][0]
     pv_order = [r.path for r in pv]
     y_pv, g_pv = np.array([r.label for r in pv]), np.array([r.group for r in pv])
     models = sorted({r["record"]["config"]["model"] for r in runs_a} & {r["record"]["config"]["model"] for r in runs_b})
+    check_seeds(runs_a, models, "condition A", required_seeds)
+    check_seeds(runs_b, models, "condition B", required_seeds)
     rng = np.random.default_rng(seed)
     out, raw_p = {}, {}
     for dataset in EXTERNAL:
@@ -91,9 +104,14 @@ def analyse(runs_a: list[dict], runs_b: list[dict], n_resamples: int = 10_000, m
     for key, p in holm(raw_p).items():
         dataset, m = key.split(":")
         out[dataset]["models"][m]["p_holm"] = p
-    return {"n_resamples": n_resamples, "datasets": out,
+        # No resample on the far side of zero: the true p is below what n resamples can show.
+        out[dataset]["models"][m]["p_below_resolution"] = bool(out[dataset]["models"][m]["p_raw"] == 0.0)
+    return {"n_resamples": n_resamples, "p_resolution": 1.0 / n_resamples if n_resamples else None,
+            "seeds": list(required_seeds), "datasets": out,
             "note": "Positive external_change: the higher rung scores better on the external set. "
-                    "Negative gap_change: the gap narrowed. p is for external_change, Holm across all."}
+                    "Negative gap_change: the gap narrowed (a narrower gap can also come from a lower "
+                    "PlantVillage score; both scores are given). p is for external_change, Holm across all. "
+                    "p_below_resolution: no resample crossed zero; report as p < p_resolution, not 0."}
 
 
 def main(argv=None) -> int:
@@ -115,9 +133,11 @@ def main(argv=None) -> int:
     for dataset, d in result["datasets"].items():
         for m, v in d["models"].items():
             ci = v["external_change_ci"]
+            p_text = (f"p<{result['p_resolution']:g}" if v["p_below_resolution"]
+                      else f"p={v['p_raw']:.4f} holm={v['p_holm']:.4f}")
             print(f"{dataset:9} {m:14} {args.b} {v['external_b']:.3f} -> {args.a} {v['external_a']:.3f}  "
                   f"change {v['external_change']:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]  gap {v['gap_change']:+.3f}  "
-                  f"p={v['p_raw']:.4f} holm={v['p_holm']:.4f}")
+                  f"{p_text}")
     return 0
 
 
