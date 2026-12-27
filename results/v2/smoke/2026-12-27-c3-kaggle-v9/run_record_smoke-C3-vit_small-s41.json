@@ -1,0 +1,370 @@
+{
+  "schema": "pdd-run-record/v2.0",
+  "run_id": "smoke-C3-vit_small-s41-lr3e-5",
+  "kind": "smoke",
+  "status": "complete",
+  "created": "2026-12-27T22:51:39+00:00",
+  "config": {
+    "model": "vit_small",
+    "seed": 41,
+    "lr": 3e-05,
+    "condition": "C3",
+    "epochs": 2,
+    "warmup_epochs": 1,
+    "batch_size": 32,
+    "weight_decay": 0.0001,
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 2,
+    "smoke": true,
+    "lr_check": false,
+    "max_per_class": 0,
+    "eval_sets": [
+      "pv_val"
+    ],
+    "pretrained": true,
+    "notes": "",
+    "extra": {
+      "c3": {
+        "version": "pdd-c3/v1",
+        "design": "docs/research/c3-design.md version 2; DEC-016",
+        "species_head": {
+          "layer": "blocks.9",
+          "timm_index": 9,
+          "features": "raw output, intermediate norm off, patch tokens only (class token excluded); global mean over positions",
+          "channels": 384,
+          "head": "Linear(channels, 3) with bias; PyTorch default initialisation after the seeded base model; no dropout",
+          "crops": [
+            "pepper",
+            "potato",
+            "tomato"
+          ],
+          "crop_of_class": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "loss": "cross-entropy with inverse-frequency crop weights N/(3 n_crop) from the training split; weighted mean over the batch",
+          "label_smoothing": 0.0,
+          "weight": 1.0,
+          "evaluated_on": [
+            "pv_val"
+          ]
+        },
+        "orthogonal_constraint": {
+          "layer": "blocks.11",
+          "timm_index": 11,
+          "features": "raw output, intermediate norm off, patch tokens only (class token excluded)",
+          "channels": 384,
+          "compares": "channels (paper text, Eq. 1), not positions (released code)",
+          "valid_channel": "Euclidean norm > 1e-06",
+          "threshold": 1e-06,
+          "reduction": "per image: mean squared cosine over distinct valid channel pairs (0 if fewer than 2 valid channels); batch: mean over images",
+          "computation": "float32 outside autocast; ||U U^T||_F^2 = ||U^T U||_F^2 minus the squared diagonal, divided by m(m-1)",
+          "weight": 0.1,
+          "logged_not_trained": [
+            "max_abs_cosine (paper's reduction)",
+            "mean_abs_cosine",
+            "valid_channels",
+            "degenerate_images"
+          ]
+        },
+        "total_loss": "L_disease + 1.0 * L_species + 0.1 * L_orthogonal",
+        "disease_loss": "unchanged from C0 to C2: inverse-frequency class-weighted cross-entropy",
+        "evaluation": "disease head only; final checkpoint holds the plain 15-class model"
+      }
+    }
+  },
+  "model": {
+    "model": "vit_small",
+    "weight_id": "deit_small_patch16_224.fb_in1k",
+    "family": "transformer",
+    "role": "core",
+    "timm_version": "1.0.30",
+    "parameters": 21671439,
+    "trainable_parameters": 21671439,
+    "pretrained_cfg": {
+      "hf_hub_id": "timm/deit_small_patch16_224.fb_in1k",
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "crop_pct": 0.9,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "license": "apache-2.0"
+    },
+    "training_parameters": 21672594,
+    "species_head": {
+      "in_features": 384,
+      "out_features": 3
+    }
+  },
+  "transforms": {
+    "train": [
+      "BackgroundReplace(p=0.3, backgrounds=123)",
+      "LeafResize(p=0.75, scale=(0.5, 2.0), canvas=448, box=(0.3, 1.0))",
+      "Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)",
+      "CenterCrop(size=(224, 224))",
+      "RandomHorizontalFlip(p=0.5)",
+      "RandomVerticalFlip(p=0.5)",
+      "RandomRotation(degrees=[-45.0, 45.0], interpolation=bilinear, expand=False, fill=0)",
+      "RandomGrayscale(p=0.1)",
+      "ColorJitter(brightness=(0.6, 1.4), contrast=(0.6, 1.4), saturation=(0.6, 1.4), hue=(-0.2, 0.2))",
+      "ToTensor()",
+      "Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+    ],
+    "eval": [
+      "Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)",
+      "CenterCrop(size=(224, 224))",
+      "ToTensor()",
+      "Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+    ]
+  },
+  "loss": {
+    "type": "c3: disease cross-entropy + species cross-entropy + channel orthogonal",
+    "class_weights": [
+      0.924125,
+      1.386861,
+      9.134615,
+      1.364943,
+      1.364943,
+      0.858951,
+      0.638441,
+      1.364943,
+      0.7263,
+      1.430723,
+      0.805768,
+      0.81058,
+      0.969388,
+      0.428894,
+      4.077253
+    ],
+    "train_class_counts": {
+      "0": 1028,
+      "1": 685,
+      "2": 104,
+      "3": 696,
+      "4": 696,
+      "5": 1106,
+      "6": 1488,
+      "7": 696,
+      "8": 1308,
+      "9": 664,
+      "10": 1179,
+      "11": 1172,
+      "12": 980,
+      "13": 2215,
+      "14": 233
+    }
+  },
+  "optimiser": {
+    "type": "AdamW",
+    "lr": 3e-05,
+    "weight_decay": 0.0001,
+    "schedule": "linear warm-up then cosine to zero, stepped per batch",
+    "steps_per_epoch": 446
+  },
+  "amp_active": true,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "timm": "1.0.30",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "cuda_available": true,
+    "host": "kaggle",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu": "Tesla T4",
+    "gpu_count": 1,
+    "gpu_memory_gb": 14.56
+  },
+  "code": {
+    "commit": "7e5b2ab9cdf237c3ed4b097d2cb6ec3d41f72cb8",
+    "clean_tree": true,
+    "source": "PDD_CODE_COMMIT"
+  },
+  "manifests": {
+    "train": {
+      "dataset": "plantvillage",
+      "part": "train",
+      "path": "manifests/plantvillage/splits/v2/train.csv",
+      "sha256": "46db2cd094290ec4bce7cb86e25d9162aa10e47bce54a89166a7bed79c6b535d",
+      "rows": 14250
+    },
+    "pv_val": {
+      "dataset": "plantvillage",
+      "part": "val",
+      "path": "manifests/plantvillage/splits/v2/val.csv",
+      "sha256": "086fbc2b131c1587b07f457f625a85d38aa018d086ab729f4bbbf63432ea89f1",
+      "rows": 3101
+    }
+  },
+  "data": {
+    "train_images": 14250,
+    "eval_images": {
+      "pv_val": 3101
+    }
+  },
+  "history": [
+    {
+      "train_loss": 2.303246213126601,
+      "train_acc": 0.45859649122807017,
+      "skipped_steps": 3,
+      "train_disease_loss": 1.7984342105263158,
+      "train_species_loss": 0.49432147752192984,
+      "train_coc_loss": 0.10490565892269736,
+      "train_total_loss": 2.303246984649123,
+      "train_species_acc": 0.8102456140350878,
+      "coc_max_abs_cosine": 0.9233018092105263,
+      "coc_mean_abs_cosine": 0.26173106839364035,
+      "coc_valid_channels": 384.0,
+      "coc_degenerate_images": 0,
+      "val_loss": 0.615341305732727,
+      "val_acc": 0.8065140277329894,
+      "epoch": 1,
+      "lr_end": 3e-05,
+      "seconds": 298.78,
+      "peak_gpu_mb": 1760.4
+    },
+    {
+      "train_loss": 0.5811069150138319,
+      "train_acc": 0.8423157894736842,
+      "skipped_steps": 0,
+      "train_disease_loss": 0.5029251987390351,
+      "train_species_loss": 0.06456269702576754,
+      "train_coc_loss": 0.13619147478070176,
+      "train_total_loss": 0.5811071820175439,
+      "train_species_acc": 0.9748070175438597,
+      "coc_max_abs_cosine": 0.9483797971491228,
+      "coc_mean_abs_cosine": 0.30435581140350876,
+      "coc_valid_channels": 384.0,
+      "coc_degenerate_images": 0,
+      "val_loss": 0.272347092628479,
+      "val_acc": 0.9138987423411803,
+      "epoch": 2,
+      "lr_end": 0.0,
+      "seconds": 299.84,
+      "peak_gpu_mb": 1416.3
+    }
+  ],
+  "resumes": [],
+  "train_seconds": 598.62,
+  "loss_extra": {
+    "species": {
+      "weight": 1.0,
+      "crop_weights": [
+        2.772913,
+        3.175134,
+        0.430215
+      ],
+      "train_crop_counts": {
+        "pepper": 1713,
+        "potato": 1496,
+        "tomato": 11041
+      }
+    },
+    "orthogonal": {
+      "weight": 0.1,
+      "threshold": 1e-06,
+      "reduction": "mean squared cosine over valid channel pairs, per image; batch mean"
+    },
+    "total": "L_disease + 1.0 * L_species + 0.1 * L_orthogonal",
+    "history_train_loss": "total objective; train_disease_loss is the disease term alone (comparable with C0 to C2)"
+  },
+  "c3": {
+    "spec_version": "pdd-c3/v1",
+    "forward_check_max_abs_diff": 0.0,
+    "gradient_norms": {
+      "start": {
+        "disease": 10.985074043273926,
+        "species": 9.22163200378418,
+        "coc": 0.035902317613363266,
+        "disease_value": 2.6481714248657227,
+        "species_value": 1.1701860427856445,
+        "coc_value": 0.006362700369209051
+      },
+      "end": {
+        "disease": 10.599040985107422,
+        "species": 7.311307430267334,
+        "coc": 0.062887042760849,
+        "disease_value": 0.16136831045150757,
+        "species_value": 0.0806068554520607,
+        "coc_value": 0.012384726665914059
+      }
+    }
+  },
+  "updated": "2026-12-27T23:01:39+00:00",
+  "checkpoint": {
+    "path": "checkpoint_final.pt",
+    "bytes": 86746807,
+    "sha256": "9e28b44e5147e8b7642780d0cda3017dc016671507080a5908d8b5233d7ff239"
+  },
+  "evaluation": {
+    "pv_val": {
+      "outputs": "outputs/pv_val.npz",
+      "outputs_sha256": "d184e48cf0ec0b1344f2a8cc7f8fa221070bc8488638552e83c1f15376dde3ea",
+      "images": 3101,
+      "manifest_sha256": "086fbc2b131c1587b07f457f625a85d38aa018d086ab729f4bbbf63432ea89f1",
+      "accuracy": 0.9138987423411803,
+      "macro_f1": 0.9105336847608145,
+      "supported_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "flags": [],
+      "species_head": {
+        "outputs": "outputs/pv_val_species.npz",
+        "outputs_sha256": "a0bf7ecca34e3603a7d8fee8f295fd73f7bf67bd007bfc8866bcb228149bc3ec",
+        "images": 3101,
+        "crop_accuracy": 0.9954853273137697,
+        "per_crop_recall": {
+          "pepper": 0.9973544973544973,
+          "potato": 0.975609756097561,
+          "tomato": 0.9979123173277662
+        },
+        "disease_derived_crop_accuracy": 0.9954853273137697
+      }
+    }
+  },
+  "eval_seconds": 23.13,
+  "completed": "2026-12-27T23:02:04+00:00"
+}
