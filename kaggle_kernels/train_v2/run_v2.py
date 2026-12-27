@@ -27,23 +27,24 @@ import threading
 import urllib.request
 import zipfile
 
-COMMIT = "96ce187227e1d83fff98b6d24ef1172cf1bf7189"
+COMMIT = "7e5b2ab9cdf237c3ed4b097d2cb6ec3d41f72cb8"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
 # PlantDoc and Field-PV are staged only if a queued command evaluates them
 # (needs_external); smoke runs pass --eval-sets pv_val so nothing external is touched.
 
-# Component ablation (task 5.12; DEC-011): background replacement only (A-BR)
-# and leaf resizing only (A-LR), 20 epochs, learning
-# rates fixed by the check. One model per GPU lane. Needs masks and backgrounds.
-# Version 7 ran ResNet50 and ViT-Small; this queue extends it to ConvNeXt-Tiny
-# and Swin-Tiny (owner, 2026-12-12) with the same code commit.
-_ABL = ["--epochs", "20", "--num-workers", "2", "--seeds", "41,42,43"]
+# C3 smoke run (DEC-016; c3-design.md section 4): every core model, 2 epochs on
+# the full training set, seed 41, learning rates fixed by the check.
+# PlantVillage validation only, so no external test set is staged or scored.
+# smoke- identifiers and folders; measures time per epoch, peak GPU memory,
+# each loss term and the per-term gradient norms. Two loader workers, as C2.
+_SMOKE = ["--smoke", "--condition", "C3", "--epochs", "2", "--seeds", "41", "--eval-sets", "pv_val",
+          "--num-workers", "2"]
 LANES = [
-    [["--models", "convnext_tiny", "--lr", "1e-4", "--condition", "A-BR", *_ABL],
-     ["--models", "convnext_tiny", "--lr", "1e-4", "--condition", "A-LR", *_ABL]],
-    [["--models", "swin_tiny", "--lr", "1e-4", "--condition", "A-BR", *_ABL],
-     ["--models", "swin_tiny", "--lr", "1e-4", "--condition", "A-LR", *_ABL]],
+    [["--models", "resnet50", "--lr", "3e-4", *_SMOKE],
+     ["--models", "convnext_tiny", "--lr", "1e-4", *_SMOKE]],
+    [["--models", "vit_small", "--lr", "3e-5", *_SMOKE],
+     ["--models", "swin_tiny", "--lr", "1e-4", *_SMOKE]],
 ]
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
