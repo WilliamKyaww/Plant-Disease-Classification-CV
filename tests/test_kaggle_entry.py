@@ -59,6 +59,23 @@ class TestKaggleEntry(unittest.TestCase):
         self.assertTrue(self.entry.needs_external([[smoke], [full]]))
         self.assertTrue(self.entry.needs_external([[["--eval-sets", "pv_val,field_pv"]]]))
 
+    def test_time_budget_stops_a_lane_between_runs(self):
+        h = 3600
+        should = self.entry.should_start
+        self.assertTrue(should(0.4 * h, [], budget_s=11 * h, first_estimate_s=1.9 * h))
+        self.assertTrue(should(9.0 * h, [1.7 * h, 1.8 * h], budget_s=11 * h))       # ends at 10.8 h
+        self.assertFalse(should(9.5 * h, [1.6 * h, 1.8 * h], budget_s=11 * h))      # would end at 11.3 h
+        self.assertFalse(should(9.5 * h, [], budget_s=11 * h, first_estimate_s=1.9 * h))
+
+    def test_c3_lanes_cover_every_model_and_seed_once(self):
+        runs = [(c[c.index("--models") + 1], c[c.index("--seeds") + 1], c[c.index("--condition") + 1])
+                for lane in self.entry.LANES for c in lane]
+        if {r[2] for r in runs} == {"C3"}:
+            self.assertEqual(sorted(runs), sorted({(m, s, "C3") for m in ("resnet50", "convnext_tiny", "vit_small",
+                                                                          "swin_tiny") for s in ("41", "42", "43")}))
+            self.assertTrue(self.entry.needs_external(self.entry.LANES))
+            self.assertTrue(self.entry.needs_leaf_assets(self.entry.LANES))
+
     def test_c3_needs_masks_and_backgrounds(self):
         for condition in ("C2", "A-BR", "A-LR", "C3"):
             self.assertTrue(self.entry.needs_leaf_assets([[["--condition", condition]]]), condition)

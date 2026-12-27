@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 import zipfile
 
@@ -33,19 +34,24 @@ CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kag
 # PlantDoc and Field-PV are staged only if a queued command evaluates them
 # (needs_external); smoke runs pass --eval-sets pv_val so nothing external is touched.
 
-# C3 smoke run (DEC-016; c3-design.md section 4): every core model, 2 epochs on
-# the full training set, seed 41, learning rates fixed by the check.
-# PlantVillage validation only, so no external test set is staged or scored.
-# smoke- identifiers and folders; measures time per epoch, peak GPU memory,
-# each loss term and the per-term gradient norms. Two loader workers, as C2.
-_SMOKE = ["--smoke", "--condition", "C3", "--epochs", "2", "--seeds", "41", "--eval-sets", "pv_val",
-          "--num-workers", "2"]
+# C3 (task 5.13; DEC-016): 4 models x seeds 41 to 43, 20 epochs, learning rates
+# fixed by the check, the same code commit as the smoke run (version 9). One
+# command per run, the slower model of each lane first, so the time budget
+# below can stop a lane between runs. Evaluated on all four sets (runner
+# default), so PlantDoc and Field-PV are staged. Two loader workers, as C2.
+# Smoke run version 9 measured 295 to 324 s per epoch (C2: 298 to 307 s), so
+# each lane needs about 10 hours; the budget keeps the session under 12.
+_C3 = ["--condition", "C3", "--epochs", "20", "--num-workers", "2"]
 LANES = [
-    [["--models", "resnet50", "--lr", "3e-4", *_SMOKE],
-     ["--models", "convnext_tiny", "--lr", "1e-4", *_SMOKE]],
-    [["--models", "vit_small", "--lr", "3e-5", *_SMOKE],
-     ["--models", "swin_tiny", "--lr", "1e-4", *_SMOKE]],
+    [["--models", "convnext_tiny", "--lr", "1e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")]
+    + [["--models", "resnet50", "--lr", "3e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")],
+    [["--models", "swin_tiny", "--lr", "1e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")]
+    + [["--models", "vit_small", "--lr", "3e-5", "--seeds", s, *_C3] for s in ("41", "42", "43")],
 ]
+# Kaggle stops a session at 12 hours. A lane starts its next run only if that
+# run should end within SESSION_BUDGET_H of the session start (set-up included).
+SESSION_BUDGET_H = 11.0
+FIRST_RUN_ESTIMATE_H = 1.9   # used until a run on the lane has finished
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 EXTERNAL = "/tmp/pdd/external"
@@ -142,19 +148,39 @@ def restore_previous_runs():
             print(f"restored {kind}/{run_id} from an earlier version", flush=True)
 
 
-def run_lane(index, commands, env, results):
+def should_start(elapsed_s, durations_s, budget_s=SESSION_BUDGET_H * 3600,
+                 first_estimate_s=FIRST_RUN_ESTIMATE_H * 3600):
+    """Start the next command only if it should end within the session budget.
+
+    The expected length is the longest command already finished on the lane,
+    or a fixed estimate before any has finished. Kaggle stops a session at
+    12 hours; a skipped command is simply run in a later session (completed
+    runs are skipped there, unfinished ones resume).
+    """
+    expected = max(durations_s) if durations_s else first_estimate_s
+    return elapsed_s + expected <= budget_s
+
+
+def run_lane(index, commands, env, results, skipped, start_time):
     lane_env = dict(env, CUDA_VISIBLE_DEVICES=str(index))
-    codes = []
+    codes, durations = [], []
     for args in commands:
         cmd = [sys.executable, "-m", "src.train_v2", *args]
+        if not should_start(time.time() - start_time, durations):
+            print(f"[lane {index}] SKIPPED (session time budget): $", " ".join(cmd), flush=True)
+            skipped.setdefault(index, []).append(args)
+            continue
         print(f"[lane {index}] $", " ".join(cmd), flush=True)
         # Exit code 1 means a run diverged and was recorded as failed: part of the
         # learning-rate check, so the lane carries on. Other codes are problems.
+        tick = time.time()
         codes.append(subprocess.run(cmd, cwd=CODE, env=lane_env).returncode)
+        durations.append(time.time() - tick)
     results[index] = codes
 
 
 def main():
+    start_time = time.time()   # the session budget counts set-up time too
     if not (len(COMMIT) == 40 and all(c in "0123456789abcdef" for c in COMMIT)):
         raise SystemExit("Set COMMIT to a full 40-character commit SHA")
     fetch_code()
@@ -195,8 +221,9 @@ def main():
         check_weights(env)
     restore_previous_runs()
 
-    results = {}
-    threads = [threading.Thread(target=run_lane, args=(i, lane, env, results)) for i, lane in enumerate(LANES)]
+    results, skipped = {}, {}
+    threads = [threading.Thread(target=run_lane, args=(i, lane, env, results, skipped, start_time))
+               for i, lane in enumerate(LANES)]
     for t in threads:
         t.start()
     for t in threads:
@@ -204,7 +231,11 @@ def main():
 
     with open(os.path.join(WORK, "kaggle_session.json"), "w") as handle:
         json.dump({"commit": COMMIT, "lanes": LANES, "exit_codes": results,
+                   "skipped_for_time_budget": skipped, "session_budget_hours": SESSION_BUDGET_H,
+                   "session_seconds": round(time.time() - start_time),
                    "plantvillage_root": pv_root}, handle, indent=2)
+    if skipped:
+        print(f"commands skipped for the time budget (run them in a later session): {skipped}", flush=True)
     bad = {i: c for i, codes in results.items() for c in codes if c not in (0, 1)}
     if bad:
         raise SystemExit(f"lane errors: {bad}")
