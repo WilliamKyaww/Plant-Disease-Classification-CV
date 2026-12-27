@@ -50,6 +50,20 @@ class TestKaggleEntry(unittest.TestCase):
     def test_missing_dataset_gives_none(self):
         self.assertIsNone(self.entry.find_dataset_file("masks.csv", "no-such", self.base))
 
+    def test_external_sets_are_staged_only_when_a_command_scores_them(self):
+        smoke = ["--smoke", "--condition", "C3", "--eval-sets", "pv_val"]
+        full = ["--condition", "C3", "--seeds", "41,42,43"]               # runner default: all four sets
+        check = ["--lr-check", "--condition", "C0"]                       # default: PlantVillage validation
+        self.assertFalse(self.entry.needs_external([[smoke], [smoke]]))
+        self.assertFalse(self.entry.needs_external([[check]]))
+        self.assertTrue(self.entry.needs_external([[smoke], [full]]))
+        self.assertTrue(self.entry.needs_external([[["--eval-sets", "pv_val,field_pv"]]]))
+
+    def test_c3_needs_masks_and_backgrounds(self):
+        for condition in ("C2", "A-BR", "A-LR", "C3"):
+            self.assertTrue(self.entry.needs_leaf_assets([[["--condition", condition]]]), condition)
+        self.assertFalse(self.entry.needs_leaf_assets([[["--condition", "C1"]], [["--condition", "C0"]]]))
+
 
 class TestStressEntry(unittest.TestCase):
     """The stress-test entry finds one run folder per condition and refuses gaps."""

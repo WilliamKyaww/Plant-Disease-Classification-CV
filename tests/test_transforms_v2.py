@@ -1,3 +1,8 @@
+import contextlib
+import os
+import random
+import shutil
+import tempfile
 import unittest
 
 import numpy as np
@@ -7,6 +12,32 @@ from PIL import Image
 
 from src import transforms_v2 as tv
 from src.utils import IMAGENET_MEAN, IMAGENET_STD
+
+
+@contextlib.contextmanager
+def _backgrounds(with_manifest: bool):
+    """A background folder with 2 'train' and 1 'stress' photos, as PDD_BACKGROUND_ROOT."""
+    from src import backgrounds
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "images"))
+    rows = []
+    for i, (split, colour) in enumerate((("train", (30, 120, 30)), ("train", (120, 90, 40)),
+                                         ("stress", (200, 0, 200)))):
+        name = f"bg{i}.png"
+        Image.new("RGB", (300, 300), colour).save(os.path.join(root, "images", name))
+        rows.append({c: "" for c in backgrounds.COLUMNS} | {"file": name, "split": split, "status": "ok"})
+    if with_manifest:
+        backgrounds.write(root, rows)
+    old = os.environ.get("PDD_BACKGROUND_ROOT")
+    os.environ["PDD_BACKGROUND_ROOT"] = root
+    try:
+        yield root
+    finally:
+        if old is None:
+            os.environ.pop("PDD_BACKGROUND_ROOT", None)
+        else:
+            os.environ["PDD_BACKGROUND_ROOT"] = old
+        shutil.rmtree(root)
 
 
 def _stripes(width: int, height: int) -> Image.Image:
@@ -65,7 +96,30 @@ class TestTransformsV2(unittest.TestCase):
         out = tv.train_transform("C1")(_stripes(300, 260))
         self.assertEqual(tuple(out.shape), (3, 224, 224))
         with self.assertRaises(ValueError):
-            tv.train_transform("C3")
+            tv.train_transform("C4")
+
+    def test_c3_uses_exactly_the_c2_augmentation(self):
+        with _backgrounds(with_manifest=True):
+            c2, c3 = tv.train_transform("C2"), tv.train_transform("C3")
+            self.assertEqual(tv.describe(c2), tv.describe(c3))
+            self.assertIn("BackgroundReplace(p=0.3, backgrounds=2)", tv.describe(c3)[0])   # train split only
+            image, mask = _stripes(256, 256), Image.new("L", (256, 256), 0)
+            mask.paste(255, (60, 60, 200, 200))
+            for seed in range(6):
+                outs = []
+                for transform in (c2, c3):
+                    random.seed(seed)
+                    torch.manual_seed(seed)
+                    outs.append(transform(image, mask))
+                self.assertTrue(torch.equal(*outs), seed)
+
+    def test_background_conditions_refuse_a_folder_without_its_manifest(self):
+        # Without manifest.csv the old fallback used every file, stress photos included.
+        with _backgrounds(with_manifest=False):
+            for condition in ("C2", "A-BR", "C3"):
+                with self.assertRaises(FileNotFoundError, msg=condition):
+                    tv.train_transform(condition)
+            tv.train_transform("A-LR")          # leaf resizing only: reads no backgrounds
 
     def test_c0_without_flip_equals_eval(self):
         image = _stripes(256, 256)

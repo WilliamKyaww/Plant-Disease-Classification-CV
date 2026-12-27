@@ -50,14 +50,16 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 try:
-    from src import data_v2, metrics_v2, models_v2, transforms_v2
+    from src import c3, data_v2, metrics_v2, models_v2, transforms_v2
     from src.utils import NUM_CLASSES, PROJECT_ROOT
 except ImportError:  # pragma: no cover - package-relative fallback
-    from . import data_v2, metrics_v2, models_v2, transforms_v2
+    from . import c3, data_v2, metrics_v2, models_v2, transforms_v2
     from .utils import NUM_CLASSES, PROJECT_ROOT
 
 RECORD_SCHEMA = "pdd-run-record/v2.0"
-CONDITIONS = ("C0", "C1", "C2", "A-BR", "A-LR")  # A-*: component ablation; C3 arrives later
+# A-*: component ablation on C1. C3: C2 plus species head and orthogonal constraint (src/c3.py).
+CONDITIONS = ("C0", "C1", "C2", "A-BR", "A-LR", "C3")
+GRADIENT_CHECK_IMAGES = 8   # smoke runs of C3: fixed batch for the per-term gradient norms
 EVAL_SETS = ("pv_val", "pv_test", "plantdoc", "field_pv")
 SMOKE_PREFIX = "smoke-"
 LRCHECK_PREFIX = "lrcheck-"
@@ -73,6 +75,10 @@ class RunExistsError(RuntimeError):
 
 class ConfigMismatchError(RuntimeError):
     """An unfinished run exists with a different configuration."""
+
+
+class ResumeStateError(ConfigMismatchError):
+    """The saved checkpoint and the run record disagree about how far the run got."""
 
 
 @dataclass
@@ -114,6 +120,15 @@ class RunConfig:
             raise ValueError("A run is either a smoke run or a learning-rate check, not both")
         if self.lr_check and set(self.eval_sets) - {"pv_val"}:
             raise ValueError("A learning-rate check evaluates PlantVillage validation only (task 3.02)")
+        # C3: the full specification lives in the configuration, so it is recorded
+        # and compared on resume like every other setting (DEC-016).
+        self.extra = dict(self.extra)
+        if self.condition == "C3":
+            expected = c3.spec(self.model)
+            if self.extra.setdefault("c3", expected) != expected:
+                raise ValueError("config.extra['c3'] differs from the implemented C3 specification")
+        elif "c3" in self.extra:
+            raise ValueError("A C3 specification was given for a condition other than C3")
 
     @property
     def kind(self) -> str:
@@ -326,25 +341,39 @@ def predict_logits(model: nn.Module, dataset, cfg: RunConfig, device: torch.devi
     return np.concatenate(logits), np.concatenate(labels), np.concatenate(indices)
 
 
-def _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp) -> dict:
+def _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp,
+                     objective=None) -> dict:
+    """One epoch. With a C3 ``objective`` the model returns ``c3.C3Outputs`` and the
+    loss is the C3 total; ``train_loss`` is then the total and the parts are added."""
     model.train()
-    total_loss, correct, seen = 0.0, 0, 0
+    if objective is not None:
+        objective.reset()
+    total_loss, correct, seen, skipped = 0.0, 0, 0, 0
     for images, y, _ in loader:
         images, y = images.to(device, non_blocking=True), y.to(device, non_blocking=True)
         optimizer.zero_grad(set_to_none=True)
         with _autocast(device, use_amp):
             out = model(images)
-            loss = criterion(out.float(), y)
+            logits = out.disease if objective is not None else out
+            loss = criterion(logits.float(), y)
+        if objective is not None:
+            loss = objective(out, y, loss)   # extra terms in float32, outside autocast
         if not torch.isfinite(loss):
             raise FloatingPointError(f"Non-finite training loss: {loss.item()}")
+        scale = scaler.get_scale() if scaler.is_enabled() else None
         scaler.scale(loss).backward()
         scaler.step(optimizer)
         scaler.update()
+        if scale is not None and scaler.get_scale() < scale:
+            skipped += 1   # the scaler found inf/NaN gradients and skipped this optimiser step
         scheduler.step()
         total_loss += loss.item() * y.size(0)
-        correct += (out.argmax(1) == y).sum().item()
+        correct += (logits.argmax(1) == y).sum().item()
         seen += y.size(0)
-    return {"train_loss": total_loss / seen, "train_acc": correct / seen}
+    stats = {"train_loss": total_loss / seen, "train_acc": correct / seen, "skipped_steps": skipped}
+    if objective is not None:
+        stats.update(objective.epoch_stats())
+    return stats
 
 
 # --------------------------------------------------------------------------- one run
@@ -372,12 +401,18 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
     use_amp = bool(cfg.amp and device.type == "cuda")
     set_deterministic()
     seed_everything(cfg.seed)
-    model_fn = model_fn or (lambda c: models_v2.build_model(c.model, NUM_CLASSES, pretrained=c.pretrained))
+    is_c3 = cfg.condition == "C3"
+    model_fn = model_fn or default_model
     model = model_fn(cfg).to(device)
+    if is_c3 and not isinstance(model, c3.C3Model):
+        raise TypeError("Condition C3 needs a c3.C3Model")
+    plain = model.disease_model() if is_c3 else model   # what is saved, described and evaluated
 
     train_labels = [r.label for r in train_ds.records]
     weights = class_weights(train_labels)
     criterion = nn.CrossEntropyLoss(weight=weights.to(device))
+    objective = c3.C3Objective(train_labels, device) if is_c3 else None
+    # The species head is part of the model before the optimiser is built, so AdamW trains it.
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     steps_per_epoch = math.ceil(len(train_ds) / cfg.batch_size)
     scheduler = torch.optim.lr_scheduler.LambdaLR(
@@ -386,22 +421,36 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
 
     record = read_record(folder)
     start_epoch = 0
+    forward_diff = c3.forward_check(model, cfg.image_size, device) if is_c3 else None
     if record is not None and os.path.isfile(ckpt_last):
         _check_resumable(record, cfg)
         state = torch.load(ckpt_last, map_location=device, weights_only=False)
+        if state["epoch"] != len(record["history"]):
+            # The checkpoint and the record are written one after the other; a crash
+            # between the two leaves them out of step. Refuse rather than guess.
+            raise ResumeStateError(
+                f"{cfg.run_id}: checkpoint is after epoch {state['epoch']} but the record has "
+                f"{len(record['history'])} epochs of history. Inspect the folder before resuming.")
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
         scaler.load_state_dict(state["scaler"])
         start_epoch = state["epoch"]
-        record["resumes"].append({"at": _now(), "from_epoch": start_epoch, "environment": environment()})
+        resume = {"at": _now(), "from_epoch": start_epoch, "environment": environment()}
+        if is_c3:
+            resume["c3_forward_check_max_abs_diff"] = forward_diff
+        record["resumes"].append(resume)
         record["config"] = cfg.as_dict()
         log(f"[{cfg.run_id}] resuming after epoch {start_epoch}")
     else:
         try:
-            describe = models_v2.describe(cfg.model, model)
+            describe = models_v2.describe(cfg.model, plain)
         except Exception:  # a test model outside the registry
-            describe = {"model": cfg.model, "parameters": sum(p.numel() for p in model.parameters())}
+            describe = {"model": cfg.model, "parameters": sum(p.numel() for p in plain.parameters())}
+        if is_c3:
+            describe["training_parameters"] = sum(p.numel() for p in model.parameters())
+            describe["species_head"] = {"in_features": model.species_head.in_features,
+                                        "out_features": model.species_head.out_features}
         record = {
             "schema": RECORD_SCHEMA,
             "run_id": cfg.run_id,
@@ -432,6 +481,17 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
         first_eval = next(iter(eval_sets.values()), None)
         if first_eval is not None and first_eval.transform is not None:
             record["transforms"]["eval"] = transforms_v2.describe(first_eval.transform)
+        if is_c3:
+            record["loss"]["type"] = "c3: disease cross-entropy + species cross-entropy + channel orthogonal"
+            record["loss_extra"] = {**objective.describe(),
+                                    "total": cfg.extra["c3"]["total_loss"],
+                                    "history_train_loss": "total objective; train_disease_loss is the "
+                                                          "disease term alone (comparable with C0 to C2)"}
+            record["c3"] = {"spec_version": cfg.extra["c3"]["version"],
+                            "forward_check_max_abs_diff": forward_diff}
+            if cfg.smoke:
+                record["c3"]["gradient_norms"] = {"start": _gradient_check(model, objective, criterion,
+                                                                           train_ds, cfg, device)}
         _write_json_atomic(record_path, record)
         log(f"[{cfg.run_id}] starting on {device} ({len(train_ds)} training images)")
 
@@ -440,10 +500,13 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
             log(f"[{cfg.run_id}] stopping after epoch {epoch} as requested")
             return record
         tick = time.time()
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         seed_everything(epoch_seed(cfg.seed, epoch))
         loader = _loader(train_ds, cfg, shuffle=True, seed=epoch_seed(cfg.seed, epoch), device=device)
         try:
-            stats = _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp)
+            stats = _train_one_epoch(model, loader, criterion, optimizer, scheduler, scaler, device, use_amp,
+                                     objective)
         except FloatingPointError as error:
             # A diverged run is a result of the learning-rate check, not a crash: record it.
             record.update({"status": "failed", "error": str(error), "failed_in_epoch": epoch + 1,
@@ -457,6 +520,8 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
             stats["val_acc"] = float((logits.argmax(1) == labels).mean())
         stats.update({"epoch": epoch + 1, "lr_end": scheduler.get_last_lr()[0],
                       "seconds": round(time.time() - tick, 2)})
+        if device.type == "cuda":
+            stats["peak_gpu_mb"] = round(torch.cuda.max_memory_allocated(device) / 2 ** 20, 1)
         _save_atomic({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                       "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(),
                       "epoch": epoch + 1}, ckpt_last)
@@ -468,13 +533,57 @@ def train_run(cfg: RunConfig, train_ds, eval_sets: dict, out_root: str,
             " ".join(f"{k}={v:.4f}" for k, v in stats.items() if isinstance(v, float) and k != "seconds") +
             f" ({stats['seconds']:.0f}s)")
 
+    if is_c3 and cfg.smoke:
+        record.setdefault("c3", {}).setdefault("gradient_norms", {})["end"] = _gradient_check(
+            model, objective, criterion, train_ds, cfg, device)
     return _finish(cfg, model, eval_sets, folder, record, device, use_amp, log)
 
 
+def default_model(cfg: RunConfig) -> nn.Module:
+    """The registry model; for C3 wrapped with its species head (``src.c3``)."""
+    if cfg.condition == "C3":
+        return c3.build_model(cfg.model, NUM_CLASSES, pretrained=cfg.pretrained)
+    return models_v2.build_model(cfg.model, NUM_CLASSES, pretrained=cfg.pretrained)
+
+
+def _gradient_check(model, objective, criterion, train_ds, cfg, device) -> dict:
+    """Smoke runs of C3 only: per-term gradient norms on a fixed training batch.
+
+    A check that each term reaches the backbone; never used to choose a
+    weight (DEC-016). Random state is reseeded by every epoch, so the draws
+    made here do not change training.
+    """
+    seed_everything(cfg.seed)
+    images, y = c3.fixed_batch(train_ds, GRADIENT_CHECK_IMAGES)
+    return c3.gradient_norms(model, objective, criterion, images.to(device), y.to(device))
+
+
+def _species_on_validation(model, name, ds, cfg, device, use_amp, folder, disease_logits, disease_idx) -> dict:
+    """C3: the species head's crop predictions on PlantVillage validation (DEC-016)."""
+    loader = _loader(ds, cfg, shuffle=False, seed=0, device=device)
+    logits, crops, idx = c3.predict_species(model, name, loader, device, use_amp)
+    if not np.array_equal(idx, disease_idx):
+        raise RuntimeError("Species and disease predictions are in different orders")
+    out_path = os.path.join(folder, "outputs", f"{name}_species.npz")
+    np.savez_compressed(out_path, logits=logits.astype(np.float32), crop_labels=crops.astype(np.int16),
+                        paths=np.array([ds.records[i].path for i in idx]), crops=np.array(c3.CROPS),
+                        run_id=np.array(cfg.run_id))
+    return {"outputs": f"outputs/{name}_species.npz", "outputs_sha256": data_v2.sha256_file(out_path),
+            **c3.crop_summary(logits, crops, disease_logits)}
+
+
 def _finish(cfg, model, eval_sets, folder, record, device, use_amp, log) -> dict:
-    """Save the final checkpoint, per-image logits and metrics; mark complete."""
+    """Save the final checkpoint, per-image logits and metrics; mark complete.
+
+    For C3 the final checkpoint holds the plain disease model only (backbone and
+    15-class head, the same keys as C0 to C2), so every loader reads it
+    unchanged; the species head stays in ``checkpoint_last.pt`` until the run
+    completes and is evaluated on PlantVillage validation only.
+    """
+    is_c3 = isinstance(model, c3.C3Model)
+    plain = model.disease_model() if is_c3 else model
     final_path = os.path.join(folder, "checkpoint_final.pt")
-    _save_atomic({"model": model.state_dict(), "run_id": cfg.run_id,
+    _save_atomic({"model": plain.state_dict(), "run_id": cfg.run_id,
                   "weight_id": record["model"].get("weight_id")}, final_path)
     record["checkpoint"] = {"path": os.path.basename(final_path),
                             "bytes": os.path.getsize(final_path),
@@ -498,6 +607,9 @@ def _finish(cfg, model, eval_sets, folder, record, device, use_amp, log) -> dict
             present = sorted(set(labels.tolist()))
             result = metrics_v2.evaluate(labels, logits, present)
             entry.update({k: result[k] for k in ("accuracy", "macro_f1", "supported_classes", "flags")})
+        if is_c3 and name in c3.SPECIES_EVAL_SETS:
+            entry["species_head"] = _species_on_validation(model, name, ds, cfg, device, use_amp, folder,
+                                                           logits, idx)
         record["evaluation"][name] = entry
         log(f"[{cfg.run_id}] evaluated {name}: {len(labels)} images" +
             (f", macro-F1 {entry['macro_f1']:.4f}" if "macro_f1" in entry else ""))

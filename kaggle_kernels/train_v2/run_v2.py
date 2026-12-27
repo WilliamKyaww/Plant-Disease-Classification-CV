@@ -30,7 +30,8 @@ import zipfile
 COMMIT = "96ce187227e1d83fff98b6d24ef1172cf1bf7189"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
 CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kaggle-v1/)
-NEEDS_EXTERNAL = True  # baselines are scored on PlantDoc and Field-PV
+# PlantDoc and Field-PV are staged only if a queued command evaluates them
+# (needs_external); smoke runs pass --eval-sets pv_val so nothing external is touched.
 
 # Component ablation (task 5.12; DEC-011): background replacement only (A-BR)
 # and leaf resizing only (A-LR), 20 epochs, learning
@@ -47,6 +48,32 @@ LANES = [
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 EXTERNAL = "/tmp/pdd/external"
+LEAF_AWARE = ("C2", "A-BR", "A-LR", "C3")   # need leaf masks and the frozen background set
+EXTERNAL_SETS = ("plantdoc", "field_pv")
+
+
+def needs_external(lanes) -> bool:
+    """Whether any queued command evaluates PlantDoc or Field-PV (then they are staged).
+
+    A command without --eval-sets uses the runner's default, which includes both
+    (a learning-rate check defaults to PlantVillage validation only).
+    """
+    for lane in lanes:
+        for cmd in lane:
+            if "--eval-sets" in cmd:
+                sets = {s.strip() for s in cmd[cmd.index("--eval-sets") + 1].split(",")}
+            elif "--lr-check" in cmd:
+                sets = {"pv_val"}
+            else:
+                return True
+            if sets & set(EXTERNAL_SETS):
+                return True
+    return False
+
+
+def needs_leaf_assets(lanes) -> bool:
+    return any(cmd[cmd.index("--condition") + 1] in LEAF_AWARE
+               for lane in lanes for cmd in lane if "--condition" in cmd)
 
 
 def sh(args, env=None):
@@ -139,14 +166,17 @@ def main():
     sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", "plantvillage",
         "--root", pv_root, "--report", os.path.join(WORK, "verify_plantvillage.json")], env=env)
 
-    if NEEDS_EXTERNAL:
+    external = needs_external(LANES)
+    print(f"external test sets staged: {external}", flush=True)
+    if external:
         for name, var in (("plantdoc", "PDD_PLANTDOC_ROOT"), ("field_pv", "PDD_FIELD_PV_ROOT")):
             sh([sys.executable, "-m", "src.platform_data", "stage", "--dataset", name, "--out", EXTERNAL], env=env)
             env[var] = os.path.join(EXTERNAL, name)
             sh([sys.executable, "-m", "src.platform_data", "verify", "--dataset", name, "--root", env[var],
                 "--report", os.path.join(WORK, f"verify_{name}.json")], env=env)
 
-    # Leaf masks and background photos, needed by C2 and the ablation conditions.
+    # Leaf masks and background photos (found by its manifest.csv), needed by C2,
+    # the ablation conditions and C3. A missing manifest stops the session.
     mask_root = find_dataset_file("masks.csv", "leaf-masks")
     if mask_root:
         env["PDD_MASK_ROOT"] = mask_root
@@ -155,8 +185,7 @@ def main():
     if background_root:
         env["PDD_BACKGROUND_ROOT"] = background_root
         sh([sys.executable, "-m", "src.backgrounds", "verify", "--root", background_root], env=env)
-    needs = any(a in ("C2", "A-BR", "A-LR") for lane in LANES for cmd in lane for a in cmd)
-    if needs and not (mask_root and background_root):
+    if needs_leaf_assets(LANES) and not (mask_root and background_root):
         raise SystemExit(f"Leaf-aware conditions need masks and backgrounds; found masks={mask_root}, "
                          f"backgrounds={background_root}")
     print(f"PlantVillage {pv_root}; masks {mask_root}; backgrounds {background_root}", flush=True)

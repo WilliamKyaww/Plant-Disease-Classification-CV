@@ -179,7 +179,14 @@ class TestRunnerPieces(unittest.TestCase):
         with self.assertRaises(ValueError):
             tr.RunConfig(model="resnet50", seed=41, lr=1e-4, max_per_class=5)   # subset outside smoke
         with self.assertRaises(ValueError):
-            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, condition="C3")    # not implemented yet
+            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, condition="C4")    # no such condition
+        with self.assertRaises(ValueError):
+            tr.RunConfig(model="efficientnet_b0", seed=41, lr=1e-4, condition="C3")   # C3: core models only
+        with self.assertRaises(ValueError):
+            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, condition="C3",
+                         extra={"c3": {"version": "other"}})                    # a different C3 definition
+        with self.assertRaises(ValueError):
+            tr.RunConfig(model="resnet50", seed=41, lr=1e-4, condition="C2", extra={"c3": {}})
         with self.assertRaises(ValueError):
             tr.RunConfig(model="resnet50", seed=41, lr=1e-4, eval_sets=("plantwild",))
         with self.assertRaises(ValueError):

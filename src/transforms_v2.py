@@ -11,8 +11,9 @@ Image transforms for protocol v2 (task 2.05).
   flips. PlantVillage images are 256x256, so the crop removes the same border
   at training and at test time.
 
-Transforms for C1 to C3 are added in phase 05. The v1 transforms
-(``src/transforms.py``) are left unchanged.
+C1, C2, the ablation conditions and C3 (which reuses C2's augmentation) were
+added in phase 05. The v1 transforms (``src/transforms.py``) are left
+unchanged.
 """
 from __future__ import annotations
 
@@ -72,19 +73,21 @@ def train_transform_c1(size: int = IMAGE_SIZE) -> T.Compose:
 def _leaf_aware(size: int, background: bool, resize: bool):
     """C1 preceded by background replacement and/or leaf resizing (needs PDD_BACKGROUND_ROOT)."""
     import os
-    from src.leaf_aug import BackgroundReplace, LeafAwareTransform, LeafResize, list_backgrounds
+    from src.leaf_aug import BackgroundReplace, LeafAwareTransform, LeafResize
     steps = []
     if background:
         root = os.environ.get("PDD_BACKGROUND_ROOT")
         if not root:
             raise FileNotFoundError("Background replacement needs PDD_BACKGROUND_ROOT")
-        if os.path.isfile(os.path.join(root, "manifest.csv")):
-            # Frozen set (src.backgrounds): training uses the "train" split only;
-            # the "stress" split is held out for the similar-colour test (5.21).
-            from src.backgrounds import paths as background_paths
-            files = background_paths(root, "train")
-        else:
-            files = list_backgrounds(root)
+        if not os.path.isfile(os.path.join(root, "manifest.csv")):
+            # No fallback to "every image in the folder": that would let the 55
+            # held-out stress photos into training (C3 review, finding 8).
+            raise FileNotFoundError(f"No background manifest (manifest.csv) in {root}; training needs the "
+                                    "frozen set so that only its 'train' split is used")
+        # Frozen set (src.backgrounds): training uses the "train" split only;
+        # the "stress" split is held out for the similar-colour test (5.21).
+        from src.backgrounds import paths as background_paths
+        files = background_paths(root, "train")
         steps.append(BackgroundReplace(files, p=0.3))
     if resize:
         steps.append(LeafResize(p=0.75))
@@ -97,6 +100,8 @@ TRAIN_TRANSFORMS = {
     "C2": lambda size: _leaf_aware(size, background=True, resize=True),
     "A-BR": lambda size: _leaf_aware(size, background=True, resize=False),   # ablation: C1 + BR only
     "A-LR": lambda size: _leaf_aware(size, background=False, resize=True),   # ablation: C1 + LR only
+    # C3 = C2 plus two training losses (src/c3.py); the augmentation is C2's, unchanged.
+    "C3": lambda size: _leaf_aware(size, background=True, resize=True),
 }
 
 
