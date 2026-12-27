@@ -4,7 +4,7 @@ What verifiably exists in this repository: tested capabilities, data facts and
 executed experiments. Plans, proposals and written-but-unrun configurations do
 not belong here (see `docs/checklists/` and `docs/research/protocol.md`).
 
-Last verified: 2026-12-09.
+Last verified: 2026-12-27.
 
 ## Executed experiments
 
@@ -13,7 +13,7 @@ Last verified: 2026-12-09.
 | H-P2 | Historical benchmark, protocol v1: ResNet18, ResNet50, EfficientNet-B0, ViT-Small/16 × seeds 41, 42, 43 on split v1 | 2026-03-11 to 2026-03-14, Colab Tesla T4 | Executed; frozen as historical in-distribution evidence | `results/phase2/runs/<model>/seed_<n>/`, `results/phase2/leaderboard.csv`, `results/phase2/analysis/` |
 | H-S44 | EfficientNet-B0 seed-44 product candidate | 2026-07-17 | Executed for the separate product; **not dissertation evidence**; archive and weights are outside this repository and were not verified here | `src/export_model_release.py`, `Google Colab/mvp_efficientnet_release_candidate.ipynb` |
 
-No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a code check, not a result) is recorded below.
+Protocol-v2 experiments follow. Smoke runs (S-K1, S-C3) are code checks, not results.
 
 ### C0-1: C0 baselines, 2026-12-10 (first protocol-v2 result)
 
@@ -159,22 +159,78 @@ No protocol-v2 experiment has been executed. One protocol-v2 **smoke run** (a co
   transformer, to fit the compute budget); ConvNeXt-Tiny and Swin-Tiny have no
   A-BR or A-LR runs.
 - Artefacts: `results/v2/robustness/ablation/`.
-### AB-1: component ablation (A-BR, A-LR), 2026-12-12
-- Kernel `pdd-train-v2` version 7, code `96ce187`, 2 × T4; ResNet50 (3e-4)
-  and ViT-Small (3e-5), seeds 41 to 43, 20 epochs. A-BR = C1 + background
-  replacement only; A-LR = C1 + leaf resizing only. Session 17:41 on
-  11 December to 01:54 on 12 December (29,263 s = 8.1 hours; crossed the
-  weekly quota reset) for 15.1 hours of training. 12 runs complete, no
-  resumes. Checkpoints in private dataset `pdd-ablation-checkpoints`.
-  Artefacts: `results/v2/ablation/`.
-- Macro-F1 (seed means; DEC-014, support 5, full space):
+### AB-1: component ablation (A-BR, A-LR), 2026-12-12; extended to four models 2026-12-27
+- A-BR = C1 + background replacement only; A-LR = C1 + leaf resizing only;
+  seeds 41 to 43, 20 epochs, learning rates from LR-1, code `96ce187` for all
+  24 runs, 2 × T4.
+  - Kernel `pdd-train-v2` version 7: ResNet50 (3e-4) and ViT-Small (3e-5).
+    Session 17:41 on 11 December to 01:54 on 12 December (29,263 s = 8.1
+    hours; crossed the weekly quota reset) for 15.1 hours of training.
+  - Version 8 (DEC-011 amendment, decided after the two-model results):
+    ConvNeXt-Tiny and Swin-Tiny (1e-4). Session about 15:45 to 23:56 on
+    15 December (29,422 s = 8.2 hours) for 15.4 hours of training.
+  - 24 runs complete, no resumes; checkpoint and output hashes re-checked
+    after download. All 24 checkpoints are in private dataset
+    `pdd-ablation-checkpoints` (version 2).
+  - Artefacts: `results/v2/ablation/` (`runs/` holds all 24 records). The
+    first, two-model scoring stays in `A-BR/`, `A-LR/` and `compare_*.json`.
+    The four-model scoring is in `four_models/`, made with the hardened
+    scoring code (`958a580`): output hashes, run identifiers and seeds
+    checked, Holm across the 8 tests of each comparison file.
+- Macro-F1 (seed means; DEC-014, support 5, full space), four models:
 
 | Model, set | C1 | A-BR | A-LR | C2 |
 | --- | --- | --- | --- | --- |
-| ResNet50, PlantDoc | 0.162 | 0.243 | 0.213 | 0.301 |
+| ConvNeXt-Tiny, PlantDoc | 0.261 | 0.305 | 0.269 | 0.333 |
+| Swin-Tiny, PlantDoc | 0.217 | 0.272 | 0.227 | 0.321 |
 | ViT-Small, PlantDoc | 0.212 | 0.247 | 0.226 | 0.270 |
-| ResNet50, Field-PV | 0.284 | 0.325 | 0.457 | 0.511 |
+| ResNet50, PlantDoc | 0.162 | 0.243 | 0.213 | 0.301 |
+| ConvNeXt-Tiny, Field-PV | 0.351 | 0.378 | 0.505 | 0.516 |
+| Swin-Tiny, Field-PV | 0.307 | 0.398 | 0.439 | 0.484 |
 | ViT-Small, Field-PV | 0.300 | 0.397 | 0.388 | 0.493 |
+| ResNet50, Field-PV | 0.284 | 0.325 | 0.457 | 0.511 |
+
+- Four models, paired changes (10,000 resamples; Holm across 8 per file;
+  "p < 0.0001" means no resample crossed zero):
+  - **Against C1.** A-BR helps on PlantDoc for all four (+0.034 to +0.081,
+    all p < 0.0001). On Field-PV it helps Swin-Tiny (+0.091) and ViT-Small
+    (+0.098, both p < 0.0001) and ResNet50 (+0.041, Holm p = 0.047), but not
+    clearly ConvNeXt-Tiny (+0.028 [−0.003, +0.060], Holm p = 0.079). A-LR
+    helps on Field-PV for all four (+0.089 to +0.173, all p < 0.0001). On
+    PlantDoc it helps only ResNet50 (+0.051, p < 0.0001); ConvNeXt-Tiny
+    +0.009, Swin-Tiny +0.010 and ViT-Small +0.014 are not significant (Holm
+    p = 0.19 to 0.36).
+  - **C2 against each part alone.** C2 beats A-BR in all 8 cases (+0.023 to
+    +0.186, Holm p ≤ 0.002). It beats A-LR in 6 of 8. The exceptions are on
+    Field-PV: ConvNeXt-Tiny (+0.011 [−0.032, +0.054], Holm p = 0.62) and
+    Swin-Tiny (+0.045, Holm p = 0.064). For ConvNeXt-Tiny on Field-PV, leaf
+    resizing alone reaches the C2 score (0.505 against 0.516).
+  - **A-LR against A-BR.** On PlantDoc, background replacement is ahead for
+    all four (−0.020 to −0.045). This is significant for ConvNeXt-Tiny,
+    ResNet50 and Swin-Tiny (Holm p ≤ 0.021) but not for ViT-Small (Holm
+    p = 0.11). On Field-PV, leaf resizing is far ahead for both CNNs
+    (ConvNeXt-Tiny +0.127, ResNet50 +0.132, p < 0.0001). For both transformers
+    the two are level (Swin-Tiny +0.041, Holm p = 0.12; ViT-Small −0.009,
+    p = 0.71).
+  - **Descriptive, not tested (found after the results):** on Field-PV, leaf
+    resizing alone gave the CNNs more (+0.155, +0.173) than the transformers
+    (+0.132, +0.089). Background replacement alone gave the transformers more
+    (+0.091, +0.098) than the CNNs (+0.028, +0.041). The pattern holds for
+    both models of each family. No family-level test was pre-declared, so
+    this is a pattern to report as exploratory, not a finding.
+  - **Additivity** (sum of the two single gains over C1 against the C2 gain;
+    no intervals). ResNet50 PlantDoc 0.132 / 0.139, Field-PV 0.214 / 0.227;
+    ViT-Small 0.048 / 0.057 and 0.187 / 0.194. ConvNeXt-Tiny 0.053 / 0.072
+    and 0.183 / 0.165; Swin-Tiny 0.065 / 0.104 and 0.223 / 0.177. For the
+    second pair the combination gives more than the sum on PlantDoc and less
+    on Field-PV, so "the gains add up" holds only roughly.
+- PlantVillage test macro-F1 (all 15 classes, per run): A-BR 0.972–0.983,
+  A-LR 0.987–0.992. *Correction:* the earlier two-model entry gave
+  "A-BR 0.976–0.986", which is the score on the classes matched to each
+  external set, not on all 15 classes.
+
+Two-model analysis as first recorded (12 December; ResNet50 and ViT-Small;
+`compare_*.json` at the top of `results/v2/ablation/`):
 
 - Paired changes, 95% bootstrap intervals (10,000 resamples; Holm across the
   4 tests of each comparison file, not across files):
@@ -382,8 +438,10 @@ repository. Verified facts and open questions are in `docs/research/datasets.md`
 | Class-stratified, group-preserving paired bootstrap | `src/bootstrap.py` | 9 tests, including a binomial known answer |
 | Resumable v2 training runner with run records and per-image logits | `src/train_v2.py` | 11 tests (bit-identical resume on CPU); Kaggle smoke run S-K1 |
 | Stage and verify datasets by hash; Kaggle entry script | `src/platform_data.py`, `kaggle_kernels/train_v2/` | 4 tests; S-K1 |
+| C3 (implemented, **not yet executed**): species head and channel orthogonal constraint for the four core models; plain 15-class checkpoint; C3 specification in the run configuration, checked on resume; per-term losses, the paper's largest cosine, skipped steps and peak GPU memory logged; species head read on PlantVillage validation only (DEC-016) | `src/c3.py`, `src/train_v2.py` | 17 tests in `tests/test_c3.py` (hand-computed losses, identity against the direct C × C computation, logit equality for all four models on CPU); 6 in `tests/test_train_c3.py` (record, bit-identical resume, refused specification change, strict reload through the robustness loader) |
+| Checks before scoring: each outputs file against its record's hash and run identifier; seeds 41 to 43 exactly once per model and condition; p-values below the bootstrap resolution flagged | `src/score_external.py`, `src/compare_conditions.py` | 3 tests; all 63 saved v2 runs pass (2026-12-27) |
 
-Test suite: 126 tests pass (2026-12-09).
+Test suite: 209 tests pass (2026-12-27).
 
 ## Known defects in existing code (not yet fixed)
 
@@ -397,7 +455,6 @@ Test suite: 126 tests pass (2026-12-09).
 
 ## Not implemented
 
-A scoring script for the external sets from saved logits (waits on task 1.14
-and DEC-014), calibration and uncertainty analysis, attribution maps, the C1 to
-C3 augmentation conditions, the vision-language comparison, the Colab entry
-notebook.
+Calibration and uncertainty analysis, attribution maps, the vision-language
+comparison, the feature-level ablation conditions of task 5.14 (species head
+only, constraint only), the Colab entry notebook (withdrawn, DEC-008).

@@ -46,7 +46,7 @@ for i, (c, t) in enumerate([(DONE, "Done"), (NEXT, "Next / in progress"), (PLAN,
     yy = 103.5 - i * 4.4
     ax.add_patch(FancyBboxPatch((5, yy - 1.4), 5, 2.8, boxstyle="square,pad=0", fc=c, ec=EDGE, lw=1.4))
     ax.text(12.5, yy, t, va="center", fontsize=12)
-ax.text(5, 91.6, "Status on 11 December 2026", fontsize=9.5, style="italic")
+ax.text(5, 91.6, "Status on 27 December 2026", fontsize=9.5, style="italic")
 
 # ---------------------------------------------------------------- 1 source data
 panel(2, 43, 38, 43, "1. Source data")
@@ -97,7 +97,7 @@ for i, (name, text, colour) in enumerate(rungs):
         arrow(51.5, yy - 2.7, 51.5, yy - 0.5)
 ax.text(79, 9, "Same recipe for every model: AdamW, 20 epochs, warm-up + cosine schedule,\n"
                "class-weighted loss, learning rate chosen per model on validation loss,\n"
-               "3 seeds (41, 42, 43): 48 runs + 12-run ablation", ha="center", va="center", fontsize=9.3)
+               "3 seeds (41, 42, 43): 48 runs + two 24-run ablations", ha="center", va="center", fontsize=9.3)
 
 # ---------------------------------------------------------------- 5 evaluation
 panel(118, 62, 80, 47, "5. Evaluation (outputs saved per image)")

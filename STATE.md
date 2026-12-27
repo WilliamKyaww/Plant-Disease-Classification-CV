@@ -4,10 +4,11 @@
 
 - **Repository:** Plant-Disease-Classification-CV (dissertation; the local folder keeps its old name, Plant Disease Detection CV)
 - **Project stage:** Protocol v2
-- **Active phase:** [Phase 02: Pipeline](docs/checklists/phase-02-pipeline.md)
-  (Phase 01 left open: 1.14 minimum class support; potato sets deferred past January)
-- **Status:** In progress (all tasks done except 2.14, the Colab notebook; GPU smoke run S-K1 passed)
-- **Date updated:** 2026-12-09
+- **Active phase:** [Phase 05: Methods](docs/checklists/phase-05-methods.md)
+  (Phase 01 left open: potato sets deferred past January)
+- **Status:** In progress: C0 to C2 and the four-model ablation done; C3
+  decided (DEC-016) and implemented, not yet run
+- **Date updated:** 2026-12-27
 
 ## In progress
 
@@ -26,14 +27,42 @@ stress test done (run S-BG1): C0 and C1 lose 25 to 47 points on unseen
 backgrounds, most on similar colours; C2 loses 1 to 2. Component ablation done (run AB-1): each part helps alone,
 C2 beats both, and the gains roughly add up; background replacement matters
 more on PlantDoc, leaf resizing more on Field-PV. Robustness test of the
-ablation models done (run R-AB). Ablation being extended to ConvNeXt-Tiny and
-Swin-Tiny (task 5.23; training kernel version 8, launched 15:33 on 15 December). When version 8 finishes: copy its run records to`nresults/v2/ablation/runs`, upload its 12 checkpoints (add them to`npdd-ablation-checkpoints` as a new version, or a new dataset), run the`nrobustness kernel on all 24 ablation models, re-score the ablation on four`nmodels and update run AB-1 and the owner's `Results/Ablation Results.md`.`nThen: the owner's decisions on the C3 design after Astra's review
-(`docs/reviews/2026-12-12-c3-design-astra.md`), then C3 code and runs. Quota resets about midnight between Friday
-and Saturday (UK). Waiting on the owner: DEC-015 (real-world testing in winter), raised
-by the supervisor's mark guide on 10 December.
+ablation models done (run R-AB).
+
+**Ablation on four models done** (task 5.23; training kernel version 8,
+15 December, 8.2 hours; re-scored 27 December, run AB-1 in `EVIDENCE.md`).
+The pattern holds for all four models. On Field-PV, leaf resizing alone
+nearly matches C2 for ConvNeXt-Tiny. Robustness test of all 24 ablation
+models: `pdd-robustness` version 5, pushed 20:02 on 27 December.
+
+**C3 decided and implemented** (DEC-016, the owner's decisions of
+15 December, recorded 27 December; `docs/research/c3-design.md` version 2;
+`src/c3.py`, 209 tests pass). Not yet run.
+
+**Next, one Kaggle session at a time:**
+
+1. Robustness version 5. When it ends: update R-AB in `EVIDENCE.md` and the
+   owner's ablation note.
+2. C3 smoke run (training kernel version 9; `run_v2.py` is already queued
+   with the smoke lanes, COMMIT `7e5b2ab`): 4 models × 2 epochs, PlantVillage
+   validation only. Report peak memory, time per epoch, each loss term and
+   the paper's largest cosine to the owner.
+3. If it passes: the 12 C3 runs (about 10 hours; split into two sessions if
+   the smoke timing projects more than about 10.5 hours, since a session is
+   capped at 12).
+4. After C3: score against C2, then robustness and stress tests on the C3
+   models, then the 24 runs of task 5.14 (likely next week's quota).
+
+Weekly quota resets about midnight between Friday and Saturday (UK); the
+last reset was about midnight on 25/26 December.
+
+Waiting on the owner: DEC-015 tiers C and D (real-world testing in winter,
+after Derby College), and whether to track the run records in Git (see open
+question 5).
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1,
-C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1, ablation AB-1.
+C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1, ablation AB-1
+(four models), robustness R-AB (two models).
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
@@ -110,6 +139,13 @@ rewriting history.
    they were. Say if any should move or go.
 4. **Drive sharing.** The `PlantVillage` Drive folder, including the seed-44
    product candidate, is readable by anyone holding the link.
+5. **Run records are not in Git** (found 27 December). The `.gitignore` rule
+   `runs/` also matches `results/v2/*/runs/`. So the run records and
+   per-image outputs of every v2 condition (345 files, 35.6 MB) exist only on
+   the laptop and in the Kaggle outputs, although `EVIDENCE.md` cites them.
+   Proposed: change the rule to `/runs/` and commit the records (adds
+   35.6 MB to the public history), or keep them out and attach them as a
+   private Kaggle dataset. The owner decides.
 
 ## Risks
 
@@ -120,10 +156,7 @@ rewriting history.
 
 ## Proposed next steps
 
-1. Phase 01, tasks 1.11 and 1.12: verify the two potato field sets (access,
-   licence, label meaning); build manifests if they pass.
-2. Phase 01, task 1.14: fix the minimum class support in the protocol.
-3. Phase 02: evaluation harness and the v2 training runner, then a smoke run on
-   Kaggle.
-4. Phase 04 in parallel: literature notes, recent work first, and agreeing the
-   January deliverable with the supervisor.
+1. The Kaggle queue under "In progress" (robustness version 5, C3 smoke run,
+   C3, then task 5.14).
+2. Phase 04 in parallel: the January deliverable (due 13 January 2027).
+3. Phase 01, tasks 1.11 and 1.12 (potato field sets), deferred past January.

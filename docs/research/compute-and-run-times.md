@@ -113,8 +113,14 @@ well under a minute per run.
 
 ### Ablation extension (kernel version 8, 12 runs)
 
-- ConvNeXt-Tiny and Swin-Tiny, A-BR and A-LR, launched 15:33 on 15 December.
-  Estimate 8 to 9 hours (version 7 took 8.1 hours for ResNet50 and ViT-Small).
+- ConvNeXt-Tiny and Swin-Tiny, A-BR and A-LR, pushed 15:33 on 15 December,
+  queued until about 15:45. Session about 15:45 to 23:56 on 15 December:
+  **8.2 hours** (29,422 s) for **15.4 hours of training**. A-BR runs 79 to 84
+  minutes, A-LR runs 71 to 74 minutes, no resumes: the same pattern as
+  version 7 (8.1 hours for ResNet50 and ViT-Small).
+- The laptop's watcher stopped logging at 16:34 on 15 December (the laptop
+  probably slept), so no pop-up came. The outputs were downloaded by hand on
+  27 December.
 
 ### Stress test (kernel `pdd-stress-backgrounds`)
 
@@ -142,9 +148,12 @@ particular is unmeasured, so those rows could be higher.
 | C1 basic augmentation | 12 | 9.8 hours (measured) | 5.1 hours (measured) | Done |
 | C2 first attempt (failed at setup) | 0 | none | 0.45 hours (measured) | Failed |
 | C2 leaf-aware augmentation | 12 | 19.7 hours (measured) | 10.2 hours (measured) | Done |
-| C3 feature-level methods (uses the C2 augmentation) | 12 | about 20 hours | about 10 hours | Phase 05 |
 | Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | 15.1 hours (measured) | 8.1 hours (measured) | Done |
-| **Total** | **79** | **about 75 hours** | **about 40 hours** | |
+| Component ablation extension (ConvNeXt-Tiny, Swin-Tiny) | 12 | 15.4 hours (measured) | 8.2 hours (measured) | Done |
+| C3 smoke run (4 models × 2 epochs, PlantVillage validation only) | 4 | about 1.3 hours | about 0.5 hours | Next |
+| C3 feature-level methods (uses the C2 augmentation) | 12 | about 20 hours | about 10 hours | Phase 05 |
+| Feature-level ablation, task 5.14 (DEC-016; 4 models) | 24 | about 40 hours | about 20 hours (two sessions) | After C3 |
+| **Total** | **119** | **about 130 hours** | **about 69 hours** | |
 
 ### Weekly quota used (week of 7 December 2026)
 
@@ -167,6 +176,22 @@ The quota reset at about 00:00 on 12 December while version 7 was running; at
 00:03 Kaggle showed 30 h of 30 available and the next reset in 167 h 47 m
 (about 23:50 on Saturday 18 December). The session kept running across the
 reset. Weekly reset: about midnight between Friday and Saturday, UK time.
+
+### Weekly quota used (week from 12 December)
+
+| Session | Quota used |
+| --- | --- |
+| Ablation version 7, part after the reset (00:00 to 01:54, 12 December) | about 1.9 hours |
+| Ablation extension, version 8 (15 December) | 8.2 hours (measured) |
+
+No project session ran in the week from 19 December (no new kernel
+versions). Quota used outside this project is not visible from here.
+
+### Weekly quota used (week from 26 December; reset about midnight 25/26 December)
+
+| Session | Start (pushed) | End | Quota used |
+| --- | --- | --- | --- |
+| Robustness version 5 (24 ablation models) | 20:02 on 27 December (queued) | pending | pending |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
