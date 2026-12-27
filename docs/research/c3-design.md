@@ -3,7 +3,9 @@
 - **Status:** Version 2, **accepted** by the owner (DEC-016; his decisions are
   dated 15 December 2026 and were recorded on 27 December 2026).
   **Implemented** in `src/c3.py` and `src/train_v2.py` (tasks 5.08 and 5.09,
-  with tests). **Not yet executed**: no C3 smoke run or C3 run has been made.
+  with tests). Smoke run S-C3 passed on 27 December (`EVIDENCE.md`); the 12
+  C3 runs were launched the same evening (training kernel version 10). No C3
+  result exists yet.
 - **History:** version 1 (12 December 2026, commit `180e59b`) was reviewed by
   Astra 6.3 (`docs/reviews/2026-12-12-c3-design-astra.md`). This version
   follows the review's Resolution and the owner's decisions. Nothing in this
@@ -201,7 +203,7 @@ counted per epoch (`skipped_steps`).
 | Output hashes and run identifiers checked before scoring (3, general) | `score_external._check_output_file` | `test_score_external...test_outputs_must_match_the_record_hash_and_run` |
 | Versioned C3 specification in `config.extra`, checked on resume; loss definitions, terms and total recorded; epoch checked against history; training and inference parameter counts; head registered before AdamW; resume restores both heads, optimiser, scheduler and scaler (4) | `c3.spec`, `RunConfig.__post_init__`, `train_v2.train_run` (`loss_extra`, `c3`, `ResumeStateError`) | `test_train_c3...test_resume_with_a_changed_specification_is_refused`, `...test_interrupted_run_restores_both_heads_and_the_optimiser`, `TestResumeState` |
 | Threshold by exclusion; mean squared cosine; zero, tiny, opposite, orthogonal, duplicate and mixed-batch cases; diagnostics without gradient (5) | `c3.coc_loss`, `c3.coc_diagnostics` | `test_c3.TestOrthogonalLossByHand` |
-| Identity instead of the C × C matrix; float32 outside autocast; skipped steps counted; peak memory and time measured on Kaggle (6) | `c3.coc_loss`; `train_v2._train_one_epoch` | `test_c3.TestOrthogonalLossIdentity`; smoke run (not yet executed) |
+| Identity instead of the C × C matrix; float32 outside autocast; skipped steps counted; peak memory and time measured on Kaggle (6) | `c3.coc_loss`; `train_v2._train_one_epoch` | `test_c3.TestOrthogonalLossIdentity`; smoke run S-C3 (peak 1.4 to 3.3 GB; 2 to 6% slower per epoch than C2; skipped steps only in epoch 1) |
 | 5.14 rule fixed before results; smoke run with its own identifiers, PlantVillage validation only, no external staging (7) | DEC-016; `run_v2.needs_external` | `test_kaggle_entry...test_external_sets_are_staged_only_when_a_command_scores_them` |
 | C3 registered in the runner, the transforms and the Kaggle entry; missing background manifest an error; C2 and C3 pixels identical for a seed; two loader workers kept (8) | `train_v2.CONDITIONS`, `transforms_v2.TRAIN_TRANSFORMS`, `run_v2.LEAF_AWARE` | `test_transforms_v2...test_c3_uses_exactly_the_c2_augmentation`, `...test_background_conditions_refuse_a_folder_without_its_manifest`, `test_kaggle_entry...test_c3_needs_masks_and_backgrounds` |
 | Block 10, raw outputs, explicit indices, patch tokens only (9) | `c3.LAYERS`, `C3Model._intermediates` | `test_c3.TestC3Model` (shapes and positions) |

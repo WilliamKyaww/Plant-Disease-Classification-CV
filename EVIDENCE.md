@@ -360,6 +360,54 @@ Two-model analysis as first recorded (12 December; ResNet50 and ViT-Small;
 - Artefacts: `results/v2/robustness/c0/` (`robustness_C0.json`, per-image
   logits, `robustness_curves_C0.png`).
 
+### S-C3: C3 smoke run, 2026-12-27 (a code check, not a result)
+
+- Kernel `pdd-train-v2` version 9, code `7e5b2ab` (clean), 2 × T4, timm
+  1.0.30. Pushed 21:54, queued until about 22:29, session about 22:29 to
+  23:13 (2,653 s = 0.74 hours; about 22 minutes of it is set-up and dataset
+  checks). Four runs `smoke-C3-<model>-s41`: the full training set (14,250
+  images), 2 epochs, PlantVillage validation only. No external set was
+  staged or scored: the log reads "external test sets staged: False", and
+  the records list only the training and validation manifests.
+- **Checks passed.** All four runs completed (exit 0). The training path
+  matched the plain model exactly on timm 1.0.30 (forward check 0.0). There
+  were no non-finite losses. The gradient scaler skipped 2 to 10 steps in
+  epoch 1 (calibration) and none in epoch 2. Each final checkpoint matched
+  its hash and loaded strictly into the plain timm model on the laptop. On
+  32 validation images, CPU float32 logits were within 0.016 of the saved
+  GPU logits, with identical predictions.
+- **Time and memory.** Seconds per epoch, C3 smoke against C2 seed 41
+  (epochs 1–2): ConvNeXt-Tiny 324, 316 against 315, 307; ResNet50 295, 296
+  against 277, 285; Swin-Tiny 305, 307 against 298, 300; ViT-Small 299, 300
+  against 286, 277. That is 2 to 6% slower than C2. The projected C3
+  session is about 10.6 hours. Peak GPU memory 1.4 to 3.3 GB of 15 GB.
+- **Loss terms** (epoch means; the orthogonal term unweighted). Epoch 1 →
+  epoch 2: species 0.40–3.97 → 0.06–0.12. Orthogonal (mean squared cosine):
+  ConvNeXt-Tiny 0.126 → 0.204, Swin-Tiny 0.224 → 0.272, ViT-Small 0.105 →
+  0.136, ResNet50 0.123 → 0.109.
+- **Paper's largest |cosine|** (logged, not trained): ConvNeXt-Tiny 0.94 →
+  0.98, Swin-Tiny 0.98 → 0.98, ViT-Small 0.92 → 0.95, ResNet50 1.000 in both
+  epochs. For ResNet50 some pair of channels is an exact duplicate in every
+  image, where the paper's form has no gradient. Valid channels per image:
+  ResNet50 about 1,370 to 1,410 of 2,048 (the rest are all zero after ReLU);
+  all channels for the other three; no degenerate image.
+- **Gradient norms on the shared backbone** (fixed batch of 8, weighted
+  terms; start → end of the 2 epochs). Disease 3.2–11.0 → 3.4–10.6; species
+  2.1–82 → 0.6–7.3; orthogonal 0.036–0.12 → 0.026–0.12. Every term reaches
+  the backbone. The orthogonal term's push is about 1 to 3% of the disease
+  term's. This is recorded, not acted on: α = 0.1 is fixed (DEC-016).
+- **Species head on PlantVillage validation** after 2 epochs: crop accuracy
+  0.984–0.995 (disease-derived 0.995–0.998).
+- **Observation, not a result.** In epoch 1 the species term pulls hard for
+  ConvNeXt-Tiny: its first-batch species loss was 23.2, because its raw
+  stage-3 features are large and the new head starts with large logits.
+  Epoch-1 validation accuracy against C2 at the same seed: ConvNeXt-Tiny
+  0.820 against 0.919, Swin-Tiny 0.838 against 0.908, ViT-Small 0.807
+  against 0.873, ResNet50 0.907 against 0.887. Epoch 2 is not comparable
+  (the 2-epoch schedule decays faster). Whether this washes out over 20
+  epochs is for the C3 runs to show.
+- Artefacts: `results/v2/smoke/2026-12-27-c3-kaggle-v9/` (records only).
+
 ### LR-1: learning-rate check, 2026-12-09 (tuning, not a result)
 
 - Kernel `williamkyaww/pdd-train-v2` version 2, code `89dea31` (clean), Tesla

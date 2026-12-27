@@ -43,15 +43,22 @@ alone gives C2's robustness gains for all four.
 **Next, one Kaggle session at a time:**
 
 1. Done: robustness version 5 (R-AB on four models).
-2. C3 smoke run: training kernel version 9, pushed 21:54 on 27 December
-   (COMMIT `7e5b2ab`; watcher `v9`): 4 models × 2 epochs, PlantVillage
-   validation only. Report peak memory, time per epoch, each loss term and
-   the paper's largest cosine to the owner.
-3. If it passes: the 12 C3 runs (about 10 hours; split into two sessions if
-   the smoke timing projects more than about 10.5 hours, since a session is
-   capped at 12).
-4. After C3: score against C2, then robustness and stress tests on the C3
-   models, then the 24 runs of task 5.14 (likely next week's quota).
+2. Done: C3 smoke run S-C3 (training version 9, passed; `EVIDENCE.md`).
+3. **Running: the 12 C3 runs**, training kernel version 10, pushed 23:21 on
+   27 December (COMMIT `7e5b2ab`; watcher `v10`, 16 hours). Projected
+   session about 10.6 hours. Lanes stop between runs if a run would end
+   after 11 hours (`SESSION_BUDGET_H`). When it ends: check
+   `kaggle_session.json` for `skipped_for_time_budget` (run those in a short
+   follow-up session), re-check the hashes, copy the records and outputs to
+   `results/v2/c3/`, upload the checkpoints as `pdd-c3-checkpoints`.
+4. Then score C3 against C2 (`score_external`, `compare_conditions`,
+   `coarse_tasks`; Holm across 8), run the robustness and stress tests on the
+   C3 models, and launch the 24 runs of task 5.14. This week's quota after
+   C3 is about 18 hours (used: robustness 0.5, smoke 0.74, C3 about 10.6), so
+   one 12-run session of 5.14 fits before the reset at about midnight on
+   1/2 January, and the rest after it. Task 5.14's conditions are not
+   implemented yet: they are C3 with one of the two terms removed, and
+   need a short design addendum (identifiers and the record) before coding.
 
 Weekly quota resets about midnight between Friday and Saturday (UK); the
 last reset was about midnight on 25/26 December.

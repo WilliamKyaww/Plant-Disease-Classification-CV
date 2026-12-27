@@ -54,9 +54,15 @@ Phase 03 complete (C0 is the bottom rung).
       (`BackgroundReplace`), tests in `tests/test_leaf_aug.py`; used in run C2-1.
 - [x] **5.07** Leaf resizing transform, following the paper's description.
       Evidence: `src/leaf_aug.py` (`LeafResize`), tests in `tests/test_leaf_aug.py`; used in run C2-1.
-- [ ] **5.08** Auxiliary species head for each of the four architectures.
-- [ ] **5.09** Channel orthogonal constraint for CNN and transformer features;
+- [x] **5.08** Auxiliary species head for each of the four architectures.
+      Evidence: `src/c3.py` (`C3Model`, `C3Objective`), `src/train_v2.py`;
+      `tests/test_c3.py`, `tests/test_train_c3.py`; run on the GPU for all four
+      models in smoke run S-C3 (`EVIDENCE.md`).
+- [x] **5.09** Channel orthogonal constraint for CNN and transformer features;
       test against a small example computed by hand.
+      Evidence: `src/c3.py` (`coc_loss`, `coc_diagnostics`);
+      `tests/test_c3.py::TestOrthogonalLossByHand` and `TestOrthogonalLossIdentity`;
+      smoke run S-C3.
 
 ### Runs (four core models, seeds 41 to 43)
 
@@ -72,7 +78,9 @@ Phase 03 complete (C0 is the bottom rung).
       Evidence: runs AB-1 and R-AB (four models) in `EVIDENCE.md`;
       `results/v2/ablation/four_models/`, `results/v2/robustness/ablation/four_models/`
       (training kernel version 8, robustness kernel version 5).
-- [ ] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
+- [~] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
+  - Remaining: the runs themselves. Smoke run S-C3 passed (27 December);
+    training kernel version 10 launched 23:21 on 27 December.
 - [ ] **5.14** Species head only and orthogonal constraint only, each on C2, on
       all four models, seeds 41 to 43 (24 runs). Rule fixed before any C3 result
       (DEC-016): run whatever C3 shows, as quota allows; still the first item

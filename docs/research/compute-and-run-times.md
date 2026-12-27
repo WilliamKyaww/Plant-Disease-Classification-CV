@@ -124,6 +124,19 @@ well under a minute per run.
   probably slept), so no pop-up came. The outputs were downloaded by hand on
   27 December.
 
+### C3 smoke run (kernel version 9, 4 runs × 2 epochs)
+
+- Session about 22:29 to 23:13 on 27 December: **0.74 hours**, of which about
+  22 minutes are set-up (code download, PlantVillage, mask and background
+  checks). Seconds per epoch: ConvNeXt-Tiny 316 to 324, Swin-Tiny 305 to 307,
+  ViT-Small 299 to 300, ResNet50 295 to 296. That is 2 to 6% more than C2
+  at the same seed. Peak GPU memory 1.4 to 3.3 GB.
+- Projection for the 12 C3 runs: about 101 to 104 minutes per run, about
+  10.2 hours per lane, **about 10.6 hours of session**. The entry script now
+  starts a lane's next run only if it should end within 11 hours of the
+  session start, so a slower session stops between runs instead of hitting
+  Kaggle's 12-hour stop.
+
 ### Stress test (kernel `pdd-stress-backgrounds`)
 
 - Version 1, 11 December: 52 minutes for 36 models on 5,810 composites plus
@@ -152,8 +165,8 @@ particular is unmeasured, so those rows could be higher.
 | C2 leaf-aware augmentation | 12 | 19.7 hours (measured) | 10.2 hours (measured) | Done |
 | Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | 15.1 hours (measured) | 8.1 hours (measured) | Done |
 | Component ablation extension (ConvNeXt-Tiny, Swin-Tiny) | 12 | 15.4 hours (measured) | 8.2 hours (measured) | Done |
-| C3 smoke run (4 models × 2 epochs, PlantVillage validation only) | 4 | about 1.3 hours | about 0.5 hours | Next |
-| C3 feature-level methods (uses the C2 augmentation) | 12 | about 20 hours | about 10 hours | Phase 05 |
+| C3 smoke run (4 models × 2 epochs, PlantVillage validation only) | 4 | 0.68 hours (measured) | 0.74 hours (measured) | Done |
+| C3 feature-level methods (uses the C2 augmentation) | 12 | about 20.5 hours | about 10.6 hours | Running (version 10) |
 | Feature-level ablation, task 5.14 (DEC-016; 4 models) | 24 | about 40 hours | about 20 hours (two sessions) | After C3 |
 | **Total** | **119** | **about 130 hours** | **about 69 hours** | |
 
@@ -194,7 +207,8 @@ versions). Quota used outside this project is not visible from here.
 | Session | Start (pushed) | End | Quota used |
 | --- | --- | --- | --- |
 | Robustness version 5 (24 ablation models) | 20:02 on 27 December; queued 77 minutes, ran about 21:19 | about 21:50 | 0.5 hours (31 minutes, measured) |
-| C3 smoke run, training version 9 | 21:54 on 27 December (queued) | pending | pending |
+| C3 smoke run, training version 9 | 21:54 on 27 December; queued until about 22:29 | about 23:13 | 0.74 hours (2,653 s, measured) |
+| C3, training version 10 (12 runs) | 23:21 on 27 December (queued) | pending | pending (about 10.6 hours projected) |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
