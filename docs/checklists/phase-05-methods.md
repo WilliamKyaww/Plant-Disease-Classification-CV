@@ -67,9 +67,11 @@ Phase 03 complete (C0 is the bottom rung).
 - [x] **5.12** Ablation on ResNet50 and ViT-Small: background replacement only;
       leaf resizing only (12 runs). Evidence: run AB-1 in `EVIDENCE.md`;
       `results/v2/ablation/`.
-- [ ] **5.23** Ablation extended to ConvNeXt-Tiny and Swin-Tiny (12 runs) and the
+- [x] **5.23** Ablation extended to ConvNeXt-Tiny and Swin-Tiny (12 runs) and the
       robustness test of their ablation models (DEC-011 amendment, 2026-12-15).
-      Launched as training kernel version 8.
+      Evidence: runs AB-1 and R-AB (four models) in `EVIDENCE.md`;
+      `results/v2/ablation/four_models/`, `results/v2/robustness/ablation/four_models/`
+      (training kernel version 8, robustness kernel version 5).
 - [ ] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
 - [ ] **5.14** Species head only and orthogonal constraint only, each on C2, on
       all four models, seeds 41 to 43 (24 runs). Rule fixed before any C3 result

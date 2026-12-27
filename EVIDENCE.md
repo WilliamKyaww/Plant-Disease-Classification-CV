@@ -155,10 +155,36 @@ Protocol-v2 experiments follow. Smoke runs (S-K1, S-C3) are code checks, not res
   other backgrounds, and its clean PlantVillage score is also slightly lower
   (ResNet50 0.978 → 0.973, ViT-Small 0.988 → 0.979); the corrupted average
   follows the clean score.
-- Only ResNet50 and ViT-Small were in the ablation (DEC-011: one CNN and one
-  transformer, to fit the compute budget); ConvNeXt-Tiny and Swin-Tiny have no
-  A-BR or A-LR runs.
+- Only ResNet50 and ViT-Small were in this first run. The four-model run
+  below adds ConvNeXt-Tiny and Swin-Tiny.
 - Artefacts: `results/v2/robustness/ablation/`.
+- **Extended to four models (27 December).** Kernel `pdd-robustness` version
+  5, the same code (`92e2efe`), all 24 ablation checkpoints from
+  `pdd-ablation-checkpoints` version 2, the same sample and corruptions.
+  Queued 20:02 to about 21:19, session about 21:19 to 21:50 (31 minutes).
+  ResNet50 and ViT-Small reproduce version 4 exactly (mean corrupted
+  macro-F1 equal to 4 decimals). Mean macro-F1 over all corrupted settings,
+  C1 / A-BR / A-LR / C2:
+
+| Model | C1 | A-BR | A-LR | C2 |
+| --- | --- | --- | --- | --- |
+| ConvNeXt-Tiny | 0.797 | 0.793 | 0.850 | 0.841 |
+| Swin-Tiny | 0.786 | 0.775 | 0.832 | 0.822 |
+| ViT-Small | 0.782 | 0.776 | 0.835 | 0.840 |
+| ResNet50 | 0.723 | 0.720 | 0.774 | 0.776 |
+
+  - The two-model pattern holds for all four. Leaf resizing alone gives all
+    of C2's recovery on framing and camera quality (ConvNeXt-Tiny zoom-out
+    0.81 / 0.78 / 0.98 / 0.97, out-of-focus blur 0.36 / 0.38 / 0.49 / 0.47,
+    low resolution 0.40 / 0.42 / 0.57 / 0.54; Swin-Tiny the same pattern).
+    A-BR stays at the C1 level (seed SD of the mean 0.004 to 0.015).
+  - For ConvNeXt-Tiny and Swin-Tiny, A-LR is slightly above C2 (+0.009,
+    +0.010). That is about one seed SD, so it reads as "level".
+  - Descriptive, not tested: colour cast is the one setting where the two
+    parts pull apart. A-BR is at or above C1 for every model (for example
+    ConvNeXt-Tiny 0.91 → 0.94); A-LR is below C1 for every model (0.90, 0.86,
+    0.84, 0.85 against 0.91, 0.91, 0.88, 0.89). C2 is at or above C1.
+  - Artefacts: `results/v2/robustness/ablation/four_models/`.
 ### AB-1: component ablation (A-BR, A-LR), 2026-12-12; extended to four models 2026-12-27
 - A-BR = C1 + background replacement only; A-LR = C1 + leaf resizing only;
   seeds 41 to 43, 20 epochs, learning rates from LR-1, code `96ce187` for all

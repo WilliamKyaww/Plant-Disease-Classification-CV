@@ -33,7 +33,8 @@ ablation models done (run R-AB).
 15 December, 8.2 hours; re-scored 27 December, run AB-1 in `EVIDENCE.md`).
 The pattern holds for all four models. On Field-PV, leaf resizing alone
 nearly matches C2 for ConvNeXt-Tiny. Robustness test of all 24 ablation
-models: `pdd-robustness` version 5, pushed 20:02 on 27 December.
+models done (`pdd-robustness` version 5, 27 December; R-AB): leaf resizing
+alone gives C2's robustness gains for all four.
 
 **C3 decided and implemented** (DEC-016, the owner's decisions of
 15 December, recorded 27 December; `docs/research/c3-design.md` version 2;
@@ -41,10 +42,9 @@ models: `pdd-robustness` version 5, pushed 20:02 on 27 December.
 
 **Next, one Kaggle session at a time:**
 
-1. Robustness version 5. When it ends: update R-AB in `EVIDENCE.md` and the
-   owner's ablation note.
-2. C3 smoke run (training kernel version 9; `run_v2.py` is already queued
-   with the smoke lanes, COMMIT `7e5b2ab`): 4 models × 2 epochs, PlantVillage
+1. Done: robustness version 5 (R-AB on four models).
+2. C3 smoke run: training kernel version 9, pushed 21:54 on 27 December
+   (COMMIT `7e5b2ab`; watcher `v9`): 4 models × 2 epochs, PlantVillage
    validation only. Report peak memory, time per epoch, each loss term and
    the paper's largest cosine to the owner.
 3. If it passes: the 12 C3 runs (about 10 hours; split into two sessions if
@@ -62,7 +62,7 @@ question 5).
 
 Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1,
 C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1, ablation AB-1
-(four models), robustness R-AB (two models).
+(four models), robustness R-AB (four models).
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638

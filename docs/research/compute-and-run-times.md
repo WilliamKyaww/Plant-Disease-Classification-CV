@@ -103,6 +103,8 @@ well under a minute per run.
 
 - Version 1 (C0 models), version 2 (C1 models) and version 3 (C2 models, 18 minutes) and version 4 (both ablation conditions, 17 minutes): about 20 minutes each, of
   which most is testing 12 checkpoints on 12 corruptions at 5 strengths.
+- Version 5 (24 ablation models, 27 December): 31 minutes, after 77 minutes
+  in Kaggle's queue (the longest wait so far).
 
 ### Ablation runs AB-1 (kernel version 7, 12 runs)
 
@@ -191,7 +193,8 @@ versions). Quota used outside this project is not visible from here.
 
 | Session | Start (pushed) | End | Quota used |
 | --- | --- | --- | --- |
-| Robustness version 5 (24 ablation models) | 20:02 on 27 December (queued) | pending | pending |
+| Robustness version 5 (24 ablation models) | 20:02 on 27 December; queued 77 minutes, ran about 21:19 | about 21:50 | 0.5 hours (31 minutes, measured) |
+| C3 smoke run, training version 9 | 21:54 on 27 December (queued) | pending | pending |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for
