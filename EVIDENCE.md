@@ -143,6 +143,16 @@ Protocol-v2 experiments follow. Smoke runs (S-K1, S-C3) are code checks, not res
   ConvNeXt-Tiny (0.34 → 0.54, about 6 of 30 images) is within noise.
 - Tomato Late Blight's share of all external predictions: PlantDoc 35.9% →
   34.8%, Field-PV 27.8% → 29.6% (C2 → C3).
+- **Against the paper's figure** (descriptive; accuracy on all 227 Field-PV
+  images of our 15 classes, no DEC-014 exclusion, the paper's measure).
+  - Ours, seed means: ResNet50 C1 0.417 → C3 0.587 (best seed 0.617);
+    ConvNeXt-Tiny 0.454 → 0.626 (best seed 0.643); Swin-Tiny 0.604; ViT-Small
+    0.593 at C3.
+  - Gui et al., counted from their Table 3 (38-way ResNet50, one run):
+    baseline 0.282 → full method 0.696.
+  - Ours starts higher and ends lower. Their figure involved settings
+    chosen on Field-PV and a different training recipe (paper note, points
+    1 and 5), so the comparison is a reference, not a test.
 - **Reading.** C3 minus C2 identifies the joint effect of the two additions
   as defined in DEC-016. It is not distinguishable from zero for any model.
   Separating the two parts is task 5.14 (DEC-016: run whatever C3 shows).
