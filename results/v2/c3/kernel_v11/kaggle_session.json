@@ -1,0 +1,49 @@
+{
+  "commit": "7e5b2ab9cdf237c3ed4b097d2cb6ec3d41f72cb8",
+  "lanes": [
+    [
+      [
+        "--models",
+        "resnet50",
+        "--lr",
+        "3e-4",
+        "--seeds",
+        "43",
+        "--condition",
+        "C3",
+        "--epochs",
+        "20",
+        "--num-workers",
+        "2"
+      ]
+    ],
+    [
+      [
+        "--models",
+        "vit_small",
+        "--lr",
+        "3e-5",
+        "--seeds",
+        "43",
+        "--condition",
+        "C3",
+        "--epochs",
+        "20",
+        "--num-workers",
+        "2"
+      ]
+    ]
+  ],
+  "exit_codes": {
+    "0": [
+      0
+    ],
+    "1": [
+      0
+    ]
+  },
+  "skipped_for_time_budget": {},
+  "session_budget_hours": 11.0,
+  "session_seconds": 7199,
+  "plantvillage_root": "/kaggle/input/datasets/williamkyaww/pdd-plantvillage-15class"
+}

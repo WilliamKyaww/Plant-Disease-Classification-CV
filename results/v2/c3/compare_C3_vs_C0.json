@@ -1,0 +1,207 @@
+{
+ "n_resamples": 10000,
+ "p_resolution": 0.0001,
+ "seeds": [
+  41,
+  42,
+  43
+ ],
+ "datasets": {
+  "plantdoc": {
+   "classes": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    14
+   ],
+   "n_external": 1015,
+   "models": {
+    "convnext_tiny": {
+     "external_b": 0.23746099687884273,
+     "external_a": 0.3279581500069407,
+     "external_change": 0.09049715312809795,
+     "external_change_ci": [
+      0.06886153124207103,
+      0.11215503728589926
+     ],
+     "gap_b": 0.7568417740055507,
+     "gap_a": 0.6636172256397823,
+     "gap_change": -0.09322454836576843,
+     "gap_change_ci": [
+      -0.11547236100756177,
+      -0.07112078013155478
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "resnet50": {
+     "external_b": 0.17091808563358238,
+     "external_a": 0.31288851160885706,
+     "external_change": 0.14197042597527468,
+     "external_change_ci": [
+      0.11807107739798633,
+      0.16472371030954983
+     ],
+     "gap_b": 0.8189729569872695,
+     "gap_a": 0.6760548095650902,
+     "gap_change": -0.14291814742217923,
+     "gap_change_ci": [
+      -0.16621475854939402,
+      -0.11908515043171582
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "swin_tiny": {
+     "external_b": 0.20723671697650578,
+     "external_a": 0.3218102672817053,
+     "external_change": 0.11457355030519953,
+     "external_change_ci": [
+      0.09085949659850452,
+      0.13761031206292604
+     ],
+     "gap_b": 0.7882096669567463,
+     "gap_a": 0.6689719047692537,
+     "gap_change": -0.1192377621874926,
+     "gap_change_ci": [
+      -0.1426854489135938,
+      -0.09507665624289394
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "vit_small": {
+     "external_b": 0.20709766322533385,
+     "external_a": 0.27194108739842743,
+     "external_change": 0.06484342417309358,
+     "external_change_ci": [
+      0.044849651745247104,
+      0.08427389581937679
+     ],
+     "gap_b": 0.7878640533843093,
+     "gap_a": 0.715396625902909,
+     "gap_change": -0.07246742748140034,
+     "gap_change_ci": [
+      -0.09231538730092465,
+      -0.05170075538460655
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    }
+   }
+  },
+  "field_pv": {
+   "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_external": 221,
+   "models": {
+    "convnext_tiny": {
+     "external_b": 0.3299191599616664,
+     "external_a": 0.5461606765464394,
+     "external_change": 0.21624151658477303,
+     "external_change_ci": [
+      0.16759397030901824,
+      0.26263369053681473
+     ],
+     "gap_b": 0.6646289847825646,
+     "gap_a": 0.4425208738890194,
+     "gap_change": -0.2221081108935452,
+     "gap_change_ci": [
+      -0.2681949624190585,
+      -0.17291113174068332
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "resnet50": {
+     "external_b": 0.26825408789167415,
+     "external_a": 0.5139956531962463,
+     "external_change": 0.24574156530457214,
+     "external_change_ci": [
+      0.1955084679186086,
+      0.2990948873757216
+     ],
+     "gap_b": 0.7220960691001811,
+     "gap_a": 0.47313468270922343,
+     "gap_change": -0.24896138639095766,
+     "gap_change_ci": [
+      -0.30267778799160805,
+      -0.198232995741058
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "swin_tiny": {
+     "external_b": 0.2937629777394414,
+     "external_a": 0.5089582178311803,
+     "external_change": 0.21519524009173896,
+     "external_change_ci": [
+      0.1676496679293642,
+      0.2624877599301961
+     ],
+     "gap_b": 0.7011127741210499,
+     "gap_a": 0.47715514030182815,
+     "gap_change": -0.22395763381922174,
+     "gap_change_ci": [
+      -0.27164321967390426,
+      -0.1760286883367788
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    },
+    "vit_small": {
+     "external_b": 0.2633890416691001,
+     "external_a": 0.49299577987921145,
+     "external_change": 0.22960673821011135,
+     "external_change_ci": [
+      0.1793658095452879,
+      0.2767555999418043
+     ],
+     "gap_b": 0.7315316827186296,
+     "gap_a": 0.49043495587643277,
+     "gap_change": -0.2410967268421968,
+     "gap_change_ci": [
+      -0.28856327953226346,
+      -0.19089176825371282
+     ],
+     "p_raw": 0.0,
+     "p_holm": 0.0,
+     "p_below_resolution": true
+    }
+   }
+  }
+ },
+ "note": "Positive external_change: the higher rung scores better on the external set. Negative gap_change: the gap narrowed (a narrower gap can also come from a lower PlantVillage score; both scores are given). p is for external_change, Holm across all. p_below_resolution: no resample crossed zero; report as p < p_resolution, not 0.",
+ "a": "C3",
+ "b": "C0"
+}
