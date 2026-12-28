@@ -19,7 +19,7 @@ import zipfile
 
 COMMIT = "92e2efe5b4481570e74f5370be0b830ab2882225"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
-CONDITIONS = ["A-BR", "A-LR"]
+CONDITIONS = ["C3"]  # C3 checkpoints (plain 15-class models) from pdd-c3-checkpoints
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 
