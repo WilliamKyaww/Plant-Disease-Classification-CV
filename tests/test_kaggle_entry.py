@@ -67,12 +67,11 @@ class TestKaggleEntry(unittest.TestCase):
         self.assertFalse(should(9.5 * h, [1.6 * h, 1.8 * h], budget_s=11 * h))      # would end at 11.3 h
         self.assertFalse(should(9.5 * h, [], budget_s=11 * h, first_estimate_s=1.9 * h))
 
-    def test_c3_lanes_cover_every_model_and_seed_once(self):
+    def test_queued_runs_are_unique_and_leaf_aware_runs_get_their_assets(self):
         runs = [(c[c.index("--models") + 1], c[c.index("--seeds") + 1], c[c.index("--condition") + 1])
                 for lane in self.entry.LANES for c in lane]
+        self.assertEqual(len(runs), len(set(runs)))
         if {r[2] for r in runs} == {"C3"}:
-            self.assertEqual(sorted(runs), sorted({(m, s, "C3") for m in ("resnet50", "convnext_tiny", "vit_small",
-                                                                          "swin_tiny") for s in ("41", "42", "43")}))
             self.assertTrue(self.entry.needs_external(self.entry.LANES))
             self.assertTrue(self.entry.needs_leaf_assets(self.entry.LANES))
 

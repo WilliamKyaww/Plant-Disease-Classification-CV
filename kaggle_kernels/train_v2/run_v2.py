@@ -39,14 +39,14 @@ CHECK_WEIGHTS = False  # done in smoke run S-K1 (results/v2/smoke/2026-12-09-kag
 # command per run, the slower model of each lane first, so the time budget
 # below can stop a lane between runs. Evaluated on all four sets (runner
 # default), so PlantDoc and Field-PV are staged. Two loader workers, as C2.
-# Smoke run version 9 measured 295 to 324 s per epoch (C2: 298 to 307 s), so
-# each lane needs about 10 hours; the budget keeps the session under 12.
+# Version 10 completed 10 of the 12 runs in 9.35 hours and skipped the last run
+# of each lane under the time budget (resnet50 and vit_small, seed 43). This
+# follow-up session (version 11) runs exactly those two, one per GPU, with the
+# same code commit.
 _C3 = ["--condition", "C3", "--epochs", "20", "--num-workers", "2"]
 LANES = [
-    [["--models", "convnext_tiny", "--lr", "1e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")]
-    + [["--models", "resnet50", "--lr", "3e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")],
-    [["--models", "swin_tiny", "--lr", "1e-4", "--seeds", s, *_C3] for s in ("41", "42", "43")]
-    + [["--models", "vit_small", "--lr", "3e-5", "--seeds", s, *_C3] for s in ("41", "42", "43")],
+    [["--models", "resnet50", "--lr", "3e-4", "--seeds", "43", *_C3]],
+    [["--models", "vit_small", "--lr", "3e-5", "--seeds", "43", *_C3]],
 ]
 # Kaggle stops a session at 12 hours. A lane starts its next run only if that
 # run should end within SESSION_BUDGET_H of the session start (set-up included).
