@@ -1,7 +1,8 @@
 # Phase 05: Methods (C1 to C3)
 
 **Status:** In progress (C1 complete 2026-12-10; C2 complete 2026-12-11;
-ablation complete 2026-12-12; C3 next).
+ablation complete 2026-12-12, four models 2026-12-27; C3 complete
+2026-12-28; task 5.14 next).
 
 ## Objective
 
@@ -78,10 +79,9 @@ Phase 03 complete (C0 is the bottom rung).
       Evidence: runs AB-1 and R-AB (four models) in `EVIDENCE.md`;
       `results/v2/ablation/four_models/`, `results/v2/robustness/ablation/four_models/`
       (training kernel version 8, robustness kernel version 5).
-- [~] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
-  - Remaining: ResNet50 and ViT-Small seed 43 (training version 11, running).
-    Smoke run S-C3 passed (27 December); version 10 completed the other 10
-    runs (28 December).
+- [x] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
+      Evidence: run C3-1 in `EVIDENCE.md` (training versions 10 and 11);
+      `results/v2/c3/`; checkpoints in `pdd-c3-checkpoints`.
 - [ ] **5.14** Species head only and orthogonal constraint only, each on C2, on
       all four models, seeds 41 to 43 (24 runs). Rule fixed before any C3 result
       (DEC-016): run whatever C3 shows, as quota allows; still the first item

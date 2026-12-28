@@ -69,6 +69,87 @@ Protocol-v2 experiments follow. Smoke runs (S-K1, S-C3) are code checks, not res
 - Artefacts: `results/v2/c0/` (`gap_table.csv`, `per_class.csv`,
   `scores.json` with confusion matrices, run records and per-image logits).
 
+### C3-1: C3 (species head and channel orthogonal constraint on C2), 2026-12-28
+- Definitions: DEC-016, `docs/research/c3-design.md` version 2. Code
+  `7e5b2ab` (clean), 2 × T4, timm 1.0.30, the C2 recipe and learning rates,
+  seeds 41 to 43, 20 epochs.
+  - Kernel `pdd-train-v2` version 10: session about 23:27 on 27 December to
+    08:48 on 28 December (9.35 hours), 10 runs. ResNet50 and ViT-Small seed
+    43 were skipped by the 11-hour session budget.
+  - Version 11 ran those two: session about 14:06 to 16:06 on 28 December
+    (2.0 hours).
+  - 12 runs complete, no resumes; training 102 to 109 minutes per run (C2:
+    95 to 103). Checkpoint, output and species-output hashes were re-checked
+    after download. Checkpoints are in private dataset `pdd-c3-checkpoints`.
+  - Scored once, after all 12 existed, with the analysis fixed in DEC-016:
+    DEC-014 exclusions, support 5, full space, 10,000 paired resamples, Holm
+    across 8. Output hashes, run identifiers and seeds were checked.
+  - Artefacts: `results/v2/c3/`.
+- **Main comparison, macro-F1 C2 → C3** (seed means; change with 95% paired
+  interval; Holm p). **No model changes significantly on either set.**
+
+| Model | PlantDoc | Field-PV |
+| --- | --- | --- |
+| ConvNeXt-Tiny | 0.333 → 0.328, −0.005 [−0.020, +0.010], p = 1.00 | 0.516 → 0.546, +0.030 [−0.011, +0.068], p = 0.90 |
+| Swin-Tiny | 0.321 → 0.322, +0.000 [−0.013, +0.013], p = 1.00 | 0.484 → 0.509, +0.025 [−0.001, +0.050], p = 0.49 |
+| ViT-Small | 0.270 → 0.272, +0.002 [−0.009, +0.013], p = 1.00 | 0.493 → 0.493, −0.000 [−0.027, +0.025], p = 1.00 |
+| ResNet50 | 0.301 → 0.313, +0.011 [−0.003, +0.026], p = 0.87 | 0.511 → 0.514, +0.003 [−0.029, +0.033], p = 1.00 |
+
+  - Every interval includes zero. The largest point changes (Field-PV
+    ConvNeXt-Tiny +0.030, Swin-Tiny +0.025) are about one C2 seed SD
+    (0.029 and 0.007 to 0.015). On PlantDoc the changes are −0.005 to
+    +0.011, against seed SDs of 0.004 to 0.017.
+  - The intervals rule out a gain larger than about +0.03 on PlantDoc and
+    +0.07 on Field-PV. C2 had added +0.06 to +0.14 and +0.17 to +0.23.
+- Against C0, every change is significant (`compare_C3_vs_C0.json`, Holm
+  across 8, all p < 0.0001): PlantDoc +0.065 to +0.142, Field-PV +0.215 to
+  +0.246. These are about C2's gains over C0 (+0.063 to +0.131 and +0.186 to
+  +0.243).
+- PlantVillage test macro-F1, all 15 classes, per run: 0.981 to 0.992 (C2
+  per run 0.982 to 0.991). On matched classes: PlantDoc 0.987 to 0.992, Field-PV
+  0.983 to 0.989.
+- **Gaps** (PlantVillage matched minus external, 95% interval): PlantDoc
+  ConvNeXt-Tiny 0.664 [0.640, 0.687], ResNet50 0.676, Swin-Tiny 0.669,
+  ViT-Small 0.715; Field-PV 0.443 [0.399, 0.498], 0.473, 0.477, 0.490.
+- **Family comparison at C3** (gap, `statistics.json`, Holm across 6). The
+  pattern is the same as at C2. On PlantDoc the transformers lose more than
+  the CNNs (+0.022 [+0.008, +0.037], Holm p = 0.010), and ViT-Small loses
+  more than ResNet50 (+0.039, Holm p = 0.002). Swin-Tiny against
+  ConvNeXt-Tiny is not significant (+0.005, p = 0.80). On Field-PV no pair
+  differs (Holm p ≥ 0.32).
+- **Species head** (PlantVillage validation only, DEC-016): crop accuracy
+  0.998 to 1.000 per run. Per-crop recall: pepper 1.000, potato 0.993 to
+  0.996, tomato 0.999. The disease-derived crop accuracy on the same images
+  is 0.999 to 1.000.
+- **Training diagnostics** (seed means, epoch 1 → epoch 20).
+  - Mean squared cosine: ConvNeXt-Tiny 0.130 → 0.137, Swin-Tiny 0.225 →
+    0.140, ViT-Small 0.102 → 0.060, ResNet50 0.127 → 0.072.
+  - The paper's largest |cosine| stays high: 0.96, 0.98, 0.90; ResNet50
+    1.000 throughout.
+  - Species loss falls to 0.008 to 0.012. Skipped scaler steps: 4 to 10 per
+    run out of 8,920, in epoch 1 and then scattered through training, as
+    expected from the scaler's periodic growth and back-off. Peak GPU memory
+    1.4 to 2.6 GB.
+  - Epoch-1 validation accuracy is lower than C2 for all four models (for
+    example ConvNeXt-Tiny 0.826 against 0.886). By epoch 5 it is level
+    (0.954 to 0.979 against 0.963 to 0.975). The final validation loss is
+    within 0.005 of C2's.
+- **Coarse tasks** (`coarse_tasks.json`; descriptive). Disease-derived crop
+  accuracy is a little higher than at C2 for all eight model × set cases:
+  PlantDoc 0.766 to 0.826 (C2 0.764 to 0.808), Field-PV 0.854 to 0.891 (C2
+  0.843 to 0.876). No interval was computed. Specificity (healthy called
+  healthy) is still low: PlantDoc 0.24 to 0.45, Field-PV 0.37 to 0.54, out of
+  124 and 30 healthy images. Seed SD reaches 0.11, so the Field-PV rise for
+  ConvNeXt-Tiny (0.34 → 0.54, about 6 of 30 images) is within noise.
+- Tomato Late Blight's share of all external predictions: PlantDoc 35.9% →
+  34.8%, Field-PV 27.8% → 29.6% (C2 → C3).
+- **Reading.** C3 minus C2 identifies the joint effect of the two additions
+  as defined in DEC-016. It is not distinguishable from zero for any model.
+  Separating the two parts is task 5.14 (DEC-016: run whatever C3 shows).
+  The smoke run's measurement that the orthogonal term's gradient is about
+  1 to 3% of the disease term's is consistent with a small effect. It does
+  not establish one, and no α was changed.
+
 ### C2-1: C2 (background replacement and leaf resizing), 2026-12-11
 - Kernel `pdd-train-v2` version 6, code `96ce187` (clean), 2 × T4, same
   environment as C0-1; masks `pdd-leaf-masks-v1`, 123 training backgrounds

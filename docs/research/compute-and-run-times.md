@@ -146,8 +146,9 @@ well under a minute per run.
   finished on each lane. The sixth (ResNet50 and ViT-Small, seed 43) would
   have ended at about 11.2 hours, past the 11-hour budget, so both were
   skipped as designed; nothing was lost or half-run.
-- Version 11 runs the two skipped runs, one per GPU (pushed 12:21 on
-  28 December; about 2.2 hours with set-up).
+- Version 11 ran the two skipped runs, one per GPU. Pushed 12:21 on
+  28 December, queued for about 1 hour 45 minutes, session about 14:06 to
+  16:06: **2.0 hours** (7,199 s), with training 102 and 104 minutes.
 - Lesson for 12-run C2-type sessions: at about 105 minutes per run, six runs
   per lane need about 11.2 hours with set-up, just over the budget. Plan 10
   runs per session (five per lane), or 12 only for the faster conditions.
@@ -183,7 +184,7 @@ particular is unmeasured, so those rows could be higher.
 | Component ablation (ResNet50, ViT-Small; one C2 augmentation each) | 12 | 15.1 hours (measured) | 8.1 hours (measured) | Done |
 | Component ablation extension (ConvNeXt-Tiny, Swin-Tiny) | 12 | 15.4 hours (measured) | 8.2 hours (measured) | Done |
 | C3 smoke run (4 models × 2 epochs, PlantVillage validation only) | 4 | 0.68 hours (measured) | 0.74 hours (measured) | Done |
-| C3 feature-level methods (uses the C2 augmentation) | 12 | about 21 hours | 9.35 hours (version 10, 10 runs) + about 2.2 (version 11, 2 runs) | 10 done; 2 running |
+| C3 feature-level methods (uses the C2 augmentation) | 12 | 21.0 hours (measured) | 9.35 hours (version 10, 10 runs) + 2.0 (version 11, 2 runs) | Done |
 | Feature-level ablation, task 5.14 (DEC-016; 4 models) | 24 | about 40 hours | about 20 hours (two sessions) | After C3 |
 | **Total** | **119** | **about 130 hours** | **about 69 hours** | |
 
@@ -226,7 +227,8 @@ versions). Quota used outside this project is not visible from here.
 | Robustness version 5 (24 ablation models) | 20:02 on 27 December; queued 77 minutes, ran about 21:19 | about 21:50 | 0.5 hours (31 minutes, measured) |
 | C3 smoke run, training version 9 | 21:54 on 27 December; queued until about 22:29 | about 23:13 | 0.74 hours (2,653 s, measured) |
 | C3, training version 10 (10 of 12 runs; 2 skipped by the time budget) | 23:21 on 27 December; queued until about 23:27 | about 08:48 on 28 December | 9.35 hours (33,667 s, measured) |
-| C3, training version 11 (the 2 skipped runs) | 12:21 on 28 December (queued) | pending | pending (about 2.2 hours projected) |
+| C3, training version 11 (the 2 skipped runs) | 12:21 on 28 December; queued until about 14:06 | about 16:06 | 2.0 hours (7,199 s, measured) |
+| Robustness version 6 (12 C3 models) | 16:47 on 28 December (queued) | pending | pending (about 0.4 hours projected) |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for

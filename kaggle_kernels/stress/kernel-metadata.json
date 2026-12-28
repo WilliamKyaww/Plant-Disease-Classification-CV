@@ -12,9 +12,8 @@
     "docker_image":  "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
     "dataset_sources":  [
                             "williamkyaww/pdd-plantvillage-15class",
-                            "williamkyaww/pdd-c0-checkpoints",
-                            "williamkyaww/pdd-c1-checkpoints",
                             "williamkyaww/pdd-c2-checkpoints",
+                            "williamkyaww/pdd-c3-checkpoints",
                             "williamkyaww/pdd-leaf-masks-v1",
                             "williamkyaww/pdd-backgrounds-v1"
                         ],

@@ -4,8 +4,8 @@ Kaggle entry script for the similar-colour background stress test (task 5.21).
 1. Download the repository archive of COMMIT from GitHub.
 2. Verify the attached PlantVillage images, leaf masks and backgrounds against
    their frozen manifests.
-3. Find the attached C0, C1 and C2 run folders (datasets
-   williamkyaww/pdd-c{0,1,2}-checkpoints); src.robustness.find_runs checks every
+3. Find the attached run folders of CONDITIONS (datasets
+   williamkyaww/pdd-<condition>-checkpoints); src.robustness.find_runs checks every
    checkpoint against its run record.
 4. Score every model on the original test sample and on the composites.
 
@@ -22,7 +22,7 @@ import zipfile
 
 COMMIT = "de8b2e641c0a7ce13311812d0b901d621ff5345e"
 REPO = "WilliamKyaww/Plant-Disease-Classification-CV"
-CONDITIONS = "C0,C1,C2"
+CONDITIONS = "C2,C3"  # version 2: C3, with C2 again as a check that the composites reproduce
 WORK = "/kaggle/working"
 CODE = "/tmp/pdd/code"
 

@@ -36,30 +36,29 @@ nearly matches C2 for ConvNeXt-Tiny. Robustness test of all 24 ablation
 models done (`pdd-robustness` version 5, 27 December; R-AB): leaf resizing
 alone gives C2's robustness gains for all four.
 
-**C3 decided and implemented** (DEC-016, the owner's decisions of
-15 December, recorded 27 December; `docs/research/c3-design.md` version 2;
-`src/c3.py`, 209 tests pass). Not yet run.
+**C3 complete** (DEC-016; run C3-1, training versions 10 and 11, scored
+28 December). No model changes significantly against C2 on either external
+set (−0.005 to +0.030 macro-F1, all Holm p ≥ 0.49). The family pattern is
+unchanged from C2.
 
 **Next, one Kaggle session at a time:**
 
 1. Done: robustness version 5 (R-AB on four models).
 2. Done: C3 smoke run S-C3 (training version 9, passed; `EVIDENCE.md`).
-3. **C3 runs.** Version 10 (23:27 to 08:48, 9.35 hours) completed 10 of 12;
-   ResNet50 and ViT-Small seed 43 were skipped by the time budget. Their
-   records and outputs are hash-checked and in `results/v2/c3/runs/`;
-   checkpoints staged in `pdd_kaggle_outputs/upload_c3_ckpt/`. **Running:
-   version 11**, the two skipped runs (pushed 12:21 on 28 December; watcher
-   `v11`). When it ends: copy its two runs the same way, upload all 12
-   checkpoints as private dataset `pdd-c3-checkpoints`, then score. No C3
-   score has been computed yet; scoring waits for all 12.
-4. Then score C3 against C2 (`score_external`, `compare_conditions`,
-   `coarse_tasks`; Holm across 8), run the robustness and stress tests on the
-   C3 models, and launch the 24 runs of task 5.14. This week's quota after
-   C3 is about 18 hours (used: robustness 0.5, smoke 0.74, C3 about 10.6), so
-   one 12-run session of 5.14 fits before the reset at about midnight on
-   1/2 January, and the rest after it. Task 5.14's conditions are not
-   implemented yet: they are C3 with one of the two terms removed, and
-   need a short design addendum (identifiers and the record) before coding.
+3. Done: C3 (12 runs, versions 10 and 11; scored; run C3-1).
+4. **Running: robustness test of the C3 models**, `pdd-robustness` version
+   6 (code `92e2efe`, pushed 16:47 on 28 December; watcher `rob6`).
+5. Next: the stress test of the C3 models. `kaggle_kernels/stress` is
+   prepared but not pushed: version 2, conditions C2 and C3, code
+   `de8b2e6`, with C2 as a check that the composites reproduce. Push it
+   after robustness version 6 ends.
+6. Then task 5.14 (24 runs). Its conditions are not implemented: they are
+   C3 with one term removed. They need a short design addendum (condition
+   names, identifiers, record) before coding. At about 105 minutes per run,
+   plan 10 runs per session. Quota this week: about 13.3 hours used
+   (robustness 0.5, smoke 0.74, C3 9.35 + 2.0, robustness version 6 about
+   0.4, stress about 0.7), so one 10-run session fits before the reset at
+   about midnight on 1/2 January.
 
 Weekly quota resets about midnight between Friday and Saturday (UK); the
 last reset was about midnight on 25/26 December.
@@ -68,9 +67,9 @@ Waiting on the owner: DEC-015 tiers C and D (real-world testing in winter,
 after Derby College), and whether to track the run records in Git (see open
 question 5).
 
-Evidence so far: smoke run S-K1, learning-rate check LR-1, baselines C0-1,
-C1-1, C2-1, robustness R-C0, R-C1 and R-C2, stress test S-BG1, ablation AB-1
-(four models), robustness R-AB (four models).
+Evidence so far: smoke runs S-K1 and S-C3, learning-rate check LR-1,
+baselines C0-1, C1-1, C2-1, C3-1, robustness R-C0, R-C1 and R-C2, stress
+test S-BG1, ablation AB-1 (four models), robustness R-AB (four models).
 Repository: `WilliamKyaww/Plant-Disease-Classification-CV`.
 
 On Kaggle: private dataset `williamkyaww/pdd-plantvillage-15class` (20,638
