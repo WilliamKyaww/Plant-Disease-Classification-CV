@@ -146,7 +146,10 @@ class Data:
         self.coarse = {c: _json(f"{COND_DIRS[c]}/coarse_tasks.json") for c in self.conditions}
         self.robustness = {c: _json(f) for c, f in ROBUSTNESS.items() if _json(f) is not None}
         self.stress = {}
-        for p in sorted(glob.glob(os.path.join(RESULTS, "stress", "**", "stress_backgrounds.json"), recursive=True)):
+        # The first stress run (results/v2/stress/) comes first; later runs sit in subfolders, so a
+        # condition repeated as a reproduction check is shown from its original run.
+        for p in sorted(glob.glob(os.path.join(RESULTS, "stress", "**", "stress_backgrounds.json"), recursive=True),
+                        key=lambda q: (q.count(os.sep), q)):
             with open(p, encoding="utf-8") as handle:
                 data = json.load(handle)
             rel = os.path.relpath(p, RESULTS).replace("\\", "/")
