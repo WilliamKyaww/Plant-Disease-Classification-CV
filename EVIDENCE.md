@@ -384,6 +384,33 @@ Two-model analysis as first recorded (12 December; ResNet50 and ViT-Small;
     gains over C1 against C2 gain: ResNet50 PlantDoc 0.132 / 0.139, Field-PV
     0.214 / 0.227; ViT-Small 0.048 / 0.057 and 0.187 / 0.194).
 - PlantVillage test macro-F1: A-BR 0.976–0.986, A-LR 0.989–0.991.
+### S-BG2: similar-colour stress test of the C3 models, 2026-12-28
+- Kernel `pdd-stress-backgrounds` version 2, code `de8b2e6` (as S-BG1),
+  checkpoints from `pdd-c2-checkpoints` and `pdd-c3-checkpoints` (24 runs,
+  hashes checked). Pushed 18:49; session about 20:00 to 20:36 (2,174 s).
+- **Reproduction.** C2 was run again. All 40 summary values (accuracy and
+  macro-F1, 4 models × 5 groups) equal S-BG1's exactly, and the composite
+  list (`stress_composites.csv`) is byte-identical. So the C2 and C3
+  numbers below come from the same 5,810 composites.
+- Accuracy, seed means, C2 → C3 (original background; all composites;
+  similar / medium / distinct):
+
+| Model | Original | All composites | Similar | Medium | Distinct |
+| --- | --- | --- | --- | --- | --- |
+| ConvNeXt-Tiny | 0.984 → 0.983 | 0.973 → 0.968 | 0.975 → 0.969 | 0.972 → 0.966 | 0.977 → 0.977 |
+| Swin-Tiny | 0.987 → 0.986 | 0.976 → 0.976 | 0.973 → 0.975 | 0.974 → 0.974 | 0.987 → 0.984 |
+| ViT-Small | 0.985 → 0.984 | 0.962 → 0.961 | 0.961 → 0.956 | 0.960 → 0.959 | 0.973 → 0.973 |
+| ResNet50 | 0.989 → 0.990 | 0.975 → 0.974 | 0.974 → 0.976 | 0.975 → 0.973 | 0.979 → 0.973 |
+
+- Every change is 0.006 or less. Seed SD on all composites is 0.002 to
+  0.004 at C3. ConvNeXt-Tiny's −0.005 is about twice its SD, but small.
+  C3 keeps C2's robustness to unseen backgrounds, with no colour-group
+  effect. The caveat of S-BG1 still applies: C2 and C3 trained with the
+  same compositing method, so this shows transfer to new backgrounds, not
+  to real photographs.
+- Artefacts: `results/v2/stress/c3/` (the composite list is the same as
+  in `results/v2/stress/` and is not duplicated).
+
 ### S-BG1: similar-colour background stress test, 2026-12-11
 - Kernel `pdd-stress-backgrounds` version 1, code `de8b2e6`; checkpoints from
   `pdd-c{0,1,2}-checkpoints` (36 runs, hashes checked); rules in

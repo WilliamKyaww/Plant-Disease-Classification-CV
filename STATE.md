@@ -47,18 +47,17 @@ unchanged from C2.
 2. Done: C3 smoke run S-C3 (training version 9, passed; `EVIDENCE.md`).
 3. Done: C3 (12 runs, versions 10 and 11; scored; run C3-1).
 4. Done: robustness test of the C3 models (R-C3; no change from C2).
-5. **Running: stress test of the C3 models**, `pdd-stress-backgrounds`
-   version 2 (conditions C2 and C3, code `de8b2e6`, C2 repeated as a
-   reproduction check; pushed 18:49 on 28 December; watcher `stress2`).
-   When it ends: copy to `results/v2/stress/c3/`, check that the C2 numbers
-   reproduce S-BG1, record S-BG2, regenerate the results page and move DD-18.
+5. Done: stress test of the C3 models (S-BG2; C2 reproduced S-BG1 exactly;
+   C3 no different from C2).
 6. Then task 5.14 (24 runs). Its conditions are not implemented: they are
    C3 with one term removed. They need a short design addendum (condition
    names, identifiers, record) before coding. At about 105 minutes per run,
    plan 10 runs per session. Quota this week: about 13.3 hours used
-   (robustness 0.5, smoke 0.74, C3 9.35 + 2.0, robustness version 6 about
-   0.4, stress about 0.7), so one 10-run session fits before the reset at
-   about midnight on 1/2 January.
+   (robustness 0.5, smoke 0.74, C3 9.35 + 2.0, robustness version 6 0.3,
+   stress version 2 0.6; about 13.5 hours in all), so one 10-run session
+   fits before the reset at about midnight on 1/2 January.
+7. Waiting on the owner: DD-32, whether to push for higher scores (options
+   in the 28 December journal).
 
 Weekly quota resets about midnight between Friday and Saturday (UK); the
 last reset was about midnight on 25/26 December.

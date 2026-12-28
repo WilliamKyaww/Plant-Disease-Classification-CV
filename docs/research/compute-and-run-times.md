@@ -161,7 +161,9 @@ well under a minute per run.
 ### Stress test (kernel `pdd-stress-backgrounds`)
 
 - Version 1, 11 December: 52 minutes for 36 models on 5,810 composites plus
-  the original images. Making the composites runs on the CPU, once per
+  the original images.
+- Version 2, 28 December: 36 minutes for 24 models (C2 and C3), after about
+  70 minutes in the queue. Making the composites runs on the CPU, once per
   composite, shared by all models.
 
 ### Historical benchmark H-P2 (March 2026, protocol v1, for comparison)
@@ -232,7 +234,7 @@ versions). Quota used outside this project is not visible from here.
 | C3, training version 10 (10 of 12 runs; 2 skipped by the time budget) | 23:21 on 27 December; queued until about 23:27 | about 08:48 on 28 December | 9.35 hours (33,667 s, measured) |
 | C3, training version 11 (the 2 skipped runs) | 12:21 on 28 December; queued until about 14:06 | about 16:06 | 2.0 hours (7,199 s, measured) |
 | Robustness version 6 (12 C3 models) | 16:47 on 28 December; queued until about 18:27 | about 18:46 | 0.3 hours (19 minutes, measured) |
-| Stress test version 2 (C2 and C3, 24 models) | 18:49 on 28 December (queued) | pending | pending (about 0.6 hours projected) |
+| Stress test version 2 (C2 and C3, 24 models) | 18:49 on 28 December; queued until about 20:00 | about 20:36 | 0.6 hours (2,174 s, measured) |
 
 Kaggle's own counter on the account settings page is the authority; these
 figures are session lengths from the logs. The ablation and C3 are planned for

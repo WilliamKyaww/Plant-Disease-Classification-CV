@@ -80,9 +80,11 @@ Tier A: digital simulation of real-world conditions.
       applied to the PlantVillage test partition with a fixed seed.
       Evidence: `src/corruptions.py` (12 corruptions × 5 severities; tests in
       `tests/test_robustness.py`); run R-C0 in `EVIDENCE.md`.
-- [ ] **6.16** Background substitution at test time: PlantVillage test leaves
+- [x] **6.16** Background substitution at test time: PlantVillage test leaves
       composited onto real backgrounds, including similar-green ones (shares
       5.21).
+      Evidence: runs S-BG1 (C0 to C2) and S-BG2 (C3, with C2 reproduced) in
+      `EVIDENCE.md`; `results/v2/stress/`.
 - [x] **6.17** Robustness curves per model and condition: macro-F1 against
       severity; area under the curve as one number per model.
       Evidence: runs R-C0, R-C1, R-C2, R-C3 and R-AB in `EVIDENCE.md`; curves
