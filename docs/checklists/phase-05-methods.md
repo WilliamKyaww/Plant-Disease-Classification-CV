@@ -79,8 +79,9 @@ Phase 03 complete (C0 is the bottom rung).
       `results/v2/ablation/four_models/`, `results/v2/robustness/ablation/four_models/`
       (training kernel version 8, robustness kernel version 5).
 - [~] **5.13** C3: C2 plus species head and orthogonal constraint (12 runs).
-  - Remaining: the runs themselves. Smoke run S-C3 passed (27 December);
-    training kernel version 10 launched 23:21 on 27 December.
+  - Remaining: ResNet50 and ViT-Small seed 43 (training version 11, running).
+    Smoke run S-C3 passed (27 December); version 10 completed the other 10
+    runs (28 December).
 - [ ] **5.14** Species head only and orthogonal constraint only, each on C2, on
       all four models, seeds 41 to 43 (24 runs). Rule fixed before any C3 result
       (DEC-016): run whatever C3 shows, as quota allows; still the first item

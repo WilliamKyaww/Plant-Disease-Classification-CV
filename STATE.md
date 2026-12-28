@@ -44,13 +44,14 @@ alone gives C2's robustness gains for all four.
 
 1. Done: robustness version 5 (R-AB on four models).
 2. Done: C3 smoke run S-C3 (training version 9, passed; `EVIDENCE.md`).
-3. **Running: the 12 C3 runs**, training kernel version 10, pushed 23:21 on
-   27 December (COMMIT `7e5b2ab`; watcher `v10`, 16 hours). Projected
-   session about 10.6 hours. Lanes stop between runs if a run would end
-   after 11 hours (`SESSION_BUDGET_H`). When it ends: check
-   `kaggle_session.json` for `skipped_for_time_budget` (run those in a short
-   follow-up session), re-check the hashes, copy the records and outputs to
-   `results/v2/c3/`, upload the checkpoints as `pdd-c3-checkpoints`.
+3. **C3 runs.** Version 10 (23:27 to 08:48, 9.35 hours) completed 10 of 12;
+   ResNet50 and ViT-Small seed 43 were skipped by the time budget. Their
+   records and outputs are hash-checked and in `results/v2/c3/runs/`;
+   checkpoints staged in `pdd_kaggle_outputs/upload_c3_ckpt/`. **Running:
+   version 11**, the two skipped runs (pushed 12:21 on 28 December; watcher
+   `v11`). When it ends: copy its two runs the same way, upload all 12
+   checkpoints as private dataset `pdd-c3-checkpoints`, then score. No C3
+   score has been computed yet; scoring waits for all 12.
 4. Then score C3 against C2 (`score_external`, `compare_conditions`,
    `coarse_tasks`; Holm across 8), run the robustness and stress tests on the
    C3 models, and launch the 24 runs of task 5.14. This week's quota after
