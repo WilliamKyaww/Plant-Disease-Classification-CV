@@ -83,9 +83,13 @@ Tier A: digital simulation of real-world conditions.
 - [ ] **6.16** Background substitution at test time: PlantVillage test leaves
       composited onto real backgrounds, including similar-green ones (shares
       5.21).
-- [~] **6.17** Robustness curves per model and condition: macro-F1 against
+- [x] **6.17** Robustness curves per model and condition: macro-F1 against
       severity; area under the curve as one number per model.
-  - Remaining: done for C0 (`results/v2/robustness/c0/`); repeat for C1 to C3.
+      Evidence: runs R-C0, R-C1, R-C2, R-C3 and R-AB in `EVIDENCE.md`; curves
+      `results/v2/robustness/{c0,c1,c2,c3}/robustness_curves_*.png` and
+      `results/v2/robustness/ablation/four_models/`; the one number per model is
+      the mean macro-F1 over all 60 corrupted settings (equivalent to the area
+      under the severity curves, averaged).
 
 Tier B: a real camera in the loop.
 

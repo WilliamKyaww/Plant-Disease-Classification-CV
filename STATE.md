@@ -46,12 +46,12 @@ unchanged from C2.
 1. Done: robustness version 5 (R-AB on four models).
 2. Done: C3 smoke run S-C3 (training version 9, passed; `EVIDENCE.md`).
 3. Done: C3 (12 runs, versions 10 and 11; scored; run C3-1).
-4. **Running: robustness test of the C3 models**, `pdd-robustness` version
-   6 (code `92e2efe`, pushed 16:47 on 28 December; watcher `rob6`).
-5. Next: the stress test of the C3 models. `kaggle_kernels/stress` is
-   prepared but not pushed: version 2, conditions C2 and C3, code
-   `de8b2e6`, with C2 as a check that the composites reproduce. Push it
-   after robustness version 6 ends.
+4. Done: robustness test of the C3 models (R-C3; no change from C2).
+5. **Running: stress test of the C3 models**, `pdd-stress-backgrounds`
+   version 2 (conditions C2 and C3, code `de8b2e6`, C2 repeated as a
+   reproduction check; pushed 18:49 on 28 December; watcher `stress2`).
+   When it ends: copy to `results/v2/stress/c3/`, check that the C2 numbers
+   reproduce S-BG1, record S-BG2, regenerate the results page and move DD-18.
 6. Then task 5.14 (24 runs). Its conditions are not implemented: they are
    C3 with one term removed. They need a short design addendum (condition
    names, identifiers, record) before coding. At about 105 minutes per run,
@@ -62,6 +62,10 @@ unchanged from C2.
 
 Weekly quota resets about midnight between Friday and Saturday (UK); the
 last reset was about midnight on 25/26 December.
+
+**Owner-facing trackers (AGENTS.md):** `Agent Notes/Results/All Results.html`
+(regenerate with `src/results_html.py` after any new result) and the Nexus
+board "Dissertation development" (`tools/nexus_board.py`).
 
 Waiting on the owner: DEC-015 tiers C and D (real-world testing in winter,
 after Derby College), and whether to track the run records in Git (see open

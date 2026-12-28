@@ -84,6 +84,8 @@ These override convenience.
 | --- | --- |
 | This repository | Read and write |
 | `C:\Users\willi\Documents\University\Dissertation` | Read; write only inside its `Agent Notes\` subfolder (see "Owner's notes outside the repository") |
+| `C:\Users\willi\Documents\University\.nexus` (the owner's Nexus workspace) | Change only the "Dissertation development" board (key `DD`) and its cards, through `tools/nexus_board.py`; never another board's cards or any other file there |
+| `C:\Users\willi\Documents\GitHub\Cool Projects\Kiro-Nexus-post-hackathon` (Nexus source) | Read only: reference for the board file format |
 | `C:\Users\willi\Documents\Verdanta\Blank Repo` | Read only (workflow reference) |
 | `C:\Users\willi\Documents\Verdanta\Documents\Engineering Tooling` | Read only (tooling reference) |
 | Other projects the owner names as a reference | Read only, for that request |
@@ -163,6 +165,12 @@ reachable:
 - when a run's results are scored, write or update a plain-language results
   note under `Results/` (for example `Results/C0 Baseline Results.md`),
   including errors and their likely causes;
+- regenerate `Results/All Results.html` (every condition, model, seed and
+  measurement, with click-to-open seed rows) whenever anything under
+  `results/v2/` is added or changes:
+  `.venv\Scripts\python.exe -m src.results_html --out "<Agent Notes>\Results\All Results.html"`.
+  New result types (a new condition, test or analysis) get a section in
+  `src/results_html.py` in the same change;
 - regenerate the methodology diagram (`docs/figures/methodology_diagram.py`)
   when the plan or status changes, and copy it to `Methodology Diagram/`;
 - add new terms to `Glossary.md` and new likely questions to `Supervisor FAQ.md`
@@ -186,7 +194,19 @@ text.
 `tools/` is ignored by Git and holds reusable helpers (see `tools/README.md`).
 After every Kaggle launch, start a watcher with `tools/start_watch.ps1` so the
 owner gets a pop-up when the run ends, and tell the owner the kernel's web
-address and version. Log every Kaggle session, including failed ones, with its
+address and version.
+
+**Nexus board.** The owner follows the project on his Nexus board
+"Dissertation development" (key `DD`, in `C:\Users\willi\Documents\University\.nexus`).
+Nexus has live updates on, so changes show at once. Keep it current in the
+same session as the work: move a card when work starts (`in_progress`), is
+launched on Kaggle (`running`), needs the owner (`waiting`) or is finished
+and verified (`done`); tick checklist items; add a card for new work, a new
+decision or a new owner task; put the key numbers in the description when a
+result is scored. Use only `tools/nexus_board.py` (it validates against the
+Nexus schema, writes atomically, keeps other boards byte-for-byte and refuses
+to write if Nexus changed the file meanwhile). Never edit other boards'
+cards; the owner's own deadline cards are on his "Dissertation" board (DIS). Log every Kaggle session, including failed ones, with its
 start and end times, training time and quota used in
 `docs/research/compute-and-run-times.md` (and its copy in the owner's notes).
 Kaggle's weekly GPU quota resets at about midnight between Friday and

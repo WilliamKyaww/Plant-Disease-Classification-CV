@@ -225,6 +225,27 @@ Protocol-v2 experiments follow. Smoke runs (S-K1, S-C3) are code checks, not res
   weakened. The gains on other classes roughly cancel the losses.
 - `results/v2/c1/compare_C1_vs_C0.json`, `gap_table.csv`, `coarse_tasks.json`.
 
+### R-C3: simulated real-world conditions on the C3 models, 2026-12-28
+- Kernel `pdd-robustness` version 6, code `92e2efe` (as R-C0 to R-AB),
+  checkpoints from `pdd-c3-checkpoints` (12 runs, hashes checked); the same
+  584-image sample and 60 corrupted settings. Pushed 16:47; session about
+  18:27 to 18:46 (19 minutes, 1,111 s logged).
+- Mean macro-F1 over all corrupted settings, C2 → C3 (seed SD at C3):
+  ResNet50 0.776 → 0.774 (0.005); ConvNeXt-Tiny 0.841 → 0.848 (0.002);
+  ViT-Small 0.840 → 0.832 (0.009); Swin-Tiny 0.822 → 0.824 (0.005). Clean
+  0.984 to 0.991, unchanged.
+- Three of the four changes are within one seed SD. ConvNeXt-Tiny's +0.006
+  is about three times its small seed SD. It comes from camera quality
+  (0.657 → 0.675; out-of-focus blur 0.47 → 0.52, low resolution 0.54 →
+  0.58). ViT-Small's −0.009 is also mostly camera quality (0.670 → 0.651).
+  No interval is computed for robustness, so these are descriptive. The
+  reading is that C3 leaves robustness to simulated conditions about where
+  C2 left it.
+- Inference speed at batch 1 (ms per image): ResNet50 10.6, ConvNeXt-Tiny
+  21.2, Swin-Tiny 14.5, ViT-Small 8.7. The C3 checkpoints are the plain
+  models, so the speed is the same as before.
+- Artefacts: `results/v2/robustness/c3/`.
+
 ### R-AB: simulated real-world conditions on the ablation models, 2026-12-12
 - Kernel `pdd-robustness` version 4 (A-BR and A-LR, checkpoints from
   `pdd-ablation-checkpoints`); same sample and corruptions as R-C0. Session 17
